@@ -3,6 +3,9 @@
 import type { TreeItem } from '@/types/file-manager'
 import { TreeItemRow } from '@/components/ui/cells/TreeItemRow'
 
+/*
+FileNavigator — компонент, который отображает навигацию по файлам проекта в виде дерева.
+*/
 
 type Props = {
   label?: string;

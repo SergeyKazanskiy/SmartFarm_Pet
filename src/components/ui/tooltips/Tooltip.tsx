@@ -11,7 +11,7 @@ import { useTooltip } from "@/providers/TooltipProvider";
 
 interface TooltipProps {
   id: string;
-  content?: string;
+  content?: ReactNode;
   onTooltipClick?: (id: string) => void;
   children: ReactNode;
 }

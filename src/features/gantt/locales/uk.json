@@ -1,0 +1,23 @@
+{
+  "gantt": {
+    "stageColumnTitle": "Етап оплати",
+    "stageColumnHint": "тижні · вага",
+    "milestoneColumnTitle": "Оплата після прийняття",
+    "milestoneColumnHint": "наростаючим підсумком",
+    "legendPrep": "підготовка в межах етапу",
+    "legendMilestone": "завершення етапу та сукупний % оплати",
+    "cellRoles": "Ролі",
+    "cellDocuments": "Документи",
+    "cellWorks": "Роботи",
+    "cellEmpty": "Роботи відсутні",
+    "prepPrefix": "підготовка",
+    "weekSuffix": "тиж.",
+    "stagePrefix": "Етап",
+    "kpiPaid": "Оплачено",
+		"kpiReadiness": "Готовність",
+		"kpiInvoiced": "Виставлено рахунків",
+		"kpiDuration": "Тривалість",
+		"kpiStages": "етапи",
+		"kpiInvoicedHint": "очікується оплата"
+  }
+}

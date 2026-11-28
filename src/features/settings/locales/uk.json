@@ -1,0 +1,88 @@
+{
+	"settings": {
+		"title": "Налаштування",
+			"sections": {
+				"colors": "Кольори",
+				"background": "Фон",
+				"materials": "Матеріали",
+				"effects": "Ефекти",
+				"ui": "Параметри"
+			},
+			"actions": {
+				"reset": "Скинути",
+				"resetSection": "Скинути секцію",
+				"resetAll": "Скинути все",
+				"close": "Закрити"
+			},
+			"controls": {
+				"modified": "Змінено"
+			}
+		},
+
+	"materials": {
+		"families": {
+			"metal": "Метал",
+			"stone": "Камінь",
+			"wood": "Дерево",
+			"glass": "Скло",
+			"crystal": "Кристал"
+		},
+		"metal": {
+			"gold": "Золото",
+			"silver": "Срібло",
+			"platinum": "Платина",
+			"copper": "Мідь",
+			"bronze": "Бронза"
+		},
+		"stone": {
+			"granite": "Граніт",
+			"marble": "Мармар",
+			"porcelain": "Фарфор"
+		},
+		"wood": {
+			"lightGreen": "Світло-зелене",
+			"green": "Зелене",
+			"lightBrown": "Світло-коричневе",
+			"brown": "Коричневе",
+			"darkBrown": "Темно-коричневе"
+		},
+		"glass": {
+			"frosted": "Матове",
+			"clear": "Прозоре",
+			"tinted": "Тоноване"
+		},
+		"crystal": {
+			"ruby": "Рубін",
+			"sapphire": "Сапфір",
+			"emerald": "Смарагд"
+		}
+	},
+
+	"effects": {
+		"families": {
+			"lighting": "Освітлення",
+			"shadows": "Тіні",
+			"reflections": "Відображення",
+			"bloom": "Світіння",
+			"ambientOcclusion": "Оклюзія"
+		},
+		"lighting": {
+			"directionalLight": "Напрямлене світло",
+			"pointLight": "Точкове світло",
+			"spotLight": "Прожектор"
+		},
+		"shadows": {
+			"softShadows": "М'які тіні",
+			"hardShadows": "Жорсткі тіні"
+		},
+		"reflections": {
+			"screenSpaceReflections": "Відображення в просторі екрану"
+		},
+		"bloom": {
+			"bloomIntensity": "Інтенсивність світіння"
+		},
+		"ambientOcclusion": {
+			"ambientOcclusionIntensity": "Інтенсивність оклюзії"
+		}
+	}
+}

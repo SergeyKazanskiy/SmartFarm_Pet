@@ -1,0 +1,86 @@
+{
+	"settings": {
+		"title": "Настройки",
+		"sections": {
+			"colors": "Цвета",
+			"background": "Фон",
+			"materials": "Материалы",
+			"effects": "Эффекты",
+			"ui": "Параметры"
+		},
+		"actions": {
+			"reset": "Сбросить",
+			"resetSection": "Сбросить секцию",
+			"resetAll": "Сбросить всё",
+			"close": "Закрыть"
+		},
+		"controls": {
+			"modified": "Изменено"
+		}
+	},
+
+	"materials": {
+		"families": {
+			"metal": "Металл",
+			"stone": "Камень",
+			"wood": "Дерево",
+			"glass": "Стекло",
+			"crystal": "Кристалл"
+		},
+		"metal": {
+			"gold": "Золото",
+			"silver": "Серебро",
+			"platinum": "Платина",
+			"copper": "Медь",
+			"bronze": "Бронза"
+		},
+		"stone": {
+			"granite": "Гранит",
+			"marble": "Мрамор",
+			"porcelain": "Фарфор"
+		},
+		"wood": {
+			"lightGreen": "Светло-зелёное",
+			"green": "Зелёное",
+			"lightBrown": "Светло-коричневое",
+			"brown": "Коричневое",
+			"darkBrown": "Тёмно-коричневое"
+		},
+		"glass": {
+			"frosted": "Матовое",
+			"clear": "Прозрачное",
+			"tinted": "Тонированное"
+		},
+		"crystal": {
+			"ruby": "Рубин",
+			"sapphire": "Сапфир",
+			"emerald": "Изумруд"
+		}
+	},
+
+	"effectSlots": {
+		"hover": "Наведение",
+		"focus": "Фокус",
+		"pressed": "Нажатие"
+	},
+
+	"effects": {
+		"none": "Нет",
+		"glow": "Сияние",
+		"shimmer": "Мерцание",
+		"iridescence": "Переливание",
+		"pulse": "Пульсация",
+		"press": "Нажатие"
+	},
+
+	"scales": {
+		"radius": "Скругление",
+		"shadow": "Тени",
+		"elevation": "Подъём",
+		"recess": "Углубление",
+		"speed": "Скорость",
+		"intensity": "Интенсивность",
+		"weight": "Вес шрифта",
+		"shift": "Сдвиг при нажатии"
+	}
+}

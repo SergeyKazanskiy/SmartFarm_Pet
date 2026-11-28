@@ -13,7 +13,7 @@ import { cn } from "@/utils/cn";
 
 export interface TooltipPayload {
   id: string;
-  content: string;
+  content: ReactNode;
   rect: DOMRect;
   onTooltipClick?: (id: string) => void;
 }
@@ -131,12 +131,17 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
     };
   }, [state, hide]);
 
+  // Определяем, является ли контент тултипа текстом, чтобы применить соответствующие стили
+  const isText = state ? typeof state.content === "string" : false; 
+
   return (
     <TooltipContext.Provider value={ctx}>
       {children}
       {mounted && state &&
         createPortal(
-          <div ref={tooltipRef} role="tooltip"
+          <div
+            ref={tooltipRef}
+            role="tooltip"
             onMouseEnter={cancelHide}
             onMouseLeave={scheduleHide}
             onClick={() => {
@@ -144,13 +149,12 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
               hide();
             }}
             className={cn(
-              "fixed z-[9999] whitespace-nowrap",
+              "fixed z-[9999]",
               "rounded-[var(--radius-sm)] px-2 py-1 text-xs",
               "bg-[var(--color-foreground)] text-[var(--color-background)]",
               "shadow-[var(--shadow-md)]",
-              state.onTooltipClick
-                ? "cursor-pointer hover:opacity-90"
-                : "cursor-default",
+              isText ? "whitespace-nowrap" : "whitespace-normal max-w-sm",
+              state.onTooltipClick ? "cursor-pointer hover:opacity-90" : "cursor-default",
             )}
             style={{ visibility: "hidden", top: -9999, left: -9999 }}
           >

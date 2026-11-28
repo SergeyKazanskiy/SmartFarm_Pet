@@ -1,0 +1,23 @@
+{
+  "gantt": {
+		"stageColumnTitle": "Payment stage",
+		"stageColumnHint": "weeks · weight",
+		"milestoneColumnTitle": "Payment after acceptance",
+		"milestoneColumnHint": "cumulative",
+		"legendPrep": "preparation inside the stage",
+		"legendMilestone": "stage closure and cumulative % of payment",
+		"cellRoles": "Roles",
+		"cellDocuments": "Documents",
+		"cellWorks": "Works",
+		"cellEmpty": "No works",
+		"prepPrefix": "preparation",
+		"weekSuffix": "wks",
+		"stagePrefix": "Stage",
+		"kpiPaid": "Paid",
+		"kpiReadiness": "Readiness",
+		"kpiInvoiced": "Invoiced",
+		"kpiDuration": "Duration",
+		"kpiStages": "stages",
+		"kpiInvoicedHint": "awaiting payment"
+	}
+}

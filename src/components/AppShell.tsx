@@ -2,16 +2,13 @@
 
 import { IconButton } from "@/components/icons/icon-button";
 import OverlayProvider from "@/components/overlays/OverlayProvider";
-
 import { useThemeStore } from "@/stores/useThemeStore";
 import { useLanguageStore } from '@/stores/useLanguageStore';
 import { useLogoStore } from '@/stores/useLogoStore';
 import { useOverlayStore } from "@/stores/useOverlayStore";
-import { useTranslations } from '@/hooks/useTranslations';
-
 import LanguagePanel from "@/features/language/LanguagePanel";
 import LogoPicker from "@/features/logo/LogoPicker";
-import SettingsPanel from "@/features/settings/SettingsPanel";
+import { SettingsPanel } from "@/features/settings";
 import Login from "@/features/auth/Login";
 
 
@@ -37,18 +34,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           {/* LEFT */}
           <div className="grid grid-cols-[auto_1fr] items-center">
             <div className="flex gap-2">
-
               <IconButton title="Тема"
                 iconName={themeIcon}
                 onClick={toggleTheme}
               />
-
               <IconButton title="Язык"
                 iconName={language}
                 onClick={() => openPopup(LanguagePanel, { position: "left" })}
               />
             </div>
-
             <div className="text-center font-semibold">
               Smart Farm
             </div>
@@ -67,12 +61,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
 
             <div className="flex gap-2">
-
               <IconButton title="Вход"
                 iconName={loginIcon}
                 onClick={() => openModal(Login, { size: "sm" })}
               />
-
               <IconButton title="Настройки"
                 iconName="settings"
                 onClick={() => openPopup(SettingsPanel, { position: "right" })}
