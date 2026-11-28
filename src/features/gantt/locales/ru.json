@@ -1,0 +1,23 @@
+{
+  "gantt": {
+    "stageColumnTitle": "Этап оплаты",
+    "stageColumnHint": "недели · вес",
+    "milestoneColumnTitle": "Оплата после приёмки",
+    "milestoneColumnHint": "накопительно",
+    "legendPrep": "подготовка внутри этапа",
+    "legendMilestone": "закрытие этапа и накопительный % оплаты",
+    "cellRoles": "Роли",
+    "cellDocuments": "Документы",
+    "cellWorks": "Работы",
+    "cellEmpty": "Нет работ",
+    "prepPrefix": "подготовка",
+    "weekSuffix": "нед",
+    "stagePrefix": "Этап",
+    "kpiPaid": "Оплачено",
+    "kpiReadiness": "Готовность",
+    "kpiInvoiced": "Счёт выставлен",
+    "kpiDuration": "Длительность",
+    "kpiStages": "этапов",
+    "kpiInvoicedHint": "ожидает поступления"
+  }
+}

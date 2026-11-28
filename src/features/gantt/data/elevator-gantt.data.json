@@ -1,0 +1,1703 @@
+{
+  "meta": {
+    "id": "elevator-gantt-2026",
+    "title": "Строительство элеватора",
+    "subtitle": "Модельный график: этапы оплаты и стадии",
+    "totalWeeks": 60,
+    "weekOrigin": "недели от старта проекта",
+    "version": 1,
+    "updatedAt": "2026-11-28",
+    "statusModel": "demo",
+    "disclaimer": "Сроки, веса и статусы оплаты — модель для проверки логики, не норматив и не календарный план. Готовность и оплата подставляются из актов и ERP.",
+    "markLegend": {
+      "result": "закрывает этап",
+      "running": "продолжается",
+      "starting": "начинается или возобновляется",
+      "none": "не участвует"
+    }
+  },
+  "lifecycles": [
+    {
+      "id": "A",
+      "order": 1,
+      "title": "Анализ",
+      "fullTitle": "Анализ и исходные данные",
+      "color": "#6E7F86"
+    },
+    {
+      "id": "C",
+      "order": 2,
+      "title": "Согласование",
+      "fullTitle": "Согласования и экспертиза",
+      "color": "#7C6A8A"
+    },
+    {
+      "id": "P",
+      "order": 3,
+      "title": "Проектирование",
+      "fullTitle": "Проектирование (П и Р)",
+      "color": "#4F6E7F"
+    },
+    {
+      "id": "F",
+      "order": 4,
+      "title": "Изготовление",
+      "fullTitle": "Изготовление и заказ оборудования",
+      "color": "#8A6A4F"
+    },
+    {
+      "id": "D",
+      "order": 5,
+      "title": "Доставка",
+      "fullTitle": "Доставка и логистика",
+      "color": "#6B7A55"
+    },
+    {
+      "id": "M",
+      "order": 6,
+      "title": "Монтаж",
+      "fullTitle": "Строительство и монтаж",
+      "color": "#8A5A4A"
+    },
+    {
+      "id": "N",
+      "order": 7,
+      "title": "Пусконаладка",
+      "fullTitle": "Пусконаладка и испытания",
+      "color": "#4C6E62"
+    },
+    {
+      "id": "V",
+      "order": 8,
+      "title": "Ввод в эксплуатацию",
+      "fullTitle": "Ввод в эксплуатацию",
+      "color": "#5A6470"
+    }
+  ],
+  "stages": [
+    {
+      "id": "E1",
+      "order": 1,
+      "title": "Анализ и исходные данные",
+      "weekStart": 1,
+      "weekEnd": 7,
+      "weightPct": 5,
+      "cumulativePct": 5,
+      "paymentCondition": "ТЭО, задание на проектирование и отчёт обследования площадки приняты заказчиком.",
+      "closingLifecycleIds": [
+        "A"
+      ],
+      "parallelLifecycleIds": [
+        "C",
+        "P"
+      ],
+      "readiness": {
+        "percent": 100,
+        "status": "accepted",
+        "blockingIssues": [],
+        "checkedAtWeek": 7
+      },
+      "payment": {
+        "status": "paid",
+        "percentPaid": 100,
+        "paidAtWeek": 9,
+        "documentRef": null
+      }
+    },
+    {
+      "id": "E2",
+      "order": 2,
+      "title": "Проектная документация",
+      "weekStart": 7,
+      "weekEnd": 24,
+      "weightPct": 10,
+      "cumulativePct": 15,
+      "paymentCondition": "Комплект ПД принят, заключение экспертизы получено (при применимости), есть РНС.",
+      "closingLifecycleIds": [
+        "C",
+        "P"
+      ],
+      "parallelLifecycleIds": [
+        "A",
+        "F",
+        "D",
+        "M",
+        "N"
+      ],
+      "readiness": {
+        "percent": 100,
+        "status": "accepted",
+        "blockingIssues": [],
+        "checkedAtWeek": 24
+      },
+      "payment": {
+        "status": "paid",
+        "percentPaid": 100,
+        "paidAtWeek": 25,
+        "documentRef": null
+      }
+    },
+    {
+      "id": "E3",
+      "order": 3,
+      "title": "Рабочая документация и заказ оборудования",
+      "weekStart": 24,
+      "weekEnd": 38,
+      "weightPct": 20,
+      "cumulativePct": 35,
+      "paymentCondition": "Комплекты РД и КМД приняты; договоры на оборудование заключены; КС-2 по фундаментам.",
+      "closingLifecycleIds": [
+        "P",
+        "F"
+      ],
+      "parallelLifecycleIds": [
+        "A",
+        "C",
+        "D",
+        "M",
+        "N"
+      ],
+      "readiness": {
+        "percent": 100,
+        "status": "accepted",
+        "blockingIssues": [],
+        "checkedAtWeek": 38
+      },
+      "payment": {
+        "status": "invoiced",
+        "percentPaid": 0,
+        "paidAtWeek": null,
+        "documentRef": null
+      }
+    },
+    {
+      "id": "E4",
+      "order": 4,
+      "title": "Фундаменты и конструкции",
+      "weekStart": 38,
+      "weekEnd": 46,
+      "weightPct": 20,
+      "cumulativePct": 55,
+      "paymentCondition": "КС-2 по фундаментам и конструкциям, АОСР и исполнительные схемы приняты.",
+      "closingLifecycleIds": [
+        "M"
+      ],
+      "parallelLifecycleIds": [
+        "C",
+        "P",
+        "F",
+        "D",
+        "N"
+      ],
+      "readiness": {
+        "percent": 62,
+        "status": "in_progress",
+        "blockingIssues": [],
+        "checkedAtWeek": null
+      },
+      "payment": {
+        "status": "unpaid",
+        "percentPaid": 0,
+        "paidAtWeek": null,
+        "documentRef": null
+      }
+    },
+    {
+      "id": "E5",
+      "order": 5,
+      "title": "Поставка и монтаж механизации",
+      "weekStart": 46,
+      "weekEnd": 52,
+      "weightPct": 20,
+      "cumulativePct": 75,
+      "paymentCondition": "КС-2 по монтажу, паспорта и акты входного контроля, ИД по смонтированному.",
+      "closingLifecycleIds": [
+        "F",
+        "D",
+        "M"
+      ],
+      "parallelLifecycleIds": [
+        "P",
+        "N",
+        "V"
+      ],
+      "readiness": {
+        "percent": 0,
+        "status": "not_started",
+        "blockingIssues": [],
+        "checkedAtWeek": null
+      },
+      "payment": {
+        "status": "unpaid",
+        "percentPaid": 0,
+        "paidAtWeek": null,
+        "documentRef": null
+      }
+    },
+    {
+      "id": "E6",
+      "order": 6,
+      "title": "Электромонтаж, автоматизация и ПНР",
+      "weekStart": 52,
+      "weekEnd": 56,
+      "weightPct": 13,
+      "cumulativePct": 88,
+      "paymentCondition": "КС-2 по ЭОМ и АСУ, протоколы индивидуальных испытаний, настройка блокировок.",
+      "closingLifecycleIds": [
+        "M",
+        "N"
+      ],
+      "parallelLifecycleIds": [
+        "C",
+        "D",
+        "V"
+      ],
+      "readiness": {
+        "percent": 0,
+        "status": "not_started",
+        "blockingIssues": [],
+        "checkedAtWeek": null
+      },
+      "payment": {
+        "status": "unpaid",
+        "percentPaid": 0,
+        "paidAtWeek": null,
+        "documentRef": null
+      }
+    },
+    {
+      "id": "E7",
+      "order": 7,
+      "title": "Комплексное опробование и приёмка",
+      "weekStart": 56,
+      "weekEnd": 58,
+      "weightPct": 8,
+      "cumulativePct": 96,
+      "paymentCondition": "Акт комплексного опробования и акт приёмки комиссией, замечания закрыты.",
+      "closingLifecycleIds": [
+        "N",
+        "V"
+      ],
+      "parallelLifecycleIds": [
+        "A",
+        "C",
+        "M"
+      ],
+      "readiness": {
+        "percent": 0,
+        "status": "not_started",
+        "blockingIssues": [],
+        "checkedAtWeek": null
+      },
+      "payment": {
+        "status": "unpaid",
+        "percentPaid": 0,
+        "paidAtWeek": null,
+        "documentRef": null
+      }
+    },
+    {
+      "id": "E8",
+      "order": 8,
+      "title": "Ввод и гарантия",
+      "weekStart": 58,
+      "weekEnd": 60,
+      "weightPct": 4,
+      "cumulativePct": 100,
+      "paymentCondition": "Акт ввода, комплект ИД и ЭД передан, гарантийные обязательства подписаны.",
+      "closingLifecycleIds": [
+        "V"
+      ],
+      "parallelLifecycleIds": [
+        "A",
+        "P",
+        "N"
+      ],
+      "readiness": {
+        "percent": 0,
+        "status": "not_started",
+        "blockingIssues": [],
+        "checkedAtWeek": null
+      },
+      "payment": {
+        "status": "unpaid",
+        "percentPaid": 0,
+        "paidAtWeek": null,
+        "documentRef": null
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "id": "T01",
+      "lifecycleId": "A",
+      "kind": "main",
+      "label": "Анализ, ТЭО, обследование",
+      "shortLabel": "Анализ и ТЭО",
+      "weekStart": 1,
+      "durationWeeks": 8
+    },
+    {
+      "id": "T02",
+      "lifecycleId": "C",
+      "kind": "main",
+      "label": "Согласования и экспертиза",
+      "shortLabel": "Согласования и экспертиза",
+      "weekStart": 5,
+      "durationWeeks": 19
+    },
+    {
+      "id": "T03",
+      "lifecycleId": "P",
+      "kind": "main",
+      "label": "Стадия П",
+      "shortLabel": "Стадия П",
+      "weekStart": 6,
+      "durationWeeks": 18
+    },
+    {
+      "id": "T04",
+      "lifecycleId": "P",
+      "kind": "main",
+      "label": "Рабочая документация",
+      "shortLabel": "Рабочая документация",
+      "weekStart": 20,
+      "durationWeeks": 18
+    },
+    {
+      "id": "T05",
+      "lifecycleId": "F",
+      "kind": "main",
+      "label": "КМД, силосы, конструкции",
+      "shortLabel": "КМД и конструкции",
+      "weekStart": 20,
+      "durationWeeks": 20
+    },
+    {
+      "id": "T06",
+      "lifecycleId": "F",
+      "kind": "main",
+      "label": "Оборудование и шкафы",
+      "shortLabel": "Оборудование",
+      "weekStart": 26,
+      "durationWeeks": 21
+    },
+    {
+      "id": "T07",
+      "lifecycleId": "D",
+      "kind": "main",
+      "label": "Поставка и логистика",
+      "shortLabel": "Поставка",
+      "weekStart": 34,
+      "durationWeeks": 16
+    },
+    {
+      "id": "T08",
+      "lifecycleId": "M",
+      "kind": "main",
+      "label": "Фундаменты и каркас",
+      "shortLabel": "Фундаменты и каркас",
+      "weekStart": 28,
+      "durationWeeks": 12
+    },
+    {
+      "id": "T09",
+      "lifecycleId": "M",
+      "kind": "main",
+      "label": "Монтаж механизации",
+      "shortLabel": "Механизация",
+      "weekStart": 40,
+      "durationWeeks": 12
+    },
+    {
+      "id": "T10",
+      "lifecycleId": "M",
+      "kind": "main",
+      "label": "ЭОМ, АСУ, слаботочка",
+      "shortLabel": "ЭОМ и АСУ",
+      "weekStart": 50,
+      "durationWeeks": 5
+    },
+    {
+      "id": "T11",
+      "lifecycleId": "N",
+      "kind": "main",
+      "label": "ПНР и опробование",
+      "shortLabel": "ПНР",
+      "weekStart": 46,
+      "durationWeeks": 12
+    },
+    {
+      "id": "T12",
+      "lifecycleId": "V",
+      "kind": "main",
+      "label": "Приёмка, ввод, гарантия",
+      "shortLabel": "Ввод",
+      "weekStart": 54,
+      "durationWeeks": 6
+    },
+    {
+      "id": "T13",
+      "lifecycleId": "D",
+      "kind": "prep",
+      "label": "Схема логистики и площадка хранения",
+      "shortLabel": "Схема логистики и площадка хранения",
+      "weekStart": 12,
+      "durationWeeks": 6
+    },
+    {
+      "id": "T14",
+      "lifecycleId": "M",
+      "kind": "prep",
+      "label": "ППР и организация площадки",
+      "shortLabel": "ППР и организация площадки",
+      "weekStart": 14,
+      "durationWeeks": 8
+    },
+    {
+      "id": "T15",
+      "lifecycleId": "N",
+      "kind": "prep",
+      "label": "Программа ПНР, план обучения",
+      "shortLabel": "Программа ПНР, план обучения",
+      "weekStart": 20,
+      "durationWeeks": 4
+    },
+    {
+      "id": "T16",
+      "lifecycleId": "C",
+      "kind": "prep",
+      "label": "Согласование замен и отступлений",
+      "shortLabel": "Согласование замен и отступлений",
+      "weekStart": 24,
+      "durationWeeks": 6
+    },
+    {
+      "id": "T17",
+      "lifecycleId": "N",
+      "kind": "prep",
+      "label": "Бригада ПНР, стенды, кабельные журналы",
+      "shortLabel": "Бригада ПНР, стенды, кабельные журналы",
+      "weekStart": 30,
+      "durationWeeks": 6
+    },
+    {
+      "id": "T18",
+      "lifecycleId": "A",
+      "kind": "prep",
+      "label": "Геотехнический мониторинг",
+      "shortLabel": "Геотехнический мониторинг",
+      "weekStart": 30,
+      "durationWeeks": 6
+    },
+    {
+      "id": "T19",
+      "lifecycleId": "P",
+      "kind": "prep",
+      "label": "Авторский надзор и уточнения",
+      "shortLabel": "Авторский надзор и уточнения",
+      "weekStart": 38,
+      "durationWeeks": 8
+    },
+    {
+      "id": "T20",
+      "lifecycleId": "C",
+      "kind": "prep",
+      "label": "Приёмка скрытых работ, допуски",
+      "shortLabel": "Приёмка скрытых работ, допуски",
+      "weekStart": 38,
+      "durationWeeks": 8
+    },
+    {
+      "id": "T21",
+      "lifecycleId": "N",
+      "kind": "prep",
+      "label": "Проверка цепей и кабельные журналы",
+      "shortLabel": "Проверка цепей и кабельные журналы",
+      "weekStart": 40,
+      "durationWeeks": 4
+    },
+    {
+      "id": "T22",
+      "lifecycleId": "V",
+      "kind": "prep",
+      "label": "Формирование исполнительной документации",
+      "shortLabel": "Формирование исполнительной документации",
+      "weekStart": 48,
+      "durationWeeks": 6
+    },
+    {
+      "id": "T23",
+      "lifecycleId": "P",
+      "kind": "prep",
+      "label": "Исполнительные схемы",
+      "shortLabel": "Исполнительные схемы",
+      "weekStart": 46,
+      "durationWeeks": 2
+    },
+    {
+      "id": "T24",
+      "lifecycleId": "C",
+      "kind": "prep",
+      "label": "Согласование уставок и подключения",
+      "shortLabel": "Согласование уставок и подключения",
+      "weekStart": 52,
+      "durationWeeks": 4
+    },
+    {
+      "id": "T25",
+      "lifecycleId": "D",
+      "kind": "prep",
+      "label": "Доставка ЗИП и приборов",
+      "shortLabel": "Доставка ЗИП и приборов",
+      "weekStart": 52,
+      "durationWeeks": 2
+    },
+    {
+      "id": "T26",
+      "lifecycleId": "M",
+      "kind": "prep",
+      "label": "Устранение замечаний",
+      "shortLabel": "Устранение замечаний",
+      "weekStart": 55,
+      "durationWeeks": 3
+    },
+    {
+      "id": "T27",
+      "lifecycleId": "A",
+      "kind": "prep",
+      "label": "Сопоставление с ТЭО",
+      "shortLabel": "Сопоставление с ТЭО",
+      "weekStart": 56,
+      "durationWeeks": 2
+    },
+    {
+      "id": "T28",
+      "lifecycleId": "C",
+      "kind": "prep",
+      "label": "Документы для допуска в эксплуатацию",
+      "shortLabel": "Документы для допуска в эксплуатацию",
+      "weekStart": 56,
+      "durationWeeks": 2
+    },
+    {
+      "id": "T29",
+      "lifecycleId": "A",
+      "kind": "prep",
+      "label": "Анализ первого сезона",
+      "shortLabel": "Анализ первого сезона",
+      "weekStart": 58,
+      "durationWeeks": 2
+    },
+    {
+      "id": "T30",
+      "lifecycleId": "N",
+      "kind": "prep",
+      "label": "Поддержка в гарантии",
+      "shortLabel": "Поддержка в гарантии",
+      "weekStart": 58,
+      "durationWeeks": 2
+    },
+    {
+      "id": "T31",
+      "lifecycleId": "P",
+      "kind": "prep",
+      "label": "Архив и завершение надзора",
+      "shortLabel": "Архив и завершение надзора",
+      "weekStart": 58,
+      "durationWeeks": 2
+    }
+  ],
+  "cells": {
+    "E1:A": {
+      "stageId": "E1",
+      "lifecycleId": "A",
+      "mark": "result",
+      "works": [
+        {
+          "title": "ТЭО: ёмкость, приёмка и отгрузка, экономика",
+          "documents": [
+            "ТЭО",
+            "ПЗ"
+          ],
+          "roles": [
+            "Заказчик",
+            "Техзаказчик",
+            "ГИП",
+            "Технолог"
+          ],
+          "phase": "planning",
+          "precondition": "Данные по грузопотоку и площадке"
+        },
+        {
+          "title": "Обследование площадки, геодезия, доступ к сетям и путям",
+          "documents": [
+            "ОБС",
+            "ИГДИ"
+          ],
+          "roles": [
+            "Изыскатель",
+            "Техзаказчик"
+          ],
+          "phase": "survey",
+          "precondition": "Доступ на площадку"
+        }
+      ]
+    },
+    "E1:C": {
+      "stageId": "E1",
+      "lifecycleId": "C",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Сбор ИРД, запрос ТУ на электро-, водо- и газоснабжение",
+          "documents": [
+            "ИРД",
+            "ТУ"
+          ],
+          "roles": [
+            "Техзаказчик",
+            "Согласующие"
+          ],
+          "phase": "networks",
+          "precondition": "Заявки в сетевые организации"
+        },
+        {
+          "title": "Задание на проектирование и границы ответственности",
+          "documents": [
+            "ТЗ"
+          ],
+          "roles": [
+            "Заказчик",
+            "ГИП"
+          ],
+          "phase": "planning",
+          "precondition": "Решение по составу объектов"
+        }
+      ]
+    },
+    "E1:P": {
+      "stageId": "E1",
+      "lifecycleId": "P",
+      "mark": "running",
+      "works": [
+        {
+          "title": "Концепция: посадка, технологическая схема, состав объектов",
+          "documents": [
+            "ПЗ",
+            "ГП"
+          ],
+          "roles": [
+            "ГИП",
+            "Технолог",
+            "ГАП"
+          ],
+          "phase": "technology",
+          "precondition": "ТЭО принято"
+        },
+        {
+          "title": "Задания смежникам и предварительные объёмы",
+          "documents": [
+            "ЗС"
+          ],
+          "roles": [
+            "Технолог",
+            "ГИП"
+          ],
+          "phase": "technology",
+          "precondition": "Технологическая схема согласована"
+        }
+      ]
+    },
+    "E2:A": {
+      "stageId": "E2",
+      "lifecycleId": "A",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Уточнение исходных данных по изысканиям и ограничениям",
+          "documents": [
+            "ИГИ",
+            "ИГМИ",
+            "ИЭИ"
+          ],
+          "roles": [
+            "Изыскатель",
+            "Технолог",
+            "Эколог"
+          ],
+          "phase": "survey",
+          "precondition": "Изыскания выполнены"
+        },
+        {
+          "title": "Проверка технологических решений против ТЭО",
+          "documents": [
+            "ТЭО",
+            "ТХ"
+          ],
+          "roles": [
+            "Технолог",
+            "ГИП"
+          ],
+          "phase": "technology",
+          "precondition": "Концепция зафиксирована"
+        }
+      ]
+    },
+    "E2:C": {
+      "stageId": "E2",
+      "lifecycleId": "C",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Экспертиза ПД и согласования подключений",
+          "documents": [
+            "ПЗ",
+            "ПРОТ-СОГЛ",
+            "РНС"
+          ],
+          "roles": [
+            "Эксперт",
+            "Согласующие",
+            "Техзаказчик",
+            "ГИП"
+          ],
+          "phase": "planning",
+          "precondition": "ПД выпущена комплектно"
+        },
+        {
+          "title": "Документы ОПО и промбезопасности — только при установленном статусе",
+          "documents": [
+            "ОБ",
+            "ДПБ"
+          ],
+          "roles": [
+            "ОТ/ПБ",
+            "РТН"
+          ],
+          "phase": "industrial_safety",
+          "precondition": "Классификация объекта подтверждена"
+        }
+      ]
+    },
+    "E2:P": {
+      "stageId": "E2",
+      "lifecycleId": "P",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Стадия П по всем разделам, сводная смета",
+          "documents": [
+            "ПЗ",
+            "ГП",
+            "АР",
+            "КР",
+            "ТХ",
+            "ЭС",
+            "АСУ ТП",
+            "ОВ",
+            "ВК",
+            "ПОС",
+            "ООС",
+            "СМ"
+          ],
+          "roles": [
+            "ГИП",
+            "Архитектор",
+            "КЖ",
+            "КМ",
+            "Технолог",
+            "Электрик",
+            "АСУ ТП",
+            "ОВ",
+            "ВК",
+            "Пожарная безопасность",
+            "Эколог",
+            "Сметчик",
+            "ПОС/ППР"
+          ],
+          "phase": "planning",
+          "precondition": "Все задания смежникам выданы"
+        },
+        {
+          "title": "Опросные листы и заказные спецификации на длинноцикловое оборудование",
+          "documents": [
+            "ЗД"
+          ],
+          "roles": [
+            "Технолог",
+            "КМ",
+            "Электрик",
+            "АСУ ТП"
+          ],
+          "phase": "technology",
+          "precondition": "Технология утверждена"
+        }
+      ]
+    },
+    "E2:F": {
+      "stageId": "E2",
+      "lifecycleId": "F",
+      "mark": "running",
+      "works": [
+        {
+          "title": "Заказ и аванс: нории, сушилка, силосы, трансформатор, шкафы",
+          "documents": [
+            "ЗД",
+            "ДОГ"
+          ],
+          "roles": [
+            "Изготовитель",
+            "Техзаказчик",
+            "КМ"
+          ],
+          "phase": "technology",
+          "precondition": "Спецификации и КМД-задание"
+        }
+      ]
+    },
+    "E2:D": {
+      "stageId": "E2",
+      "lifecycleId": "D",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Схема логистики, площадка хранения, график поставок",
+          "documents": [
+            "ГРАФ-ПОСТ"
+          ],
+          "roles": [
+            "Изготовитель",
+            "Подрядчик"
+          ],
+          "phase": "construction",
+          "precondition": "Договоры поставки"
+        }
+      ]
+    },
+    "E2:M": {
+      "stageId": "E2",
+      "lifecycleId": "M",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "ППР и организация площадки — проектирование, не работы",
+          "documents": [
+            "ППР",
+            "ПОС"
+          ],
+          "roles": [
+            "ПОС/ППР",
+            "Подрядчик"
+          ],
+          "phase": "construction",
+          "precondition": "Есть стройгенплан"
+        }
+      ]
+    },
+    "E2:N": {
+      "stageId": "E2",
+      "lifecycleId": "N",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Программа ПНР в проекте, план обучения персонала",
+          "documents": [
+            "ПНР"
+          ],
+          "roles": [
+            "ПНР",
+            "АСУ ТП"
+          ],
+          "phase": "automation",
+          "precondition": "Определён состав АСУ"
+        }
+      ]
+    },
+    "E3:A": {
+      "stageId": "E3",
+      "lifecycleId": "A",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Геотехнический мониторинг и корректировка решений",
+          "documents": [
+            "ИГИ",
+            "АН"
+          ],
+          "roles": [
+            "КЖ",
+            "Изыскатель"
+          ],
+          "phase": "survey",
+          "precondition": "Свайные/грунтовые работы начаты"
+        }
+      ]
+    },
+    "E3:C": {
+      "stageId": "E3",
+      "lifecycleId": "C",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Согласование замен и отступлений, подключение к сетям",
+          "documents": [
+            "РД-ЗАМЕЧ",
+            "ТУ"
+          ],
+          "roles": [
+            "ГИП",
+            "Согласующие",
+            "Электрик"
+          ],
+          "phase": "networks",
+          "precondition": "Появились отступления"
+        }
+      ]
+    },
+    "E3:P": {
+      "stageId": "E3",
+      "lifecycleId": "P",
+      "mark": "result",
+      "works": [
+        {
+          "title": "РД по основным комплектам, КМД на силосы и каркас",
+          "documents": [
+            "КМ",
+            "КМД",
+            "КЖ",
+            "АР",
+            "ЭМ",
+            "АСУ ТП",
+            "ОВ",
+            "АСП",
+            "ТТ"
+          ],
+          "roles": [
+            "КМ",
+            "КЖ",
+            "ГИП",
+            "Электрик",
+            "АСУ ТП"
+          ],
+          "phase": "structural",
+          "precondition": "Стадия П утверждена"
+        },
+        {
+          "title": "Уточнение решений по замечаниям экспертизы",
+          "documents": [
+            "ПЗ",
+            "РД-ЗАМЕЧ"
+          ],
+          "roles": [
+            "ГИП",
+            "Нормоконтроль"
+          ],
+          "phase": "planning",
+          "precondition": "Замечания получены"
+        }
+      ]
+    },
+    "E3:F": {
+      "stageId": "E3",
+      "lifecycleId": "F",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Изготовление силосов, норий, конвейеров, шкафов и заводские испытания",
+          "documents": [
+            "ЗД",
+            "ПАСПОРТ-ОБ"
+          ],
+          "roles": [
+            "Изготовитель",
+            "КМ"
+          ],
+          "phase": "structural",
+          "precondition": "КМД утверждён"
+        },
+        {
+          "title": "Готовность к шеф-монтажу: инструкции и шеф-персонал",
+          "documents": [
+            "ПАСПОРТ-ОБ"
+          ],
+          "roles": [
+            "Изготовитель",
+            "ПНР"
+          ],
+          "phase": "technology",
+          "precondition": "Договор с шеф-монтажом"
+        }
+      ]
+    },
+    "E3:D": {
+      "stageId": "E3",
+      "lifecycleId": "D",
+      "mark": "running",
+      "works": [
+        {
+          "title": "Первые партии, входной контроль, склад на площадке",
+          "documents": [
+            "ГРАФ-ПОСТ",
+            "ПАСПОРТ-ОБ"
+          ],
+          "roles": [
+            "Подрядчик",
+            "Стройконтроль"
+          ],
+          "phase": "construction",
+          "precondition": "Готовность площадки хранения"
+        }
+      ]
+    },
+    "E3:M": {
+      "stageId": "E3",
+      "lifecycleId": "M",
+      "mark": "running",
+      "works": [
+        {
+          "title": "Земляные работы, фундаменты под силосы, временные сети",
+          "documents": [
+            "КЖ",
+            "ППР",
+            "АОСР"
+          ],
+          "roles": [
+            "Подрядчик",
+            "КЖ",
+            "Стройконтроль"
+          ],
+          "phase": "structural",
+          "precondition": "Геология подтверждена, ППР утверждён"
+        }
+      ]
+    },
+    "E3:N": {
+      "stageId": "E3",
+      "lifecycleId": "N",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Назначение бригады ПНР, стенды, проверка кабельных журналов",
+          "documents": [
+            "ПНР"
+          ],
+          "roles": [
+            "ПНР",
+            "АСУ ТП"
+          ],
+          "phase": "automation",
+          "precondition": "РД по ЭОМ выпущена"
+        }
+      ]
+    },
+    "E4:C": {
+      "stageId": "E4",
+      "lifecycleId": "C",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Приёмка скрытых работ и допуски на монтаж краном",
+          "documents": [
+            "АОСР"
+          ],
+          "roles": [
+            "Стройконтроль",
+            "ОТ/ПБ"
+          ],
+          "phase": "construction",
+          "precondition": "Работы предъявлены"
+        }
+      ]
+    },
+    "E4:P": {
+      "stageId": "E4",
+      "lifecycleId": "P",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Авторский надзор и уточнения РД по факту",
+          "documents": [
+            "АН",
+            "РД-ЗАМЕЧ"
+          ],
+          "roles": [
+            "ГИП",
+            "Согласующие"
+          ],
+          "phase": "planning",
+          "precondition": "Надзор договором предусмотрен"
+        }
+      ]
+    },
+    "E4:F": {
+      "stageId": "E4",
+      "lifecycleId": "F",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Продолжение изготовления, КМД по фактическим обмерам",
+          "documents": [
+            "КМД"
+          ],
+          "roles": [
+            "Изготовитель",
+            "КМ"
+          ],
+          "phase": "structural",
+          "precondition": "Обмеры переданы заводу"
+        }
+      ]
+    },
+    "E4:D": {
+      "stageId": "E4",
+      "lifecycleId": "D",
+      "mark": "running",
+      "works": [
+        {
+          "title": "Поставка конструкций и оборудования по графику",
+          "documents": [
+            "ГРАФ-ПОСТ"
+          ],
+          "roles": [
+            "Изготовитель",
+            "Подрядчик"
+          ],
+          "phase": "construction",
+          "precondition": "Дороги и площадка готовы"
+        }
+      ]
+    },
+    "E4:M": {
+      "stageId": "E4",
+      "lifecycleId": "M",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Фундаменты, монтаж силосов и металлокаркаса, кровля",
+          "documents": [
+            "КМ",
+            "КЖ",
+            "АОСР",
+            "ИД"
+          ],
+          "roles": [
+            "Подрядчик",
+            "КМ",
+            "Стройконтроль"
+          ],
+          "phase": "structural",
+          "precondition": "Фундаменты приняты, КМД на площадке"
+        },
+        {
+          "title": "Контроль геометрии и сварки, антикоррозионная защита",
+          "documents": [
+            "АОСР",
+            "РД-ЗАМЕЧ"
+          ],
+          "roles": [
+            "Стройконтроль",
+            "КМ"
+          ],
+          "phase": "structural",
+          "precondition": "ППР и допуски оформлены"
+        }
+      ]
+    },
+    "E4:N": {
+      "stageId": "E4",
+      "lifecycleId": "N",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Подготовка ПНР: кабельные журналы, проверка цепей",
+          "documents": [
+            "ПНР"
+          ],
+          "roles": [
+            "ПНР",
+            "Электрик"
+          ],
+          "phase": "electrical",
+          "precondition": "Электромонтаж запланирован"
+        }
+      ]
+    },
+    "E5:P": {
+      "stageId": "E5",
+      "lifecycleId": "P",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Исполнительные схемы и уточнение решений",
+          "documents": [
+            "ИД",
+            "АН"
+          ],
+          "roles": [
+            "ГИП",
+            "КМ"
+          ],
+          "phase": "structural",
+          "precondition": "Обмеры выполнены"
+        }
+      ]
+    },
+    "E5:F": {
+      "stageId": "E5",
+      "lifecycleId": "F",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Завершение изготовления, ЗИП, готовность шеф-монтажа",
+          "documents": [
+            "ПАСПОРТ-ОБ"
+          ],
+          "roles": [
+            "Изготовитель"
+          ],
+          "phase": "technology",
+          "precondition": "Договорные сроки"
+        }
+      ]
+    },
+    "E5:D": {
+      "stageId": "E5",
+      "lifecycleId": "D",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Поставка механизации, сушилки, весов, электрооборудования",
+          "documents": [
+            "ГРАФ-ПОСТ",
+            "ПАСПОРТ-ОБ"
+          ],
+          "roles": [
+            "Изготовитель",
+            "Подрядчик"
+          ],
+          "phase": "technology",
+          "precondition": "Строительная готовность мест установки"
+        }
+      ]
+    },
+    "E5:M": {
+      "stageId": "E5",
+      "lifecycleId": "M",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Монтаж норий, конвейеров, трубопроводов, аспирации, весов",
+          "documents": [
+            "КМ",
+            "ТТ",
+            "АСП",
+            "ВС",
+            "ИД"
+          ],
+          "roles": [
+            "Подрядчик",
+            "КМ",
+            "Технолог",
+            "Стройконтроль"
+          ],
+          "phase": "technology",
+          "precondition": "Оборудование на площадке, фундаменты приняты"
+        },
+        {
+          "title": "Центровка, крепление, взрывозащищённые проходки",
+          "documents": [
+            "АОСР",
+            "РД-ЗАМЕЧ"
+          ],
+          "roles": [
+            "Стройконтроль",
+            "ОТ/ПБ"
+          ],
+          "phase": "industrial_safety",
+          "precondition": "ППР и допуски"
+        }
+      ]
+    },
+    "E5:N": {
+      "stageId": "E5",
+      "lifecycleId": "N",
+      "mark": "running",
+      "works": [
+        {
+          "title": "Индивидуальные испытания механизмов без нагрузки",
+          "documents": [
+            "ПНР",
+            "ПРОТ-ИСП"
+          ],
+          "roles": [
+            "ПНР",
+            "АСУ ТП"
+          ],
+          "phase": "automation",
+          "precondition": "Монтаж узла принят"
+        }
+      ]
+    },
+    "E5:V": {
+      "stageId": "E5",
+      "lifecycleId": "V",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Формирование исполнительной документации по смонтированному",
+          "documents": [
+            "ИД"
+          ],
+          "roles": [
+            "ПТО",
+            "Подрядчик"
+          ],
+          "phase": "construction",
+          "precondition": "Акты подписаны"
+        }
+      ]
+    },
+    "E6:C": {
+      "stageId": "E6",
+      "lifecycleId": "C",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Согласование уставок и подключения с сетевой организацией",
+          "documents": [
+            "ТУ",
+            "ПРОТ-СОГЛ"
+          ],
+          "roles": [
+            "Согласующие",
+            "Электрик"
+          ],
+          "phase": "networks",
+          "precondition": "Схема питания финализирована"
+        }
+      ]
+    },
+    "E6:D": {
+      "stageId": "E6",
+      "lifecycleId": "D",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Доставка ЗИП, приборов и средств измерений",
+          "documents": [
+            "ГРАФ-ПОСТ"
+          ],
+          "roles": [
+            "Изготовитель",
+            "Техзаказчик"
+          ],
+          "phase": "technology",
+          "precondition": "Готовность помещений"
+        }
+      ]
+    },
+    "E6:M": {
+      "stageId": "E6",
+      "lifecycleId": "M",
+      "mark": "result",
+      "works": [
+        {
+          "title": "ЭОМ, КИП, заземление, молниезащита и слаботочные системы",
+          "documents": [
+            "ЭМ",
+            "ЭГ",
+            "ЭО",
+            "АСУ ТП",
+            "СС"
+          ],
+          "roles": [
+            "Электрик",
+            "АСУ ТП",
+            "Связь"
+          ],
+          "phase": "electrical",
+          "precondition": "Механизмы смонтированы"
+        },
+        {
+          "title": "Прокладка кабельных трасс и подключение шкафов",
+          "documents": [
+            "ЭМ",
+            "АСУ ТП"
+          ],
+          "roles": [
+            "Электрик",
+            "АСУ ТП"
+          ],
+          "phase": "electrical",
+          "precondition": "Трассы и проходки готовы"
+        }
+      ]
+    },
+    "E6:N": {
+      "stageId": "E6",
+      "lifecycleId": "N",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Индивидуальные испытания, настройка блокировок и защит",
+          "documents": [
+            "ПНР",
+            "ПРОТ-ИСП",
+            "АСУ ТП"
+          ],
+          "roles": [
+            "ПНР",
+            "АСУ ТП"
+          ],
+          "phase": "automation",
+          "precondition": "Постоянное питание подано"
+        },
+        {
+          "title": "Опробование под нагрузкой на технологическом продукте",
+          "documents": [
+            "ПНР",
+            "АКТ-ПНР"
+          ],
+          "roles": [
+            "ПНР",
+            "Технолог"
+          ],
+          "phase": "technology",
+          "precondition": "Механизмы проверены без нагрузки"
+        }
+      ]
+    },
+    "E6:V": {
+      "stageId": "E6",
+      "lifecycleId": "V",
+      "mark": "running",
+      "works": [
+        {
+          "title": "Обучение персонала, регламенты, подготовка приёмки",
+          "documents": [
+            "ЭД",
+            "ПНР"
+          ],
+          "roles": [
+            "Эксплуатация",
+            "ПНР",
+            "ОТ/ПБ"
+          ],
+          "phase": "automation",
+          "precondition": "Персонал назначен"
+        }
+      ]
+    },
+    "E7:A": {
+      "stageId": "E7",
+      "lifecycleId": "A",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Сопоставление фактических показателей с ТЭО",
+          "documents": [
+            "ТЭО",
+            "ПРОТ-ИСП"
+          ],
+          "roles": [
+            "Технолог",
+            "Заказчик"
+          ],
+          "phase": "technology",
+          "precondition": "Есть замеры"
+        }
+      ]
+    },
+    "E7:C": {
+      "stageId": "E7",
+      "lifecycleId": "C",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Согласование допуска объекта к эксплуатации",
+          "documents": [
+            "ЗОС",
+            "АКТ-ВВОД"
+          ],
+          "roles": [
+            "Согласующие",
+            "РТН",
+            "ОТ/ПБ"
+          ],
+          "phase": "industrial_safety",
+          "precondition": "При применимости надзора"
+        }
+      ]
+    },
+    "E7:M": {
+      "stageId": "E7",
+      "lifecycleId": "M",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Устранение замечаний и доработки по результатам опробования",
+          "documents": [
+            "РД-ЗАМЕЧ",
+            "АОСР"
+          ],
+          "roles": [
+            "Подрядчик",
+            "Стройконтроль"
+          ],
+          "phase": "construction",
+          "precondition": "Замечания зарегистрированы"
+        }
+      ]
+    },
+    "E7:N": {
+      "stageId": "E7",
+      "lifecycleId": "N",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Комплексное опробование под нагрузкой, акты ПНР",
+          "documents": [
+            "ПНР",
+            "АКТ-ПНР",
+            "ПРОТ-ИСП"
+          ],
+          "roles": [
+            "ПНР",
+            "ГИП",
+            "Технолог"
+          ],
+          "phase": "technology",
+          "precondition": "Индивидуальные испытания закрыты"
+        },
+        {
+          "title": "Проверка проектных показателей: производительность, потери, аспирация",
+          "documents": [
+            "ПРОТ-ИСП",
+            "ТХ"
+          ],
+          "roles": [
+            "Технолог",
+            "ПНР"
+          ],
+          "phase": "technology",
+          "precondition": "Сырьё и персонал готовы"
+        }
+      ]
+    },
+    "E7:V": {
+      "stageId": "E7",
+      "lifecycleId": "V",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Приёмка комиссией, передача объекта и документации",
+          "documents": [
+            "ПЕР",
+            "ИД",
+            "ЭД"
+          ],
+          "roles": [
+            "Заказчик",
+            "Техзаказчик",
+            "ПТО"
+          ],
+          "phase": "construction",
+          "precondition": "Акт ПНР подписан"
+        }
+      ]
+    },
+    "E8:A": {
+      "stageId": "E8",
+      "lifecycleId": "A",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Анализ фактических показателей первого сезона",
+          "documents": [
+            "ТЭО",
+            "ПРОТ-ИСП"
+          ],
+          "roles": [
+            "Технолог",
+            "Эксплуатация"
+          ],
+          "phase": "technology",
+          "precondition": "Есть данные эксплуатации"
+        }
+      ]
+    },
+    "E8:P": {
+      "stageId": "E8",
+      "lifecycleId": "P",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Архив проекта, завершение авторского надзора",
+          "documents": [
+            "АН",
+            "ИД"
+          ],
+          "roles": [
+            "ГИП"
+          ],
+          "phase": "planning",
+          "precondition": "Срок надзора истёк"
+        }
+      ]
+    },
+    "E8:N": {
+      "stageId": "E8",
+      "lifecycleId": "N",
+      "mark": "starting",
+      "works": [
+        {
+          "title": "Поддержка ПНР в гарантийный период",
+          "documents": [
+            "ПНР"
+          ],
+          "roles": [
+            "ПНР"
+          ],
+          "phase": "automation",
+          "precondition": "Заявки эксплуатации"
+        }
+      ]
+    },
+    "E8:V": {
+      "stageId": "E8",
+      "lifecycleId": "V",
+      "mark": "result",
+      "works": [
+        {
+          "title": "Акт ввода, ЗОС и разрешения при применимости",
+          "documents": [
+            "АКТ-ВВОД",
+            "ЗОС"
+          ],
+          "roles": [
+            "Заказчик",
+            "Согласующие",
+            "РТН"
+          ],
+          "phase": "industrial_safety",
+          "precondition": "Комиссия подписала приёмку"
+        },
+        {
+          "title": "Передача гарантий и регламента обслуживания",
+          "documents": [
+            "ГАРАНТ",
+            "ЭД"
+          ],
+          "roles": [
+            "Заказчик",
+            "Изготовитель",
+            "Эксплуатация"
+          ],
+          "phase": "construction",
+          "precondition": "Комплект документов принят"
+        }
+      ]
+    }
+  }
+}
