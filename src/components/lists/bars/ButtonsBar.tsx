@@ -22,7 +22,7 @@ interface ButtonsBarProps {
   material?: boolean; // true → MaterialButton (камень), false/undefined → Button
   items: SelectItem[]; // Список кнопок (id, name)
   stages?: StageItem[]; // Опциональные стадии (id совпадает с item.id)
-  selectedId: string | null; // Выбранная кнопка (id из items). null → ничего не выбрано.
+  selectedId: string | null; // Выбранная кнопка (id из items).
   onClick: (id: string) => void;
   onTooltipClick?: (id: string) => void;
   localePath?: string; // Базовый путь локализации. Для item.id = "general" ищет `${localePath}.general.name` и `${localePath}.general.tooltip`.
@@ -39,10 +39,14 @@ export function ButtonsBar({ flowDirection = "horizontal", textDirection = "hori
 
   const t = useTranslations(localePath);
 
+  // Создаём Map для быстрого поиска стадии по id кнопки.
   const stageMap = stages ? new Map(stages.map((s) => [s.id, s.stage])) : null;
 
+  // Определяем, вертикальная ли панель и вертикальный ли текст.
   const isVerticalFlow = flowDirection === "vertical";
   const isVerticalText = textDirection === "vertical";
+
+  // Если текст вертикальный, добавляем классы для кнопки, чтобы она была выше и уже.
   const verticalTextButtonClass = isVerticalText ? "h-auto px-2 py-3" : "";
 
   return (
@@ -57,8 +61,7 @@ export function ButtonsBar({ flowDirection = "horizontal", textDirection = "hori
         const stage = stageMap?.get(item.id);
         const isSelected = item.id === selectedId;
 
-        // Локализация: t.path(item.id) → { name, tooltip } (если localePath задан).
-        // Fallback — item.name / item.tooltip.
+        // Локализация: t.path(item.id) → { name, tooltip } (если localePath задан). Fallback — item.name / item.tooltip.
         const entry = localePath
           ? t.obj<LocaleEntry>(item.id)
           : undefined;

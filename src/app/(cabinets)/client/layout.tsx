@@ -10,33 +10,61 @@ import { SlidingDrawer } from "@/components/layouts/SlidingDrawer";
 import { DropdownSelect } from "@/components/lists/dropdowns/DropdownSelect";
 import { IconsBar } from "@/components/lists/bars/IconsBar";
 import { FileNavigator } from "@/components/lists/tree/FileNavigator";
-import { PropertiesView } from "@/components/lists/properties/PropertiesView";
-import { ActionsView } from "@/components/lists/actions/ActionsView";
+import { PropertiesPanel } from "@/components/lists/properties/PropertiesPanel";
+import { ActionsPanel } from "@/components/lists/actions/ActionsPanel";
 import { useClientState } from "@/stores/client/useClientState";
 import { useClientData } from "@/stores/client/useClientData";
-import { actions } from "@/stores/client/actions/fileManager.actions";
+import { actions } from "@/stores/client/actions";
 import { ButtonsBar } from '@/components/lists/bars/ButtonsBar';
 import { useClientViews, useFlowItems, useViewItems } from "@/stores/client/useClientViews";
 import { FlowTabs } from '@/components/lists/tabs/FlowTabs';
+import { Surface } from "@/components/panels/Surface";
+import { useSettingsStore } from "@/stores/useSettingsStore";
+import { usePropertiesStore } from "@/stores/client/usePropertiesStore";
+import { useActionsStore } from "@/stores/client/useActionsStore";
+import { DropupSelect } from "@/components/lists/dropdowns/DropupSelect";
+import { useTranslations } from "@/hooks/useTranslations";
 
-const ANIM = 300;
+/*
+  ClientLayout — основной layout для клиентской части приложения.
+  Содержит:
+  - Верхнюю панель с навигацией по проекту, этапам и представлениям
+  - Основную область с навигатором файлов, рабочей областью и панель со свойствами и действиями
+  - Side-панели (левую и правую), которые можно скрывать/показывать
+  - Использует локальное состояние для управления открытием/закрытием side-панелей
+  - Использует сторы для получения данных проекта, категорий, дисциплин, файлов и действий
+*/
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
+  const t = useTranslations();
+  const addSectionText = t.str("actions.addSection") ?? "Добавить раздел";
+  const duration = useSettingsStore((s) => s.drawerDuration);
+
 	// Side-панели — локальное UI-состояние
 	const [leftOpen, setLeftOpen] = useState(true);
 	const [rightOpen, setRightOpen] = useState(true);
-	const left = useAnimationLock(ANIM);
-	const right = useAnimationLock(ANIM);
+	const left = useAnimationLock(duration);
+	const right = useAnimationLock(duration);
 
 	// Сторы
 	const state = useClientState(useShallow((s) => s));
-	const data = useClientData(useShallow((s) => s));
+	const data = useClientData(useShallow((d) => d));
 
 	// Flow / View
 	const flows = useFlowItems();
 	const views = useViewItems();
 	const flow_setActive = useClientViews((s) => s.flow_setActive);
 	const view_setActive = useClientViews((s) => s.view_setActive);
+
+  // Свойства
+  const propertiesGroups = usePropertiesStore((s) => s.groups);
+  const updateProperty   = usePropertiesStore((s) => s.updateProperty);
+  const undoProperty     = usePropertiesStore((s) => s.undo);
+  const canUndo          = usePropertiesStore((s) => s.past.length > 0);
+
+  // Действия
+  const actions_items = useActionsStore((s) => s.items);
+  const action_perform = useActionsStore((s) => s.perform);
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
@@ -77,10 +105,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
 			{/* Основная область с навигатором файлов, рабочей областью и панель со свойствами и действиями */}		
       <main className="relative flex min-h-0 flex-1 overflow-hidden">
-        <SlidingTrack leftOpen={leftOpen} duration={ANIM}>
+        <SlidingTrack leftOpen={leftOpen} duration={duration}>
 					<aside className="flex min-h-0 w-[var(--nav-w)] shrink-0">
 						<nav className="flex w-12 min-h-0 shrink-0 flex-col border-r border-border">
-              <ButtonsBar label="Выбор категории"
+              <ButtonsBar label="Выбор категории" flowDirection="vertical" textDirection="vertical" material
                 items={data.category_items}
                 selectedId={state.category_activeId}
                 onClick={actions.category_setActive}
@@ -91,46 +119,47 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 onClick={actions.discipline_setActive}
               />
             </nav>
-            <FileNavigator label="Навигатор файлов"
-              items={data.tree_items}
-              selectedId={state.tree_selectedId}
-              expandedIds={state.tree_expandedIds}
-							isActive={state.manager_isActive}
-              onFileSelect={actions.file_setActive}
-              onFolderToggle={actions.folder_toggle}
-            />
+            <nav className="flex min-h-0 flex-1 flex-col">
+              <FileNavigator label="Навигатор файлов" className="min-h-0 flex-1 overflow-hidden"
+                items={data.tree_items}
+                selectedId={state.tree_selectedId}
+                expandedIds={state.tree_expandedIds}
+                isActive={state.manager_isActive}
+                onFileSelect={actions.file_setActive}
+                onFolderToggle={actions.folder_toggle}
+              />
+              <DropupSelect label="Добавить раздел" className="shrink-0 border-t border-border p-1.5"
+                text={addSectionText}
+                items={data.mark_items}
+                disabled={state.mark_buttonDisabled}
+                onSelect={actions.mark_select}
+              />
+            </nav>
           </aside>
 
-          <FlowViewport leftOpen={leftOpen} rightOpen={rightOpen} duration={ANIM}>
+          <FlowViewport leftOpen={leftOpen} rightOpen={rightOpen} duration={duration}>
             {children}
           </FlowViewport>
         </SlidingTrack>
 
-        <SlidingDrawer side="right" open={rightOpen} duration={ANIM}>
-					<aside className="flex min-h-0 w-[var(--props-w)] shrink-0 flex-col border-l border-border">
-						<PropertiesView label="Свойства"
-              className="flex-[3] min-h-0 overflow-y-auto border-b border-border"
-              rows={data.properties_rows}
-            />
-            {/* <ActionsView label="Действия"
-              className="flex-[2] min-h-0 overflow-y-auto"
-              items={data.actions_items}
-              onAction={actions.actions_run}
-            /> */}
-					</aside>
+        <SlidingDrawer side="right" open={rightOpen} duration={duration}>
+          <Surface material="glass" className="p-2">
+            <div className="flex min-h-0 flex-col gap-2">
+              <PropertiesPanel label="Свойства" className="flex-[4] min-h-0"
+                groups={propertiesGroups}
+                onChange={updateProperty}
+                onUndo={undoProperty}
+                canUndo={canUndo}
+              />
+              <ActionsPanel label="Действия" className="flex-[1] min-h-0"
+                items={actions_items}
+                onAction={action_perform}
+              />
+            </div>
+          </Surface>
         </SlidingDrawer>
       </main>
     </div>
   );
 }
 
-/*
-<SlidingDrawer side="right" open={rightOpen} duration={ANIM}>
-  <Surface material="glass" variant="fill" className="p-2">
-    <div className="flex min-h-0 flex-col gap-2">
-      <PropertiesPanel … />
-      <ActionsPanel … />
-    </div>
-  </Surface>
-</SlidingDrawer>
-*/

@@ -4,7 +4,8 @@
 import { useClientData } from "../useClientData";
 import { useClientState } from "../useClientState";
 import { useClientViews } from "../useClientViews";
-import { categoryKey, getCurrentContext, scopeKey, syncActiveFields, saveViewToScope, clearSidePanelsData } from "./context";
+import { categoryKey, scopeKey } from '@/stores/client/keys';
+import { getCurrentContext, syncActiveFields, saveViewToScope, clearSidePanelsData } from "./context";
 import { rebuildTree } from "./tree.build";
 import { restoreSelectedFile } from "./files.actions";
 import { getDisciplineOptions } from "@/utils/file-manager/get-discipline-options";
@@ -55,4 +56,36 @@ export const actions = {
     clearSidePanelsData();
     await restoreSelectedFile();
   },
+  async mark_select(mark: string) {
+    const ctx = getCurrentContext();
+    if (!ctx) return;
+
+    // const data = useClientData.getState();
+    // const workspace = data.workspacesByProject[ctx.projectId];
+    // if (!workspace) return;
+
+    // // Валидация: марка должна быть доступна для этой дисциплины
+    // const valid = workspace.marks.some((m) => m.code === mark);
+    // if (!valid) return;
+
+    // // 1. Сохранить view текущего scope
+    // saveViewToScope();
+
+    // // 2. Обновить выбранный файл на первый файл с этой маркой в текущем scope
+    // const newFileId = workspace.files.find(
+    //   (f) => f.discipline === ctx.discipline && f.mark === mark,
+    // )?.id;
+    // if (newFileId) {
+    //   useClientState.setState((s) => ({
+    //     file_selectedByDiscipline: {
+    //       ...s.file_selectedByDiscipline,
+    //       [scopeKey(ctx.projectId, ctx.categoryId, ctx.discipline)]: newFileId,
+    //     },
+    //   }));
+    //   rebuildTree();
+    //   syncActiveFields();
+    //   clearSidePanelsData();
+    //   await restoreSelectedFile();
+    // }
+  }
 };

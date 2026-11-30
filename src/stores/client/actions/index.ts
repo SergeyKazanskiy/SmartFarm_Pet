@@ -13,6 +13,7 @@ import { actions as categories } from "./categories.actions";
 import { actions as disciplines } from "./disciplines.actions";
 import { actions as files } from "./files.actions";
 import { actions as tree } from "./tree.actions";
+import { actions as actionsMenu } from "./actions.actions";
 
 export const actions = {
   ...views,         // set_flow, set_view
@@ -21,6 +22,7 @@ export const actions = {
   ...disciplines,   // discipline_setActive
   ...files,         // file_setActive, file_loadModel
   ...tree,          // folder_toggle
+  ...actionsMenu,   // action_perform
 };
 
 export type Actions = typeof actions;

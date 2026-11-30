@@ -4,9 +4,9 @@ export type IconState = "active" | "inactive" | "disabled";
 
 // Классы цветов — CSS-переменные, чтобы Tailwind видел статические строки
 const stateTextClass: Record<IconState, string> = {
-  active: "text-[var(--icon-active)]",
-  inactive: "text-[var(--icon-inactive)]",
-  disabled: "text-[var(--icon-disabled)]",
+  active:   "text-[var(--color-icon-active)]",
+  inactive: "text-[var(--color-icon-inactive)]",
+  disabled: "text-[var(--color-icon-disabled)]",
 };
 
 // Пропсы — interface

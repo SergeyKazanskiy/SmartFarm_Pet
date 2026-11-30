@@ -1,0 +1,244 @@
+Резюме проекта SmartFarm (для нового чата)
+
+1. Стек и версии
+
+json
+{
+  "next": "16.4.5",
+  "react": "19.3.0",
+  "react-dom": "19.3.0",
+  "zustand": "^5.1.0"
+}
+Tailwind v4 (@theme в CSS, не tailwind.config.ts)
+Zustand 5 + persist (где нужно)
+Supabase (Auth + БД, @supabase/ssr)
+Next-themes (светлая/тёмная через attribute="class")
+SCSS установлен, но новые стили — только Tailwind + CSS-переменные
+2. Структура src/
+
+text
+src/
+├── api/            # Supabase-клиент, fetch/axios
+├── app/            # только роутинг
+├── assets/         # шрифты, звуки, SVG
+├── components/     # UI-Kit (простые, без бизнес-логики)
+├── features/       # бизнес-блоки (flow-views, flow-editors, gantt, settings)
+├── hooks/          # глобальные хуки (useAudio, useMediaQuery, useClickOutside)
+├── locales/        # словари ru/en/uk + useTranslations
+├── settings/       # константы, дефолты, yaml
+├── stores/         # все Zustand-сторы
+├── styles/         # globals.css, theme.css, materials.css, effects.css, crystal.css, base.css
+├── types/          # глобальные контракты
+└── utils/          # чистые функции
+3. Конвенции кода
+
+Правило	Пример
+interface для контрактов/пропсов/моделей	interface SelectItem { id: string; name: string }
+type для union/алиасов/вычисляемых	type ButtonVariant = "primary" | "secondary"
+Tailwind первым, style только для динамики (числа, CSS-переменные из сторов)	className="rounded-lg", style={{ width: buttonSize }}
+Комментарии на русском, компактно	// Глобальный материал для Panel
+Одна строка над каждой функцией	// Пересчитывает дерево из workspace
+Стор без сеттеров для Record	Per-scope Record меняются через actions + syncActiveFields()
+Действия — в actions/*.ts, не в компонентах	actions.file_setActive(id)
+name — поле SelectItem из @/types, fallback для локализации	{ id, name, tooltip? }
+4. Дизайн-система (настраиваемая пользователем)
+
+Три слоя
+
+A. Токены (styles/theme.css, @theme):
+
+--radius-xs..xl = calc(базовое * var(--radius-scale))
+--shadow-sm/md/lg = calc(... * var(--shadow-scale))
+--elevation-1..3, --recess-sm/md
+--spacing-control-xs..lg (не масштабируются)
+--font-weight-normal/medium/semibold/bold = calc(... * var(--weight-scale))
+--duration-fast/normal/slow = calc(... / var(--speed-scale))
+B. Материалы (styles/materials.css, [data-material="..."]):
+
+Семейства: metal (gold/silver/platinum/copper/bronze), stone (granite/marble/porcelain), wood (5 оттенков), glass (frosted/clear/tinted), crystal (ruby/sapphire/emerald)
+Каждый материал задаёт: --surface-bg, --surface-fg, --surface-border, --surface-shadow, --surface-backdrop
+crystal особый — фасеты через .surface-crystal + ::before/::after (в styles/crystal.css)
+[data-material="none"] — нейтральный фон темы
+C. Эффекты (styles/effects.css):
+
+Слоты: hover, focus, pressed
+Эффекты: none, glow, shimmer, iridescence, pulse, press
+Глобально на :root[data-effect-hover="glow"] [data-interactive]:hover
+intensity-scale — общая на все эффекты, speed-scale — на скорость
+Множители (8 штук, types/ui-scales.ts)
+
+radius, shadow, elevation, recess, speed, intensity, weight, shift — диапазоны и дефолты в UI_SCALES.
+
+Палитры (types/palettes.ts)
+
+5 фиксированных: minimal, classic, luxury, natural, stone. Каждая = пресет материала + эффектов + множителей.
+
+Стор и мост
+
+useUIStore (stores/useUIStore.ts, persist) — material, materialFamilyVariants, effects, scales, activePaletteId
+UISync (components/theme/UISync.tsx) — пишет CSS-переменные на :root, ставит data-material, data-effect-*
+ThemeSync (существующий) — пишет --p-h, --p-l, --p-c для цветов
+5. Компоненты UI-Kit
+
+Поверхности (с useMaterialStyle)
+
+Компонент	Роль	material	Особенности
+Container	Блок/карточка	ContainerFamily (опционально)	Default: rounded-lg border shadow-sm p-4. Без material — нейтральный. relief?: "raised" | "sunken" | "flat"
+Surface	Декоративный фон	ContainerFamily (default "wood")	h-full w-full, без rounded/border/shadow/padding
+Panel	Container + header	ContainerFamily	title, actions, interactive?: false
+Plate	Шильдик	ContainerFamily (default "metal")	inline-flex, text-xs uppercase, relief default "raised"
+ContainerFamily = "metal" \| "stone" \| "wood" \| "glass" (без crystal).
+InteractiveFamily = ContainerFamily \| "crystal" (для Button).
+materialOverride — escape-hatch на конкретный материал.
+data-material ставится на элемент (не на :root) — CSS-переменные применяются к поддереву.
+
+useMaterialStyle(family?, override?) (hooks/ui/useMaterialStyle.ts) — резолвит family → variant из useUIStore.materialFamilyVariants, возвращает { materialId, hasMaterial, isCrystal, style }.
+
+Кнопки
+
+Компонент	Роль
+Button	Семантическая. variant: primary/secondary/outline/ghost/link, size: sm/md/lg. Токены темы
+MaterialButton	Декоративная. material: "stone" | "glass" | "crystal" (default "stone"), size
+IconButton	name: IconName, label, state: active/inactive/disabled, size, buttonSize, border
+EmojiButton	emoji: LogoIcon, size, buttonSize, label
+Общая база в components/ui/Button/shared.ts: buttonBaseClass, buttonSizeClass.
+
+Иконки
+
+components/icons/icon-paths.ts — IconName union + пути (все починены)
+components/icons/icon.tsx — <Icon name state size strokeWidth />
+components/icons/icon-button.tsx
+Tooltip (portal)
+
+TooltipProvider (components/ui/Tooltip/TooltipProvider.tsx) — обёртка в app/layout.tsx, один portal в body
+Tooltip — триггер: id, content: ReactNode | string, onTooltipClick?: (id) => void
+Позиционирование: сверху → снизу (если не влезает), клампинг по краям viewport
+Закрывается: scroll (capture), mousedown вне, Escape, mouseleave (150ms задержка)
+Не обрезается родителем (portal)
+Списки/бары
+
+ButtonsBar — label, flowDirection: horizontal/vertical, textDirection, material: boolean, items: SelectItem[], stages?: StageItem[], selectedId, onClick, onTooltipClick?, localePath?
+IconsBar — items: IconItem[] ({ id, name, iconName }), orientation, selectedId, onClick
+StageIndicator — обёртка с кружком стадии в правом верхнем углу. STAGE_COLORS в types/stage-colors.ts (pending/planned/active/done/error)
+Настройки
+
+SettingsPanel (features/settings/index.tsx) — 5 секций: Цвета (есть), Фон (есть), Материалы, Эффекты, UI
+CollapsibleSection, TokenRow, SliderControl
+helpers.ts — tByPath(dict, "a.b.c")
+6. Локализация
+
+ts
+// locales/index.ts
+export const useTranslations = () => {
+  const { language } = useLanguageStore();
+  return translations[language]; // { ru, en, uk }
+};
+Доступ через свойства: t.gantt.stageColumnTitle, t.flows.initial
+Нет t.str() / t.path() / t.obj() — это была старая версия, не используется
+Fallback-строки — в коде компонентов (например, GANTT_DEFAULT_LABELS)
+Хелперы сборки — buildGanttLabels(t) — чистая функция, не хук
+7. Клиент — кабинет
+
+Layout (app/(cabinets)/client/layout.tsx)
+
+leftOpen, rightOpen — useState (не в сторе)
+useAnimationLock(ANIM) — блокировка кнопок на время анимации
+Header: AsideToggle (left), DropdownSelect (проект), ClientFlowTabs, IconsBar (view), AsideToggle (right)
+Body: SlidingTrack (навигация + FlowViewport) + SlidingDrawer (справа, Surface material="glass" + PropertiesPanel + ActionsPanel)
+Компоненты layout
+
+SlidingTrack — translateX трека (width: calc(100% + --nav-w))
+FlowViewport — ширина flow-view с transition-delay на width (сужение после слайда при открытии)
+SlidingDrawer — правый overlay, translateX
+AsideToggle — кнопка ❮/❯ с locked
+Flow-views
+
+app/(cabinets)/client/page.tsx — единственный page, рендерит View по useActiveFlowView()
+page.tsx — все dynamic() импорты View + satisfies Record<FlowId, Record<ViewId, ComponentType>>
+flow-meta.ts — FLOW_META с defaultViewId и списком views
+useClientViews (stores/client/useClientViews.ts) — flow_selectedId, view_selectedId, viewByFlow, FLOW_META (привязка), селекторы useFlowItems, useViewItems, useActiveFlowView
+Режим (a) store-driven: URL не меняется, actions.set_flow / actions.set_view — оркестраторы
+features/flow-views/*/...View.tsx — 10 View-заглушек (initial/schema, design/schema+model3d+bpmn, production/kanban+gantt, delivery/installation/launch/management/list)
+8. Сторы и actions клиента
+
+useClientState (без persist)
+
+project_selected
+Источник правды: category_selectedByProject, discipline_selectedByCategory, file_selectedByDiscipline, folder_expandedByScope, view_selectedByScope
+Проекция: category_activeId, discipline_activeId, tree_selectedId, tree_expandedIds
+lastFileMark, manager_isActive
+useClientData (без persist)
+
+project_items, category_items, discipline_items, tree_items, workspacesByProject
+currentFileModel, properties_rows, actions_items, loading
+actions/* (stores/client/actions/)
+
+context.ts — getCurrentContext, findFileInTree, syncActiveFields, saveViewToScope, clearSidePanelsData, nextFileVersion, isCurrentFileVersion
+keys.ts — categoryKey, scopeKey
+tree.build.ts — rebuildTree
+files.actions.ts — file_setActive, file_loadModel, restoreSelectedFile
+views.actions.ts — set_flow, set_view
+categories.actions.ts, disciplines.actions.ts, projects.actions.ts, tree.actions.ts
+index.ts — сборка
+Правило дисциплины: после setState с Record → syncActiveFields().
+
+Правило марки: при клике файла (только file_setActive) — mark совпала → clearViewByFlow(), иначе resetToFirst(). При смене категории/дисциплины (category/discipline_setActive) — правило марки не применяется, view из view_selectedByScope.
+
+9. Feature gantt
+
+Файлы
+
+text
+features/gantt/
+├── data/elevator-gantt.data.json    # ВАШ, как есть
+├── model/
+│   ├── gantt.types.ts               # + GanttMilestone, + onSegmentClick/onMilestoneClick в props
+│   ├── gantt.constants.ts           # ВАШ
+│   ├── gantt.selectors.ts           # − дубликат GanttMilestone, экспорт из types
+│   ├── gantt.store.ts               # ВАШ
+│   └── gantt.actions.ts             # ВАШ
+├── ui/
+│   ├── GanttBands.tsx
+│   ├── GanttAxis.tsx
+│   ├── GanttRowView.tsx
+│   ├── GanttSegmentView.tsx
+│   ├── GanttCellTooltip.tsx         # rich content
+│   ├── GanttMilestones.tsx
+│   ├── GanttLegend.tsx
+│   ├── GanttKpi.tsx                 # Container, без material
+│   └── GanttChart.tsx               # root: Panel + KPI + bands + axis + rows + milestones + legend
+├── labels.ts                        # GanttLabels + GANTT_DEFAULT_LABELS + mergeLabels + buildGanttLabels(t)
+├── GanttContainer.tsx               # connected к стору
+└── index.ts
+Особенности
+
+Данные с сервера уже переведены, локально — только labels
+buildGanttLabels(t) — чистая функция (не хук), принимает t из useTranslations, возвращает GanttLabels
+GanttMilestone — в types.ts, не в selectors.ts (чтобы не было циклов)
+onSegmentClick?: (segment, cell) => void, onMilestoneClick?: (milestone) => void
+KPI-плашка: Container без material, 4 ячейки (paidPct, readinessPct, invoicedPct, duration), grid-cols-2 md:grid-cols-4
+showKpi?: boolean (default true)
+10. Недавние решения (важно не откатывать)
+
+Тема	Решение
+useShallow(s => s) в layout.tsx	✅ Оставить — layout использует всё
+Точечные селекторы в дочерних	✅ Да — useClientData(s => s.field)
+react-tracked	🟡 Fallback, если понадобится
+YAML + Zustand	YAML для дефолтов, Zustand для override (persist)
+Side-панели	useState в layout, не в сторе
+Panel vs Card	Card не добавлять — дубликат Container
+Container — опциональный material	✅ Нейтральный режим через [data-material="none"]
+Surface — обязательный размер	✅ h-full w-full по умолчанию
+Plate — crystal	❌ Не поддерживает
+Tooltip — portal	✅ Обязателен, не обрезается родителем
+11. Что осталось / в работе
+
+SettingsPanel — секции Материалы, Эффекты, UI (Цвета, Фон — есть)
+GanttChart — KPI готов, переключатель chart/table не сделан (gantt_viewMode в сторе есть)
+Zoom-кнопки для Gantt — zoomIn/zoomOut в actions, UI нет
+AccordionPanel — отложен (когда понадобится)
+prefers-reduced-motion — в base.css (!important), но speed-scale из стора может конфликтовать
+Ambient (погода за модалками) — отдельный стор, отложен
+properties_rows / actions_items — заполняются только когда внутри View выбран компонент
+12. Первый вопрос для нового чата
+

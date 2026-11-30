@@ -5,9 +5,9 @@ import { Icon, type IconState } from "./icon";
 import type { IconName } from "./icon-paths";
 
 const stateBorderClass: Record<IconState, string> = {
-  active: "border-[var(--icon-active)]",
-  inactive: "border-[var(--icon-inactive)]",
-  disabled: "border-[var(--icon-disabled)]",
+  active:   "border-[var(--color-icon-active)]",
+  inactive: "border-[var(--color-icon-inactive)]",
+  disabled: "border-[var(--color-icon-disabled)]",
 };
 
 interface IconButtonProps {
@@ -41,7 +41,7 @@ export function IconButton({
       onClick={isDisabled ? undefined : onClick}
       className={cn(
         "inline-flex items-center justify-center rounded p-0 m-0 border",
-        "transition-opacity transition-colors duration-200 ease-out",
+        "transition-colors duration-200 ease-out",
         border ? stateBorderClass[state] : "border-transparent",
         isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
       )}

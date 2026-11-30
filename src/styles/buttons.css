@@ -1,0 +1,42 @@
+/*
+  .raised-button — «физическая» кнопка с гранями (bevel), без материала.
+  - Raised (покой) → выпуклая: inset highlight сверху-слева, inset shade снизу-справа, внешняя elevation.
+  - Active (нажата) → вдавленная: inset глубже, внешняя тень снята, сдвиг вниз.
+  - Все размеры/контраст — от --intensity-scale / --shadow-scale / --recess-scale / --shift-scale.
+  - Без data-interactive: глобальные hover/focus эффекты не перетирают bevel.
+*/
+
+.raised-button {
+	box-shadow:
+		inset 1px 1px 0 color-mix(
+			in oklch,
+			var(--color-surface),
+			white calc(30% * var(--intensity-scale))
+		),
+		inset -1px -1px 0 color-mix(
+			in oklch,
+			var(--color-surface),
+			black calc(15% * var(--intensity-scale))
+		),
+		var(--elevation-1);
+	transition:
+		box-shadow var(--duration-fast) ease-out,
+		transform var(--duration-fast) ease-out,
+		background-color var(--duration-fast) ease-out;
+}
+
+.raised-button:active:not(:disabled) {
+	box-shadow:
+		inset 2px 2px calc(4px * var(--recess-scale)) color-mix(
+			in oklch,
+			var(--color-surface),
+			black calc(25% * var(--intensity-scale))
+		),
+		inset -1px -1px 0 color-mix(
+			in oklch,
+			var(--color-surface),
+			black calc(10% * var(--intensity-scale))
+		),
+		0 0 0 transparent; /* третий слой сохраняем для плавного transition */
+	transform: translateY(calc(1px * var(--shift-scale)));
+}

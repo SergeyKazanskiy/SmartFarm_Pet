@@ -1,0 +1,340 @@
+Применение, примерно такое:
+
+export function EditorSidebar() {
+  const groups = usePropertiesStore((s) => s.groups);
+  const updateProperty = usePropertiesStore((s) => s.updateProperty);
+  const undo = usePropertiesStore((s) => s.undo);
+  const canUndo = usePropertiesStore((s) => s.past.length > 0);
+
+  return (
+    <PropertiesPanel
+      title="Свойства"
+      groups={groups}
+      onChange={updateProperty}
+      onUndo={undo}
+      canUndo={canUndo}
+    />
+  );
+}
+
+Типы для PropertiesPanel:
+
+export type PropertyValue = string | number;
+
+interface BaseProperty {
+  id: string;
+  label: string;
+}
+
+export interface TextProperty extends BaseProperty {
+  type: 'text' | 'number';
+  value: string | number;
+  placeholder?: string;
+}
+
+export interface SelectProperty extends BaseProperty {
+  type: 'select';
+  value: string;
+  options: { label: string; value: string }[];
+}
+
+export interface RangeProperty extends BaseProperty {
+  type: 'range';
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  unit?: string;
+}
+
+export type PropertyItem = TextProperty | SelectProperty | RangeProperty;
+
+export interface PropertyGroup {
+  id: string;
+  title: string;
+  defaultOpen?: boolean; // По умолчанию будет true
+  items: PropertyItem[];
+}
+
+Хранилище:
+
+import { create } from 'zustand';
+import { PropertyGroup, PropertyValue } from './types';
+
+interface PropertiesState {
+  groups: PropertyGroup[];
+  past: PropertyGroup[][]; // Стек истории для Undo
+  lastEditedKey: string | null; // Чтобы не спамить в историю при движении слайдера
+
+  updateProperty: (groupId: string, propId: string, value: PropertyValue) => void;
+  undo: () => void;
+}
+
+const initialGroups: PropertyGroup[] = [
+  {
+    id: 'layout',
+    title: 'Размеры и позиция',
+    defaultOpen: true,
+    items: [
+      { id: 'width', label: 'Ширина', type: 'number', value: 320 },
+      { id: 'opacity', label: 'Прозрачность', type: 'range', value: 100, min: 0, max: 100, unit: '%' },
+    ],
+  },
+  {
+    id: 'appearance',
+    title: 'Оформление',
+    defaultOpen: true,
+    items: [
+      { id: 'titleText', label: 'Заголовок', type: 'text', value: 'Карточка', placeholder: 'Введите текст' },
+      {
+        id: 'blendMode',
+        label: 'Наложение',
+        type: 'select',
+        value: 'normal',
+        options: [
+          { label: 'Обычное', value: 'normal' },
+          { label: 'Умножение', value: 'multiply' },
+          { label: 'Экран', value: 'screen' },
+        ],
+      },
+    ],
+  },
+];
+
+export const usePropertiesStore = create<PropertiesState>((set, get) => ({
+  groups: initialGroups,
+  past: [],
+  lastEditedKey: null,
+
+  updateProperty: (groupId, propId, value) => {
+    const { groups, past, lastEditedKey } = get();
+    const editKey = `${groupId}:${propId}`;
+
+    // Сохраняем текущее состояние в историю только при переключении на новое свойство
+    const nextPast = lastEditedKey !== editKey ? [...past, groups] : past;
+
+    const nextGroups = groups.map((group) => {
+      if (group.id !== groupId) return group;
+      return {
+        ...group,
+        items: group.items.map((item) =>
+          item.id === propId ? ({ ...item, value } as typeof item) : item
+        ),
+      };
+    });
+
+    set({
+      groups: nextGroups,
+      past: nextPast,
+      lastEditedKey: editKey,
+    });
+  },
+
+  undo: () => {
+    const { past } = get();
+    if (past.length === 0) return;
+
+    const previous = past[past.length - 1];
+    const newPast = past.slice(0, past.length - 1);
+
+    set({
+      groups: previous,
+      past: newPast,
+      lastEditedKey: null,
+    });
+  },
+}));
+
+
+Компонент PropertiesPanel:
+
+import React from 'react';
+import { PropertyGroup, PropertyItem, PropertyValue } from './types';
+import { PropertyInput, PropertySelect, PropertyRange } from './PropertyControls';
+import { cn } from './utils';
+
+interface PropertiesPanelProps {
+  title: string;
+  groups: PropertyGroup[];
+  emptyText?: string;
+  onChange: (groupId: string, propId: string, value: PropertyValue) => void;
+  onUndo?: () => void;
+  canUndo?: boolean;
+  className?: string;
+}
+
+export function PropertiesPanel({
+  title,
+  groups,
+  emptyText = 'Нет доступных свойств',
+  onChange,
+  onUndo,
+  canUndo = false,
+  className,
+}: PropertiesPanelProps) {
+  const renderControl = (groupId: string, row: PropertyItem) => {
+    switch (row.type) {
+      case 'text':
+      case 'number':
+        return <PropertyInput prop={row} onChange={(val) => onChange(groupId, row.id, val)} />;
+      case 'select':
+        return <PropertySelect prop={row} onChange={(val) => onChange(groupId, row.id, val)} />;
+      case 'range':
+        return <PropertyRange prop={row} onChange={(val) => onChange(groupId, row.id, val)} />;
+    }
+  };
+
+  return (
+    <section
+      className={cn(
+        'flex min-h-0 w-full flex-col gap-2 overflow-hidden rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-800 shadow-sm',
+        className
+      )}
+    >
+      <header className="grid h-8 shrink-0 grid-cols-[1fr_auto_1fr] items-center text-xs font-semibold uppercase tracking-wide text-gray-500">
+        <div />
+        <h2 className="truncate text-center" title={title}>
+          {title}
+        </h2>
+        <div className="flex justify-end">
+          {onUndo && (
+            <button
+              type="button"
+              onClick={onUndo}
+              disabled={!canUndo}
+              title="Undo"
+              aria-label="Undo"
+              className="rounded p-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 disabled:pointer-events-none disabled:opacity-40"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M3 7v6h6" />
+                <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+              </svg>
+            </button>
+          )}
+        </div>
+      </header>
+
+      <div className="min-h-0 flex-1 overflow-auto">
+        {groups.length === 0 ? (
+          <p className="text-sm text-gray-400">{emptyText}</p>
+        ) : (
+          <div className="space-y-3">
+            {groups.map((group) => (
+              <details
+                key={group.id}
+                open={group.defaultOpen ?? true}
+                className="group rounded-md border border-gray-100 bg-gray-50/50 p-2"
+              >
+                <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-semibold text-gray-700 select-none [&::-webkit-details-marker]:hidden">
+                  {/* Иконка шеврона, поворачивается при открытии */}
+                  <svg
+                    className="h-3.5 w-3.5 shrink-0 text-gray-400 transition-transform duration-150 group-open:rotate-90"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                  <span className="truncate">{group.title}</span>
+                </summary>
+
+                <dl className="mt-2 divide-y divide-gray-200/70 border-t border-gray-200/70 pt-2">
+                  {group.items.map((r) => (
+                    <div
+                      key={r.id}
+                      className="grid grid-cols-[100px_1fr] items-center gap-3 py-1.5 text-sm first:pt-0 last:pb-0"
+                    >
+                      <dt className="truncate text-xs text-gray-500" title={r.label}>
+                        {r.label}
+                      </dt>
+                      <dd className="min-w-0">{renderControl(group.id, r)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+
+Отдельные контролы для свойств (PropertyControls):
+
+import React from 'react';
+import { TextProperty, SelectProperty, RangeProperty } from './types';
+
+// 1. Текстовое или числовое поле ввода
+export function PropertyInput({
+  prop,
+  onChange,
+}: {
+  prop: TextProperty;
+  onChange: (value: string | number) => void;
+}) {
+  return (
+    <input
+      type={prop.type}
+      value={prop.value}
+      placeholder={prop.placeholder}
+      onChange={(e) =>
+        onChange(prop.type === 'number' ? Number(e.target.value) : e.target.value)
+      }
+      className="h-7 w-full rounded border border-gray-200 bg-gray-50 px-2 text-xs text-gray-800 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none"
+    />
+  );
+}
+
+// 2. Выпадающий список
+export function PropertySelect({
+  prop,
+  onChange,
+}: {
+  prop: SelectProperty;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <select
+      value={prop.value}
+      onChange={(e) => onChange(e.target.value)}
+      className="h-7 w-full cursor-pointer rounded border border-gray-200 bg-gray-50 px-1.5 text-xs text-gray-800 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none"
+    >
+      {prop.options.map((opt) => (
+        <option key={opt.value} value={opt.value}>
+          {opt.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+// 3. Слайдер с отображением текущего значения
+export function PropertyRange({
+  prop,
+  onChange,
+}: {
+  prop: RangeProperty;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <div className="flex h-7 w-full items-center gap-2">
+      <input
+        type="range"
+        min={prop.min}
+        max={prop.max}
+        step={prop.step ?? 1}
+        value={prop.value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 accent-blue-600"
+      />
+      <span className="w-10 shrink-0 text-right font-mono text-xs text-gray-600">
+        {prop.value}
+        {prop.unit}
+      </span>
+    </div>
+  );
+}

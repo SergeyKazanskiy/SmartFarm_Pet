@@ -2,6 +2,7 @@
 
 import type { TreeItem } from '@/types/file-manager'
 import { TreeItemRow } from '@/components/ui/cells/TreeItemRow'
+import { cn } from "@/utils/cn";
 
 /*
 FileNavigator — компонент, который отображает навигацию по файлам проекта в виде дерева.
@@ -16,12 +17,13 @@ type Props = {
   isActive: boolean
   onFileSelect: (id: string) => void
   onFolderToggle: (id: string) => void
+  className?: string;
 }
 
-export function FileNavigator({ width = 240, items, selectedId, expandedIds, isActive, onFileSelect, onFolderToggle }: Props) {
+export function FileNavigator({ width = 240, items, selectedId, expandedIds, isActive, onFileSelect, onFolderToggle, className }: Props) {
   return (
     <div
-      className="h-full min-h-0 shrink-0 overflow-auto border-r border-[var(--border)] py-2"
+      className={cn(className, "h-full min-h-0 shrink-0 overflow-auto border-r border-[var(--border)] py-2")}
       style={{ width }}
       role="tree"
       aria-label="Файлы проекта"

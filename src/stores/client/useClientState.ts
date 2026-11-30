@@ -35,12 +35,13 @@ export interface ClientState {
   file_selectedByDiscipline: Record<string, string>; // Запоминает выбранный файл для каждой тройки project+category+discipline.
   folder_expandedByScope: Record<string, string[]>; // Раскрытые папки для каждой тройки project+category+discipline.
   view_selectedByScope: Record<string, { flowId: FlowId; viewId: ViewId }>; // Постоянная память view по scope.
-
+  
   // ── ПРОЕКЦИЯ ДЛЯ UI ──
   category_activeId: string | null; // Активная категория.
   discipline_activeId: string | null; // Активная дисциплина.
   tree_selectedId: string | null; // Активный файл.
   tree_expandedIds: string[]; // Раскрытые папки. Синхронизируются с folder_expandedByScope через syncActiveFields().
+  mark_buttonDisabled: boolean; // Флаг «кнопка марки недоступна» (для DropupSelect). Сбрасывается при смене project/category/discipline/file.
 
   // ── ВСПОМОГАТЕЛЬНОЕ ──
   lastFileMark: string | null; // Марка последнего активного файла. Нужна для правила марки при клике на файл в дереве: если марка совпадает — view не сбрасывается
@@ -63,6 +64,7 @@ export const useClientState = create<ClientState>()((set) => ({
   discipline_activeId: null,
   tree_selectedId: null,
   tree_expandedIds: [],
+  mark_buttonDisabled: true,
 
   lastFileMark: null,
   manager_isActive: false,

@@ -8,7 +8,7 @@
 import { create } from "zustand";
 import type { SelectItem } from "@/types/file-manager";
 import type { IconItem } from "@/components/lists/bars/IconsBar";
-import type { TreeItem, Workspace, FileModel } from "@/types/file-manager";
+import type { TreeItem, ProjectWorkspace, FileModel } from "@/types/file-manager";
 
 /** Ключи loading-флагов. */
 export type LoadingKey = "isProjectsLoading" | "isProjectLoading" | "isFileLoading";
@@ -30,10 +30,11 @@ export interface ClientData {
   project_items: SelectItem[]; // Список проектов (грузится через actions.projects_load)
   category_items: SelectItem[]; // Список сооружений (заполняется в project_select)
   discipline_items: IconItem[]; // Список дисциплин (заполняется в category_select)
+  mark_items: SelectItem[]; // Список марок (заполняется в discipline_select)
 
   // ── ДЕРЕВО ФАЙЛОВ ──
   tree_items: TreeItem[]; // Дерево для FileNavigator (пересобирается в rebuildTree)
-  workspacesByProject: Record<string, Workspace>; // Кэш «сырых» workspace по проекту. НЕ для рендера — только для локального построения дерева без повторных запросов при смене категории/дисциплины
+  workspacesByProject: Record<string, ProjectWorkspace>; // Кэш «сырых» workspace по проекту. НЕ для рендера — только для локального построения дерева без повторных запросов при смене категории/дисциплины
 
   // ── АКТИВНЫЙ ФАЙЛ ──
   currentFileModel: FileModel | null; // Модель выбранного файла (nodes/edges). Сбрасывается при смене файла/view
@@ -50,7 +51,7 @@ export interface ClientData {
   setCategoryItems: (items: SelectItem[]) => void;
   setDisciplineItems: (items: IconItem[]) => void;
   setTreeItems: (items: TreeItem[]) => void;
-  setWorkspace: (projectId: string, workspace: Workspace) => void;
+  setWorkspace: (projectId: string, workspace: ProjectWorkspace) => void;
   setCurrentFileModel: (model: FileModel | null) => void;
   setLoading: (key: LoadingKey, value: boolean) => void;
 }
@@ -59,6 +60,7 @@ export const useClientData = create<ClientData>()((set) => ({
   project_items: [],
   category_items: [],
   discipline_items: [],
+  mark_items: [],
   tree_items: [],
   workspacesByProject: {},
   currentFileModel: null,

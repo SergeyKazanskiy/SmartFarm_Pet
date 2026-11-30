@@ -35,7 +35,7 @@ const iconPaths: Record<IconName, string> = {
 
   // Редактор
   scissors: "M3 3l18 18M6 6l12 12M6 18l12-12",
-  undo: "M3 12a9 9 0 0 1 9-9h9M3 12l9 9",
+  undo: "M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11",
   redo: "M21 12a9 9 0 0 0-9-9H3M21 12l-9 9",
   copy: "M8 2h12v12H8zM2 8h12v12H2z",
   save: "M17 3H5a2 2 0 0 0-2 2v16h14V5a2 2 0 0 0-2-2z",

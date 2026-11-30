@@ -29,6 +29,7 @@ export const DropdownSelect: React.FC<Props> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const item = items.find((item) => item.id === selectedId) ?? null
 
+  // Закрытие по клику вне компонента
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
