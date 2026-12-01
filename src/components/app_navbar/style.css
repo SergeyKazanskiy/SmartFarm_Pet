@@ -1,0 +1,218 @@
+/*
+  AppShell — стили шапки сайта.
+  Зависят ТОЛЬКО от темы (light/dark). Не зависят от UI-настроек
+  (материалов, эффектов, множителей). Токены темы (--color-*) берутся
+  из @theme (colors.css), локальные (--header-*, --icon-*, --logo-*, --brand-ink)
+  определены здесь.
+*/
+
+/* ─── Локальные переменные: светлая тема ─── */
+:root {
+    --header-start: oklch(.94 .045 150);
+    --header-focus: oklch(.96 .05 105);
+    --header-end: oklch(.975 .016 200);
+    --header-border: oklch(1 0 0 / .85);
+    --header-shadow: 0 8px 20px oklch(.28 .04 160 / .07), 0 2px 3px oklch(.28 .04 160 / .04);
+    --icon-surface: oklch(1 0 0 / .52);
+    --icon-border: oklch(.64 .04 160 / .16);
+    --active-surface: oklch(1 0 0 / .65);
+    --logo-surface: oklch(.34 .07 160);
+    --logo-ink: oklch(.94 .12 130);
+    --brand-ink: oklch(.26 .035 160);
+  }
+  
+  /* ─── Локальные переменные: тёмная тема ─── */
+  .dark {
+    --header-start: oklch(.31 .048 160);
+    --header-focus: oklch(.32 .035 115);
+    --header-end: oklch(.245 .025 200);
+    --header-border: oklch(.55 .035 145 / .25);
+    --header-shadow: 0 10px 24px oklch(.1 .015 160 / .35), 0 2px 3px oklch(.1 .015 160 / .2);
+    --icon-surface: oklch(.58 .018 150 / .13);
+    --icon-border: oklch(.73 .025 155 / .15);
+    --active-surface: oklch(.72 .03 145 / .12);
+    --brand-ink: oklch(.97 .015 145);
+    --logo-surface: oklch(.78 .13 140);
+    --logo-ink: oklch(.26 .06 160);
+  }
+  
+  /* ─── Баннер ─── */
+  .app-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 68px;
+    padding: 0 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--header-border);
+    background-image: linear-gradient(
+      110deg,
+      var(--header-start) 0%,
+      var(--header-focus) 24%,
+      var(--header-start) 46%,
+      var(--header-end) 80%,
+      var(--header-focus) 100%
+    );
+    background-size: 180% 180%;
+    box-shadow: var(--header-shadow);
+  }
+  
+  @media (prefers-reduced-motion: no-preference) {
+    .app-header {
+      animation: app-header-iridescence 16s ease-in-out infinite alternate;
+    }
+  }
+  
+  @keyframes app-header-iridescence {
+    from { background-position: 0% 40%; }
+    to   { background-position: 100% 60%; }
+  }
+  
+  /* ─── Логотип ─── */
+  .app-header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  
+  .app-header-logo-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 7px 7px 13px 7px;
+    background-color: var(--logo-surface);
+    color: var(--logo-ink);
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    transition: filter 150ms ease;
+  }
+  
+  .app-header-logo-icon:hover {
+    filter: brightness(1.08);
+  }
+  
+  .app-header-logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--brand-ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  
+  .app-header-logo-text .accent {
+    color: var(--color-primary);
+  }
+  
+  /* ─── Разделитель ─── */
+  .app-header-divider {
+    width: 1px;
+    height: 23px;
+    flex-shrink: 0;
+    background-color: var(--icon-border);
+  }
+  
+  /* ─── Навигация ─── */
+  .app-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+  
+  .app-header-nav-item {
+    display: flex;
+    align-items: center;
+    height: 35px;
+    padding: 0 11px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    color: var(--color-muted-foreground);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  
+  .app-header-nav-item:hover {
+    background-color: var(--active-surface);
+    color: var(--color-foreground);
+  }
+  
+  .app-header-nav-item[data-active="true"] {
+    background-color: var(--active-surface);
+    border-color: var(--header-border);
+    color: var(--color-foreground);
+  }
+  
+  /* ─── Правая группа ─── */
+  .app-header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  /* ─── Кнопка входа / роль ─── */
+  .app-header-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 35px;
+    padding: 0 14px;
+    border-radius: 5px;
+    border: none;
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+  }
+  
+  .app-header-login:hover {
+    opacity: 0.85;
+  }
+  
+  /* ─── Круглая иконка-кнопка ─── */
+  .app-header-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--icon-border);
+    background-color: var(--icon-surface);
+    color: var(--color-foreground);
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+  
+  .app-header-icon:hover {
+    background-color: var(--active-surface);
+    transform: translateY(-1px);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .app-header-icon {
+      transition: background-color 150ms ease;
+    }
+    .app-header-icon:hover {
+      transform: none;
+    }
+  }
+  
+  /* ─── Флаг в круглой кнопке ─── */
+  .app-header-flag {
+    font-size: 16px;
+    line-height: 1;
+  }

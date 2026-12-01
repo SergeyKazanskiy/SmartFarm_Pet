@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { TooltipProvider } from '@/providers/TooltipProvider';
 import { Geist, Geist_Mono } from "next/font/google";
-import AppShell from "@/components/AppShell";
+import { AppShell } from "@/components/app_navbar";
 import "./globals.css";
 
 const geistSans = Geist({
