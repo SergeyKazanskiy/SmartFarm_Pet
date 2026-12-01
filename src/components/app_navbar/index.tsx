@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Icon } from "@/components/icons/icon";
-import OverlayProvider from "@/components/overlays/OverlayProvider";
+import OverlayProvider from "@/providers/OverlayProvider";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import { useLogoStore } from "@/stores/useLogoStore";
 import { useOverlayStore } from "@/stores/useOverlayStore";
@@ -140,7 +140,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 						</div>
 					</div>
 				</header>
-
+			
 				<main className="relative min-h-0 flex-1 overflow-hidden">
 					{children}
 				</main>

@@ -19,6 +19,7 @@
     --logo-surface: oklch(.34 .07 160);
     --logo-ink: oklch(.94 .12 130);
     --brand-ink: oklch(.26 .035 160);
+    --app-header-h: 80px; /* высота шапки: pt-3 (12) + min-h 68px */
   }
   
   /* ─── Локальные переменные: тёмная тема ─── */

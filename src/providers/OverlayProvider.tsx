@@ -2,11 +2,11 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useOverlayStore } from "@/stores/useOverlayStore";
-
-import MainBackdrop from "./MainBackdrop";
-import HeaderShield from "./HeaderShield";
-import PopupContainer from "./PopupContainer";
-import ModalContainer from "./ModalContainer";
+import MainBackdrop from "../components/overlays/MainBackdrop";
+import HeaderShield from "../components/overlays/HeaderShield";
+import PopupContainer from "../components/overlays/PopupContainer";
+import ModalContainer from "../components/overlays/ModalContainer";
+import WeatherBackdrop from "@/features/settings/Weather/WeatherBackdrop"
 
 /*
 	Компонент провайдера для управления оверлеями.
@@ -41,12 +41,11 @@ export default function OverlayProvider({ children }: Props) {
 
   return (
 		<div>
-    {/* <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden"> */}
       {children}
 
       {activeOverlay && (
         <>
-					<MainBackdrop onClick={activeOverlay.type === "popup" ? closeOverlay : undefined}/>
+					<WeatherBackdrop onClick={closeOverlay}/>
           <HeaderShield />
 
           {activeOverlay.type === "popup" && Feature && (

@@ -1,24 +1,41 @@
 {
 	"settings": {
 		"title": "Налаштування",
-			"sections": {
-				"colors": "Кольори",
-				"background": "Фон",
-				"materials": "Матеріали",
-				"effects": "Ефекти",
-				"ui": "Параметри"
-			},
-			"actions": {
-				"reset": "Скинути",
-				"resetSection": "Скинути секцію",
-				"resetAll": "Скинути все",
-				"close": "Закрити"
-			},
-			"controls": {
-				"modified": "Змінено"
-			}
+		"sections": {
+			"colors": "Кольори",
+			"background": "Фон",
+			"materials": "Матеріали",
+			"effects": "Ефекти",
+			"ui": "Параметри"
 		},
-
+		"actions": {
+			"reset": "Скинути",
+			"resetSection": "Скинути секцію",
+			"resetAll": "Скинути все",
+			"close": "Закрити"
+		},
+		"controls": {
+			"modified": "Змінено"
+		}
+	},
+	"ThemeMenu": {
+		"header": "Зовнішній вигляд",
+		"hue": "Відтінок",
+		"light": "Яскравість",
+		"chroma": "Кольорність"
+	},
+	"WhetherMenu": {
+		"header": "Погода",
+		"day": "День",
+		"night": "Ніч",
+		"sun": "Сонце",
+		"moon": "Місяць",
+		"stars": "Зірки",
+		"clouds": "Хмари",
+		"rain": "Дощ",
+		"snow": "Сніг",
+		"precipitation": "Опади"
+	},
 	"materials": {
 		"families": {
 			"metal": "Метал",

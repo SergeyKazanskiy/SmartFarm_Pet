@@ -1,72 +1,68 @@
-"use client";
-
-import { useTranslations } from "../locales/useTranslations";
-import { IconButton } from "@/components/icons/icon-button";
-import { useUIStore } from "@/stores/useUIStore";
-import { EFFECT_SLOTS, EFFECTS, type EffectId } from "@/types/effects";
-import { CollapsibleSection } from "../ui/CollapsibleSection";
-import { tByPath } from "../helpers";
+import { useThemeStore } from '@/stores/useThemeStore';
+import { PRESETS } from '@/types/theme-presets';
+import { useTranslations } from '../locales/useTranslations';
 import { cn } from "@/utils/cn";
+import { useId } from 'react';
 
 /*
-EffectsSection — компонент, который отображает секцию настроек эффектов.
+* Компонент для управления темой оформления приложения.
+* Использует глобальное состояние из themeStore для управления цветовой схемой и пресетами.
+* При переключении темы также обновляет время суток в weatherStore для синхронизации погодных эффектов.
+* Включает предустановленные темы, отображаемые в виде карточек с цветовой палитрой и названием.
 */
 
-export function ColorsSection() {
+export const ColorsSection = () => {
+  const { hue, lightness, chroma, setHue, setLightness, setChroma, applyPreset } = useThemeStore();
   const t = useTranslations();
-  const effects = useUIStore((s) => s.effects);
-  const setEffect = useUIStore((s) => s.setEffect);
-
-  const isModified = EFFECT_SLOTS.some((slot) => effects[slot.id] !== "none");
+  const baseId = useId();
 
   return (
-    <CollapsibleSection
-      title={t.settings.sections.effects}
-      actions={
-        isModified ? (
-          <IconButton
-            name="undo"
-            label={t.settings.actions.resetSection}
-            size={14}
-            buttonSize={28}
-            onClick={() => {
-              for (const slot of EFFECT_SLOTS) setEffect(slot.id, "none");
-            }}
-          />
-        ) : null
-      }
-    >
-      <div className="flex flex-col gap-3">
-        {EFFECT_SLOTS.map((slot) => {
-          const available = EFFECTS.filter((e) => e.slots.includes(slot.id));
-          const selectedId = effects[slot.id];
+    <section className={cn(`flex flex-col gap-3`, `themeSection`)}>
 
-          return (
-            <div key={slot.id} className="flex flex-col gap-1.5">
-              <span className="text-xs text-[var(--color-muted-foreground)]">
-                {tByPath(t as unknown as Record<string, unknown>, slot.labelKey)}
-              </span>
-              <div className="flex flex-wrap gap-1">
-                {available.map((effect) => (
-                  <button
-                    key={effect.id}
-                    type="button"
-                    onClick={() => setEffect(slot.id, effect.id as EffectId)}
-                    className={cn(
-                      "rounded-[var(--radius-sm)] px-2 py-1 text-xs transition-colors",
-                      selectedId === effect.id
-                        ? "bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
-                        : "text-[var(--color-foreground)] hover:bg-[var(--color-muted)]",
-                    )}
-                  >
-                    {tByPath(t as unknown as Record<string, unknown>, effect.labelKey)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          );
-        })}
+      {/* Hue */}
+      <div className="flex flex-col gap-4 py-2">
+        <div className="flex flex-col gap-1.5 mb-2">
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <label htmlFor={`${baseId}-hue`}>{t.ThemeMenu.hue}</label>
+            <span className="opacity-70">{hue}°</span>
+          </div>
+          <input type="range" min="0" max="360" value={hue} className="hue-slider" 
+            onChange={e => setHue(+e.target.value)}
+          />
+        </div>
+
+        {/* Lightness */}
+        <div className="flex flex-col gap-1.5">
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <label htmlFor={`${baseId}-light`}>{t.ThemeMenu.light}</label>
+            <span className="opacity-70">{Math.round(lightness * 100)}%</span>
+          </div>
+          <input type="range" min="0.3" max="0.9" step="0.01" value={lightness} className="w-full" 
+            onChange={e => setLightness(+e.target.value)}
+          />
+         </div>
+
+        {/* Chroma */}
+        <div className="flex flex-col gap-1.5">
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <label htmlFor={`${baseId}-chroma`}>{t.ThemeMenu.chroma}</label>
+            <span className="opacity-70">{chroma}</span>
+          </div>
+          <input type="range" min="0.3" max="0.9" step="0.01" value={chroma} className="w-full" 
+            onChange={e => setChroma(+e.target.value)}
+          />
+        </div>
       </div>
-    </CollapsibleSection>
+
+      {/* PRESETS */}
+      <div className="grid grid-cols-5 gap-0.5">
+        {Object.entries(PRESETS).map(([key, p]) => (
+          <button key={key} onClick={() => applyPreset(key as any)} className={cn(`flex flex-col gap-1.5 rounded-lg p-1`, `presetCard`)}>
+            <div style={{ backgroundColor: `oklch(${p.lightness} ${p.chroma} ${p.hue})` }} className="w-full h-7 rounded-md" />
+            <span className="truncate w-full">{key}</span>
+          </button>
+        ))}
+      </div>
+    </section>
   );
-}
+};

@@ -1,4 +1,5 @@
 import { getIconPath, type IconName } from "./icon-paths";
+import { cn } from "@/utils/cn";
 
 export type IconState = "active" | "inactive" | "disabled";
 
@@ -15,9 +16,10 @@ interface IconProps {
   state?: IconState;
   size?: number;
   strokeWidth?: number;
+  className?: string;
 }
 
-export function Icon({ name, state = "inactive", size = 24, strokeWidth = 2 }: IconProps) {
+export function Icon({ name, state = "inactive", size = 24, strokeWidth = 2, className }: IconProps) {
   return (
     <svg
       width={size}
@@ -30,7 +32,7 @@ export function Icon({ name, state = "inactive", size = 24, strokeWidth = 2 }: I
       strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
-      className={stateTextClass[state]}
+      className={cn(stateTextClass[state], className)}
     >
       <path d={getIconPath(name)} />
     </svg>

@@ -18,7 +18,24 @@
       "modified": "Modified"
     }
   },
-
+  "ThemeMenu": {
+    "header": "Appearance",
+    "hue": "Hue",
+    "light": "Lightness",
+    "chroma": "Chroma"
+  },
+  "WhetherMenu": {
+    "header": "Weather",
+    "day": "Day",
+    "night": "Night",
+    "sun": "Sun",
+    "moon": "Moon",
+    "stars": "Stars",
+    "clouds": "Clouds",
+    "rain": "Rain",
+    "snow": "Snow",
+    "precipitation": "Precipitation"
+  },
   "materials": {
     "families": {
       "metal": "Metal",

@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { IconButton } from "@/components/icons/icon-button";
 import { EmojiButton } from "@/components/ui/buttons/EmojiButton";
 import { UserMenu } from "@/components/lists/menu/UserMenu";
-import OverlayProvider from "@/components/overlays/OverlayProvider";
+import OverlayProvider from "@/providers/OverlayProvider";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import { useLogoStore } from "@/stores/useLogoStore";
 import { useOverlayStore } from "@/stores/useOverlayStore";

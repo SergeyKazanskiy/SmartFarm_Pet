@@ -10,6 +10,7 @@ import { MaterialsSection } from "./sections/MaterialsSection";
 import { EffectsSection } from "./sections/EffectsSection";
 import { UISection } from "./sections/UISection";
 import { cn } from "@/utils/cn";
+import "./style.css";
 
 /*
 SettingsPanel — компонент, который отображает панель настроек (popup справа). Пять сворачиваемых групп:
@@ -57,17 +58,17 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {/* <CollapsibleSection title={t.settings.sections.colors}> */}
+        <CollapsibleSection title={t.settings.sections.colors}>
           <ColorsSection />
-        {/* </CollapsibleSection> */}
-
-        {/* <CollapsibleSection title={t.settings.sections.background} defaultOpen={false}> */}
-          <BackgroundSection />
-        {/* </CollapsibleSection> */}
+        </CollapsibleSection>
 
         <MaterialsSection />
         <EffectsSection />
         <UISection />
+
+        <CollapsibleSection title={t.settings.sections.background} defaultOpen={false}>
+          <BackgroundSection />
+        </CollapsibleSection>
       </div>
     </div>
   );

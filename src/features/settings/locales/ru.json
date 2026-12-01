@@ -18,7 +18,24 @@
 			"modified": "Изменено"
 		}
 	},
-
+	"ThemeMenu": {
+		"header": "Оформление",
+		"hue": "Оттенок",
+		"light": "Яркость",
+		"chroma":"Цветовой тон"
+	  },
+	"WhetherMenu": {
+		"header": "Погода",
+		"day": "День",
+		"night": "Ночь",
+		"sun": "Солнце",
+		"moon": "Луна",
+		"stars": "Звёзды",
+		"clouds": "Облака",
+		"rain": "Дождь",
+		"snow": "Снег",
+		"precipitation": "Осадки"
+	},
 	"materials": {
 		"families": {
 			"metal": "Металл",
