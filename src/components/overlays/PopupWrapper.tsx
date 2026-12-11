@@ -37,7 +37,7 @@ export function PopupWrapper() {
 	}
 
 	return (
-		<ModalContainer size={activeOverlay.size}>
+		<ModalContainer size={activeOverlay.size} title={activeOverlay.title}>
 			<Feature />
 		</ModalContainer>
 	);

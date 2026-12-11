@@ -20,6 +20,7 @@ export type OverlayState =
       type: "modal";
       component: OverlayComponent;
       size: ModalSize;
+      title?: string;
     }
   | null;
 
@@ -27,7 +28,7 @@ type OverlayStore = {
   activeOverlay: OverlayState;
 
   openPopup: (component: OverlayComponent, options?: { position?: PopupPosition }) => void;
-  openModal: (component: OverlayComponent, options?: { size?: ModalSize }) => void;
+  openModal: (component: OverlayComponent, options?: { size?: ModalSize; title?: string }) => void;
   togglePopup: (component: OverlayComponent, options?: { position?: PopupPosition }) => void;
   closeOverlay: () => void;
 };
@@ -50,6 +51,7 @@ export const useOverlayStore = create<OverlayStore>((set) => ({
         type: "modal",
         component,
         size: options?.size ?? "md",
+        title: options?.title,
       },
     }),
 

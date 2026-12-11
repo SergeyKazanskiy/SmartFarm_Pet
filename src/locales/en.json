@@ -1,11 +1,11 @@
 {
-	"navbar": {
-		"SmartFarm": "Smart Farm",
+	"pages": {
+		"Smart": "Smart",
+		"Farm": "Farm",
 		"home": "Home",
 		"about": "About",
-		"contact": "Contact",
-		"login": "Login",
-		"signup": "Sign Up"
+		"services": "Services",
+		"contacts": "Contact"
 	},
 	"materials": {
 		"families": { "metal": "Metal", "stone": "Stone", "wood": "Wood", "glass": "Glass" },

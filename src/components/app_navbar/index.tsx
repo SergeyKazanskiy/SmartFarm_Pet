@@ -69,7 +69,7 @@ export function Navbar() {
 						<span aria-hidden="true">{logoEmoji}</span>
 					</button>
 					<Link href="/" className="app-header-logo-text">
-						Smart <span className="accent">Farm.</span>
+						{t.str("pages.Smart")} <span className="accent">{t.str("pages.Farm")}</span>
 					</Link>
 				</div>
 
@@ -86,6 +86,7 @@ export function Navbar() {
 								data-active={active}
 								aria-current={active ? "page" : undefined}
 							>
+								{/* {p.labelKey} */}
 								{t.str(p.labelKey) ?? p.href}
 							</Link>
 						);
@@ -107,7 +108,7 @@ export function Navbar() {
 					) : (
 						<button
 							type="button"
-							onClick={() => openModal(AuthModal, { size: "md" })}
+							onClick={() => openModal(AuthModal, { size: "md", title: t.str("auth.login") ?? "Войти" })}
 							className="app-header-login"
 						>
 							<Icon name="logIn" size={15} strokeWidth={1.6} />

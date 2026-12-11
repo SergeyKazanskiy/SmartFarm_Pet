@@ -1,10 +1,11 @@
 {
-	"navbar": {
-		"SmartFarm": "Умная ферма",
+	"pages": {
+		"Smart": "Умная",
+		"Farm": "Ферма",
 		"home": "Главная",
 		"about": "О нас",
 		"services": "Услуги",
-		"contact": "Контакты"
+		"contacts": "Контакты"
 	},
 	"materials": {
 	  "families": { "metal": "Металл", "stone": "Камень", "wood": "Дерево", "glass": "Стекло" },

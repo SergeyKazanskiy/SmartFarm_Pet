@@ -28,8 +28,18 @@ export default function WeatherBackdrop() {
 	const [isMounted, setIsMounted] = useState(false);
 	useEffect(() => setIsMounted(true), []); // Это сработает только на клиенте, после монтирования компонента
 
+	// Позиция контейнера: обновляется только когда overlay активен,
+	// и сохраняется на время fade-out после close.
+	const [persistedMode, setPersistedMode] = useState<"popup" | "modal">("popup");
+	useEffect(() => {
+		if (activeOverlay) {
+			setPersistedMode(activeOverlay.type === "modal" ? "modal" : "popup");
+		}
+	}, [activeOverlay]);
+
 	const isOpen = Boolean(activeOverlay); // Оверлей открыт, если есть активный оверлей
 	const isModal = activeOverlay?.type === "modal"; // Это нужно, чтобы правильно выставлять z-index и top для разных типов оверлеев
+	const isPopup = activeOverlay?.type === "popup";
 	const weatherVisible = isOpen && showWeather; // Погода видима только если открыт оверлей и включена в настройках
 	const darkVisible = isOpen && !showWeather; // Тёмный слой видим, если открыт оверлей, но погода выключена
 
@@ -40,7 +50,9 @@ export default function WeatherBackdrop() {
 	return createPortal(
 		<div
 			className={`pointer-events-none fixed inset-x-0 bottom-0 ${
-				isModal ? "top-0 z-40" : "top-[var(--app-header-h)] z-20"
+				persistedMode === "modal"
+					? "top-0 z-40"
+					: "top-[var(--app-header-h)] z-20"
 			}`}
 		>
 			{/* Тёмный слой */}
