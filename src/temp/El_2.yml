@@ -1,0 +1,40 @@
+US_ELECTRICAL_CONSTRUCTION_DOCUMENTS_ARCHITECTURE:
+  01_GENERAL_AND_LEGENDS: # Листы E-001, E-002 (Общие данные и легенда)
+    Electrical_Symbols_and_Abbreviations:
+      purpose: "Расшифровка условных графических обозначений и аббревиатур (RP, D/S, EMT, NEMA 3R)"
+    Electrical_General_Notes:
+      purpose: "Базовые требования к материалам (изоляция THHN, трубы EMT, мин. сечение 12 AWG, правила NEC)"
+    Feeder_and_Conduit_Schedule:
+      purpose: "Ключ-справочник кодов фидеров (например, 20.1, 110.3 -> размер трубы, сечение фаз, нейтрали и земли)"
+
+  02_FLOOR_PLANS: # Листы E-100..E-400 (Поэтажные планы)
+    Lighting_Plans:
+      purpose: "Расположение светильников, выключателей, датчиков и аварийного освещения"
+    Power_and_Receptacle_Plans:
+      purpose: "Розетки, силовые выводы, трассы кондуитов EMT, протяжные коробки (Pull Boxes), номера цепей (UP-G#25)"
+    Mechanical_and_Roof_Power_Plans:
+      purpose: "Питание оборудования ОВиК/ВК (вентиляторы, насосы, чиллеры), уличные рубильники (D/S NEMA 3R)"
+    Fire_Alarm_and_Low_Voltage_Plans:
+      purpose: "Пожарная сигнализация, СКУД, слаботочные сети (Division 27 / 28)"
+
+  03_RISER_AND_ONE_LINE_DIAGRAMS: # Листы E-500 (Однолинейные и стояковые схемы)
+    Single_Line_Diagram:
+      purpose: "Главная схема электроснабжения: от ввода/трансформатора и генератора (EM Power) до каждого щита"
+    Fault_Current_and_Coordination_Study:
+      purpose: "Расчёт токов короткого замыкания (AIC Rating) и селективности защиты"
+
+  04_SCHEDULES_AND_EQUIPMENT_TABLES: # Листы E-600..E-700 (Спецификации и таблицы — ваша рабочая зона)
+    Panelboard_Schedules:
+      purpose: "Таблицы нагрузок каждого распределительного щита (RP-PES-HCC-1E1, UP-G) с разбивкой по фазам A, B, C и слотам #1..#42"
+    Mechanical_and_Plumbing_Connection_Schedule:
+      purpose: "Сводная таблица подключения оборудования ОВиК и ВК (HP, KVA, FLA, Volts, OCP, Feeder, Disconnect)"
+    Lighting_Fixture_Schedule:
+      purpose: "Ведомость светильников (тип, мощность в Вт, напряжение 120/277 В, драйверы)"
+    Switchgear_and_Transformer_Schedules:
+      purpose: "Параметры главных распределительных устройств, АВР (ATS) и сухих понижающих трансформаторов (480V -> 208Y/120V)"
+
+  05_DETAILS_AND_SPECIFICATIONS: # Листы E-800 + Текстовая книга (CSI Division 26)
+    Installation_Details:
+      purpose: "Типовые узлы монтажа: крепление труб на кровле, заземление, проходки через противопожарные стены"
+    Project_Manual_Specifications:
+      purpose: "Текстовое ТЗ: требования к производителям, испытаниям, маркировке и сдаче объекта"

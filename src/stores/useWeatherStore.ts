@@ -32,7 +32,7 @@ interface WeatherState {
 export const useWeatherStore = create<WeatherState>()(
   persist(
     (set) => ({
-      showWeather: true,
+      showWeather: false,
       timeOfDay: 'day',
       precipitation: "rain",
       

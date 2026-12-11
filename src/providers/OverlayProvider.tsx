@@ -6,7 +6,7 @@ import MainBackdrop from "../components/overlays/MainBackdrop";
 import HeaderShield from "../components/overlays/HeaderShield";
 import PopupContainer from "../components/overlays/PopupContainer";
 import ModalContainer from "../components/overlays/ModalContainer";
-import WeatherBackdrop from "@/features/settings/Weather/WeatherBackdrop"
+import WeatherBackdrop from "@/components/overlays/WeatherBackdrop"
 
 /*
 	Компонент провайдера для управления оверлеями.

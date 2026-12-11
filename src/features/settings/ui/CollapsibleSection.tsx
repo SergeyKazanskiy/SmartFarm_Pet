@@ -19,7 +19,7 @@ interface CollapsibleSectionProps {
 
 export function CollapsibleSection({
   title,
-  defaultOpen = true,
+  defaultOpen = false,
   actions,
   children,
 }: CollapsibleSectionProps) {

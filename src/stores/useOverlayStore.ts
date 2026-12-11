@@ -28,6 +28,7 @@ type OverlayStore = {
 
   openPopup: (component: OverlayComponent, options?: { position?: PopupPosition }) => void;
   openModal: (component: OverlayComponent, options?: { size?: ModalSize }) => void;
+  togglePopup: (component: OverlayComponent, options?: { position?: PopupPosition }) => void;
   closeOverlay: () => void;
 };
 
@@ -50,6 +51,20 @@ export const useOverlayStore = create<OverlayStore>((set) => ({
         component,
         size: options?.size ?? "md",
       },
+    }),
+
+  togglePopup: (component, options) =>
+    set((state) => {
+      if (state.activeOverlay?.type === "popup" && state.activeOverlay.component === component) {
+        return { activeOverlay: null };
+      }
+      return {
+        activeOverlay: {
+          type: "popup",
+          component,
+          position: options?.position ?? "center",
+        },
+      };
     }),
 
   closeOverlay: () => set({ activeOverlay: null }),

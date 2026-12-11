@@ -1,0 +1,43 @@
+@keyframes weather-reveal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  
+  @keyframes weather-veil-fade-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+  
+  /* Погодный слой: медленный fade-in с ease-in-out + встроенная вуаль */
+  .overlay-weather[data-state="open"] {
+    animation: weather-reveal var(--fade-duration, 1400ms)
+               cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  
+  .overlay-weather[data-state="closed"] {
+    animation: overlay-fade-out var(--fade-duration, 1400ms)
+               cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  
+  /* Вуаль — стартует как «текущий фон» и растворяется */
+  .overlay-weather[data-state="open"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: weather-veil-fade-out var(--fade-duration, 1400ms)
+               cubic-bezier(0.4, 0, 0.2, 1) both;
+    z-index: 1;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .overlay-weather[data-state="open"],
+    .overlay-weather[data-state="closed"],
+    .overlay-weather[data-state="open"]::before {
+      animation: none;
+    }
+    .overlay-weather[data-state="open"]::before { display: none; }
+  }
