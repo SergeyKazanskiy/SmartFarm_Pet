@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { TooltipProvider } from "@/providers/TooltipProvider";
-import { Navbar } from "@/components/app_navbar";
+import { Navbar } from "@/features/navbar";
 import { PopupWrapper } from "@/components/overlays/PopupWrapper";
 import WeatherBackdrop from "@/components/overlays/WeatherBackdrop";
 import { Geist, Geist_Mono } from "next/font/google";

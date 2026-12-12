@@ -91,7 +91,7 @@ export default function AuthModal() {
   }
 
   return (
-    <div className="surface-golden-pocket p-2.5 grid grid-cols-2 h-full min-h-[inherit]">
+    <div className="surface-golden-pocket p-2.5 grid grid-cols-2 h-full min-h-100">
 
       {/* Левая половина */}
       <aside className="surface-golden auth-surface flex flex-col items-start gap-0 px-10 pt-5">

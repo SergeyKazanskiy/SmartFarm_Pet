@@ -35,6 +35,7 @@ export function Navbar() {
 	const pathname = usePathname();
 	const router = useRouter();
 
+	// Переключение темы и времени суток
 	const setTimeOfDay = useWeatherStore((s) => s.setTimeOfDay);
 	const { resolvedTheme, setTheme } = useTheme();
 	const themeIcon: IconName = resolvedTheme === "dark" ? "sun" : "moon";
@@ -43,31 +44,39 @@ export function Navbar() {
 		setTimeOfDay(resolvedTheme === "dark" ? "day" : "night");
 	}
 
+	// Переключение языка и логотипа
 	const language = useLanguageStore((s) => s.language);
 	const logo = useLogoStore((s) => s.logo);
 	const languageFlag = LANGUAGES[language].flag;
 	const logoEmoji = LOGO_ICONS[logo];
 
+	// Аутентификация пользователя
 	const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
 	const userRole = useAuthStore((s) => s.userRole);
 	const logout = useAuthStore((s) => s.logout);
 
+	// Открытие всплывающих окон и модальных окон
 	const openPopup = useOverlayStore((s) => s.openPopup);
 	const openModal = useOverlayStore((s) => s.openModal);
 	const togglePopup = useOverlayStore((s) => s.togglePopup);
 
+	// Получение локализованной строки роли пользователя
 	const roleLabel = t.str(`roles.${userRole}`) ?? userRole;
 
 	return (
 		<header className="shrink-0 px-3 pt-3">
 			<div className="app-header">
 				<div className="app-header-logo">
+
+					{/* Логотип */}
 					<button type="button" aria-label="Выбрать логотип"
 						className="app-header-logo-icon"
 						onClick={() => openPopup(LogoPicker, { position: "left" })}
 					>
 						<span aria-hidden="true">{logoEmoji}</span>
 					</button>
+
+					{/* Название сайта */}
 					<Link href="/" className="app-header-logo-text">
 						{t.str("pages.Smart")} <span className="accent">{t.str("pages.Farm")}</span>
 					</Link>
@@ -75,6 +84,7 @@ export function Navbar() {
 
 				<div className="app-header-divider" aria-hidden="true" />
 
+				{/* Навигация по статическим страницам */}
 				<nav className="app-header-nav" aria-label="Основная навигация">
 					{STATIC_PAGES.map((p) => {
 						const active = pathname === p.href;
@@ -94,21 +104,20 @@ export function Navbar() {
 				</nav>
 
 				<div className="app-header-actions">
+
+					{/* Кнопка входа или меню пользователя */}
 					{isAuthenticated ? (
 						<HeaderUserMenu
 							roleLabel={roleLabel}
 							profileLabel={t.str("auth.profile") ?? "Профиль"}
 							logoutLabel={t.str("auth.logout") ?? "Выйти"}
 							onProfile={() => router.push("/profile")}
-							onLogout={() => {
-								logout();
-								router.push("/");
-							}}
+							onLogout={() => {logout(); router.push("/"); }}
 						/>
 					) : (
 						<button
 							type="button"
-							onClick={() => openModal(AuthModal, { size: "md", title: t.str("auth.login") ?? "Войти" })}
+							onClick={() => openModal(AuthModal, { size: "sm" })}
 							className="app-header-login"
 						>
 							<Icon name="logIn" size={15} strokeWidth={1.6} />
@@ -118,6 +127,7 @@ export function Navbar() {
 
 					<div className="app-header-divider" aria-hidden="true" />
 
+					{/* Кнопки действий: тема, язык, настройки */}	
 					<HeaderIconButton name={themeIcon} label="Тема"
 						onClick={toggleTheme}
 					/>
