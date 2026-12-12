@@ -161,3 +161,74 @@
     --surface-shadow: var(--shadow-sm);
     --surface-backdrop: none;
   }
+
+
+
+/* ─── Утилитарные поверхности: золото / гравировка ─── */
+/* Не зависят от темы и UI-настроек — для «золотой» эстетики (auth-модалка). */
+
+/* Золотой линейный градиент (было: @mixin golden-surface) */
+.surface-golden {
+    background: linear-gradient(135deg, #d4af37, #f9f295, #b8860b);
+  }
+  
+  /* Вогнутое золото «карманные часы» + бегущий блик
+     (было: @mixin container-golden-pocket-watch) */
+  .surface-golden-pocket {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(
+      ellipse at center,
+      #ffd700 0%,
+      #e6b800 50%,
+      #b8860b 100%
+    );
+    border: 2px solid #daa520;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .surface-golden-pocket::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 60%,
+      transparent 100%
+    );
+    animation: gold-glint 5.5s infinite ease-in-out;
+    pointer-events: none;
+  }
+  
+  /* Полоска блеска */
+  @keyframes gold-glint {
+    0%   { left: -150%; }
+    14%  { left: 100%;  }
+    100% { left: 100%;  }
+  }
+  
+  /* Гравировка (было: @mixin engraving-style) */
+  .text-engraved {
+    font-family: serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(139, 101, 8, 0.7);
+    text-shadow:
+      -1px -1px 1px rgba(0, 0, 0, 0.3),
+       1px  1px 1px rgba(255, 255, 255, 0.3);
+    opacity: 0.8;
+    display: block;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .surface-golden-pocket::after {
+      animation: none;
+    }
+  }

@@ -137,3 +137,21 @@
     pointer-events: none;
     z-index: 2;
   }
+
+  /* ─── Flash при клике (one-shot) ─── */
+
+@keyframes crystal-flash {
+  0%   { filter: brightness(2)   saturate(1.4); }
+  30%  { filter: brightness(1.5) saturate(1.2); }
+  100% { filter: brightness(1)   saturate(1);   }
+}
+
+.crystal-flash {
+  animation: crystal-flash 700ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-flash {
+    animation-duration: 200ms;
+  }
+}

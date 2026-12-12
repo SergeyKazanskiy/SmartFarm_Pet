@@ -10,7 +10,7 @@ import OverlayProvider from "@/providers/OverlayProvider";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import { useLogoStore } from "@/stores/useLogoStore";
 import { useOverlayStore } from "@/stores/useOverlayStore";
-import { useAuthStore } from "@/features/auth/stores/useAuthStore";
+import { useAuthStore } from "@/stores/useAuthStore";
 import { LANGUAGES } from "@/types/languages";
 import { LOGO_ICONS } from "@/types/logo-icons";
 import { useTranslations } from "@/hooks/useTranslations";

@@ -50,4 +50,14 @@
     /* Easing */
     --ease-out-expo:    cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Семантические размерные токены (не путать с tailwind-scale)
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem; */
+
+    /* Границы */
+    --border-thin:  1px;
+    --border-thick: 2px;
   }

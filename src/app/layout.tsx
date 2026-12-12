@@ -7,6 +7,13 @@ import WeatherBackdrop from "@/components/overlays/WeatherBackdrop";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+/*
+* Это корневой макет приложения. Он охватывает все страницы и компоненты.
+* В него входят провайдеры для темы оформления и всплывающих подсказок, панель навигации,
+* а также фоновое изображение, связанное с погодой.
+* Кроме того, макет задает глобальные стили и шрифты.
+*/
+
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
@@ -29,7 +36,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 					</TooltipProvider>
 				</ThemeProvider>
 
-				{/* WeatherBackdrop вне провайдеров — как ты проверил, работает */}
 				<WeatherBackdrop />
 			</body>
 		</html>

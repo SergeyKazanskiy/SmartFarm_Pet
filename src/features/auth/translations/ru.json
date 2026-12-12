@@ -1,0 +1,207 @@
+{
+  "modal": {
+    "title_login": "С возвращением",
+    "title_register": "Создать аккаунт"
+  },
+  "tabs": {
+    "login": "Вход",
+    "register": "Регистрация"
+  },
+  "steps": {
+    "PasswordRecovery": "Восстановление пароля",
+    "ConfirmationEmail": "Подтверждение почты",
+    "SettingNewPassword": "Установка нового пароля"
+  },
+  "EmailSetting": {
+    "title": "Восстановление пароля",
+    "subtitle": "Не волнуйтесь, это случается с каждым. Давайте поможем вам вернуться в систему.",
+    "description": "Введите адрес электронной почты, чтобы получить код подтверждения",
+    "input": {
+      "label": "Email",
+      "placeholder": "Введите адрес электронной почты"
+    },
+    "phone": {
+      "label": "Телефон",
+      "placeholder": "+7 (999) 123-45-67"
+    },
+    "buttons": {
+      "back": "Назад",
+      "next": "Отправить код"
+    }
+  },
+  "EmailVerification": {
+    "description": "Откройте свою почту, скопируйте 6-значный код и вставьте его в форму",
+    "summary": "Мы отправили 6-значный код на",
+    "instruction": "Пожалуйста, введите его ниже для подтверждения аккаунта",
+    "note": "Код действителен в течение 10 минут",
+    "resend": {
+      "prompt": "Не получили код? ",
+      "cooldown": "Отправить повторно через 00:",
+      "button": "Отправить еще раз"
+    },
+    "buttons": {
+      "back": "Назад",
+      "next": "Далее"
+    }
+  },
+  "PasswordSettings": {
+    "description": "Введите новый пароль для вашего аккаунта",
+    "inputs": {
+      "password_label": "Пароль",
+      "password_placeholder": "••••••••",
+      "confirmation_label": "Подтверждение пароля",
+      "confirmation_placeholder": "••••••••"
+    },
+    "confirmation": {
+      "label": "Подтвердите пароль",
+      "placeholder": "••••••••"
+    },
+    "buttons": {
+      "back": "Назад",
+      "next": "Установить"
+    }
+  },
+  "PasswordSuccess": {
+    "title": "Пароль успешно изменён",
+    "summary": "Теперь вы можете использовать новый пароль для входа в систему",
+    "button": {
+      "next": "Перейти к входу"
+    }
+  },
+  "login": {
+    "description": "Пожалуйста, введите свои учетные данные для входа в систему",
+    "inputs": {
+      "email_label": "Email",
+      "email_placeholder": "you@example.com",
+      "password_label": "Пароль",
+      "password_placeholder": "••••••••"
+    },
+    "buttons": {
+      "back": "Назад",
+      "next": "Войти",
+      "forgot_password": "Забыли пароль?"
+    }
+  },
+  "ClientSetting": {
+    "description": "Пожалуйста, заполните информацию о себе, чтобы мы могли лучше обслуживать вас",
+    "inputs": {
+      "first_name_label": "Имя",
+      "first_name_placeholder": "Иван",
+      "last_name_label": "Фамилия",
+      "last_name_placeholder": "Иванов",
+      "role_label": "Роль",
+      "roles": {
+        "client": "Клиент",
+        "employee": "Исполнитель",
+        "engineer": "Инженер"
+      }
+    },
+    "buttons": {
+      "back": "Назад",
+      "next": "Далее"
+    }
+  },
+  "CompanySetting": {
+    "description": "Пожалуйста, заполните информацию о вашей компании, чтобы мы могли лучше обслуживать вас",
+    "inputs": {
+      "company_name_label": "Название компании",
+      "company_name_placeholder": "ООО Ромашка",
+      "position_label": "Должность",
+      "position_placeholder": "Руководитель, Исполнитель и т.д."
+    },
+    "buttons": {
+      "back": "Назад",
+      "next": "Далее"
+    }
+  },
+  "validation": {
+    "password": {
+      "tooShort": "Пароль слишком короткий. Он должен быть не менее 8 символов",
+      "lettersAndNumbers": "Пароль должен содержать как буквы, так и цифры",
+      "requireUppercase": "Пароль должен содержать хотя бы одну заглавную букву",
+      "mustMatch": "Пароли не совпадают"
+    },
+    "email": {
+      "invalid": "Неверный email"
+    },
+    "phone": {
+      "invalid": "Неверный номер телефона. Формат: +7 (999) 123-45-67"
+    },
+    "name": {
+      "invalid": "Недопустимое имя. Используйте только буквы"
+    }
+  },
+  "errors": {
+    "login_failed": "Неверный email или пароль",
+    "register_failed": "Ошибка регистрации. Попробуйте ещё раз."
+  },
+  "verify_email": {
+    "title": {
+      "desktop": "Подтверждение почты",
+      "mobile": "Подтверждение почты"
+    },
+    "codeSentTo": "Мы отправили 6-значный код на",
+    "enterBelow": "Пожалуйста, введите его ниже для подтверждения аккаунта",
+    "codeValid": "Код действителен в течение 10 минут",
+    "resend": {
+      "prompt": "Не получили код? ",
+      "cooldown": "Отправить повторно через 00:",
+      "button": "Отправить еще раз"
+    },
+    "errorMessage": "",
+    "cancel": "Отмена",
+    "submit": "Подтвердить",
+    "loading": "Загрузка...",
+    "next": {
+      "back": "Назад",
+      "next": "Далее",
+      "skip": "Пропустить"
+    }
+  },
+  "api": {
+    "auth": {
+      "login": {
+        "loading": "Вход в систему...",
+        "success": "Вы успешно вошли в систему!"
+      },
+      "register": {
+        "loading": "Регистрация...",
+        "success": "Аккаунт успешно создан!"
+      },
+      "otp": {
+        "loading": "Отправляем код...",
+        "success": "Код успешно отправлен!"
+      },
+      "verifyEmail": {
+        "loading": "Подтверждение email...",
+        "success": "Email успешно подтвержден!"
+      },
+      "updatePassword": {
+        "loading": "Обновление пароля...",
+        "success": "Пароль успешно обновлен!"
+      },
+      "logout": {
+        "loading": "Выход из системы...",
+        "success": "Вы успешно вышли из системы!"
+      }
+    },
+    "profile": {
+      "create": {
+        "loading": "Создание профиля...", 
+        "success": "Профиль создан успешно!"
+      },
+      "get": {
+        "loading": "Загрузка профиля...",
+        "success": "Данные получены"
+      },
+      "update": {
+        "loading": "Обновление данных...",
+        "success": "Изменения сохранены"
+      },
+      "delete": {
+        "loading": "Удаление...",
+        "success": "Профиль успешно удален"
+      }
+    }
+  }
+}

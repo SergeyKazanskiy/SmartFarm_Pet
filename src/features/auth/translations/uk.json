@@ -1,0 +1,207 @@
+{
+	"modal": {
+			"title_login": "З поверненням",
+			"title_register": "Створити акаунт"
+			},
+	"tabs": {
+			"login": "Вхід",
+			"register": "Реєстрація"
+	},
+	"steps": {
+			"PasswordRecovery": "Відновлення пароля",
+			"ConfirmationEmail": "Підтвердження пошти",
+			"SettingNewPassword": "Встановлення нового пароля"
+	},
+	"EmailSetting": {
+			"title": "Відновлення пароля",
+			"subtitle": "Не хвилюйтеся, це трапляється з кожним. Давайте допоможемо вам повернутися в систему.",
+			"description": "Введіть адресу електронної пошти, щоб отримати код підтвердження",
+			"input": {
+					"label": "Email",
+					"placeholder": "Введіть адресу електронної пошти"
+			},
+			"phone": {
+					"label": "Телефон",
+					"placeholder": "+7 (999) 123-45-67"
+			},
+			"buttons": {
+					"back": "Назад",
+					"next": "Відправити код"
+			}
+	},
+	"EmailVerification": {
+			"description": "Відкрийте свою пошту, скопіюйте 6-значний код і вставте його у форму",
+			"summary": "Ми надіслали 6-значний код на",
+			"instruction": "Будь ласка, введіть його нижче для підтвердження акаунта",
+			"note": "Код дійсний протягом 10 хвилин",
+			"resend": {
+					"prompt": "Не отримали код? ",
+					"cooldown": "Відправити повторно через 00:",
+					"button": "Відправити ще раз"
+			},
+			"buttons": {
+					"back": "Назад",
+					"next": "Далі"
+			}
+	},
+	"PasswordSettings": {
+			"description": "Введіть новий пароль для вашого акаунта",
+			"inputs": {
+					"password_label": "Пароль",
+					"password_placeholder": "••••••••",
+					"confirmation_label": "Підтвердження пароля",
+					"confirmation_placeholder": "••••••••"
+			},
+			"confirmation": {
+					"label": "Підтвердіть пароль",
+					"placeholder": "••••••••"
+			},
+			"buttons": {
+					"back": "Назад",
+					"next": "Далі"
+			}
+	},
+	"PasswordSuccess": {
+			"title": "Пароль успішно змінено",
+			"summary": "Тепер ви можете використовувати новий пароль для входу в систему",
+			"buttons": {
+					"next": "Перейти до входу"
+			}
+	},
+	"login": {
+			"description": "Будь ласка, введіть свої облікові дані для входу в систему",
+			"inputs": {
+					"email_label": "Email",
+					"email_placeholder": "Введіть адресу електронної пошти",
+					"password_label": "Пароль",
+					"password_placeholder": "••••••••"
+			},
+			"buttons": {
+					"login": "Увійти",
+					"forgot_password": "Забули пароль?",
+					"register": "Створити акаунт"
+			}
+	},
+	"ClientSetting": {
+			"description": "Будь ласка, заповніть інформацію про себе, щоб ми могли краще обслуговувати вас",
+			"inputs": {
+					"first_name_label": "Ім'я",
+					"first_name_placeholder": "Іван",
+					"last_name_label": "Прізвище",
+					"last_name_placeholder": "Іванов",
+					"role_label": "Роль",
+					"roles": {
+							"client": "Клієнт",
+							"employee": "Виконавець",
+							"engineer": "Інженер"
+					}
+			},
+			"buttons": {
+					"back": "Назад",
+					"next": "Далі"
+			}
+	},
+	"CompanySetting": {
+			"description": "Будь ласка, заповніть інформацію про компанію, щоб ми могли краще обслуговувати вас",
+			"inputs": {
+					"company_name_label": "Назва компанії",
+					"company_name_placeholder": "Введіть назву компанії",
+					"position_label": "Посада",
+					"position_placeholder": "Введіть вашу посаду"
+			},
+			"buttons": {
+					"back": "Назад",
+					"next": "Далі"
+			}
+	},
+	"validation": {
+			"password": {
+					"tooShort": "Пароль занадто короткий. Він повинен містити не менше 8 символів",
+					"lettersAndNumbers": "Пароль повинен містити як літери, так і цифри",
+					"requireUppercase": "Пароль повинен містити хоча б одну велику літеру",
+					"mustMatch": "Паролі не збігаються"
+			},
+			"email": {
+					"invalid": "Невірний email"
+			},
+			"phone": {
+					"invalid": "Невірний номер телефону. Формат: +7 (999) 123-45-67"
+			},
+			"name": {
+					"invalid": "Недопустиме ім'я. Використовуйте лише літери"
+			}
+	},
+	"errors": {
+			"login_failed": "Невірний email або пароль",
+			"register_failed": "Помилка реєстрації. Спробуйте ще раз."
+	},
+	"verify_email": {
+			"title": {
+				"desktop": "Підтвердження пошти",
+				"mobile": "Підтвердження пошти"
+			},
+			"codeSentTo": "Ми відправили 6-значний код на",
+			"enterBelow": "Будь ласка, введіть його нижче для підтвердження облікового запису",
+			"codeValid": "Код дійсний протягом 10 хвилин",
+			"resend": {
+				"prompt": "Не отримали код?",
+				"cooldown": "Надіслати повторно через 00:",
+				"button": "Надіслати ще раз"
+			},
+			"errorMessage": "",
+			"cancel": "Скасування",
+			"submit": "Підтвердити",
+			"loading": "Завантаження...",
+			"next": {
+				"back": "Назад",
+				"next": "Далі",
+				"skip": "Пропустити"
+			}
+		},
+		"api": {
+			"auth": {
+				"login": {
+					"loading": "Вхід у систему...",
+					"success": "Вхід успішний"
+				},
+					"register": {
+							"loading": "Реєстрація...",
+							"success": "Реєстрація успішна"
+					},
+					"otp": {
+							"loading": "Надсилаємо код...",
+							"success": "Код успішно відправлений!"
+						},
+						"verifyEmail": {
+							"loading": "Підтвердження email...",
+							"success": "Email успішно підтверджено!"
+						},
+						"updatePassword": {
+							"loading": "Оновлення пароля...",
+							"success": "Пароль успішно оновлено!"
+						},
+						"logout": {
+							"loading": "Вихід із системи...",
+							"success": "Ви успішно вийшли із системи!"
+						}
+					},
+					"profile": {
+							"create": {
+									"loading": "Створення профілю...", 
+									"success": "Профіль створений успішно!"
+								},
+								"get": {
+									"loading": "Завантаження профілю...",
+									"success": "Дані отримані"
+								},
+								"update": {
+									"loading": "Оновлення даних...",
+									"success": "Зміни збережені"
+								},
+								"delete": {
+									"loading": "Видалення...",
+									"success": "Профіль успішно видалено"
+								}
+							}
+					}
+			}

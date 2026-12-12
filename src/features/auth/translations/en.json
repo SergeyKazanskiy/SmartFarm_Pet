@@ -1,0 +1,207 @@
+{
+  "modal": {
+    "title_login": "Welcome back",
+    "title_register": "Create account"
+  },
+  "tabs": {
+    "login": "Login",
+    "register": "Register"
+  },
+  "steps": {
+    "PasswordRecovery": "Password Recovery",
+    "ConfirmationEmail": "Email Confirmation",
+    "SettingNewPassword": "Set New Password"
+  },
+  "EmailSetting": {
+    "title": "Password Recovery",
+    "subtitle": "Don't worry, it happens to everyone. Let's get you back on track.",
+    "description": "Enter your email address to receive a verification code",
+    "input": {
+      "label": "Email",
+      "placeholder": "Enter your email address"
+    },
+    "phone": {
+      "label": "Phone",
+      "placeholder": "Enter your phone number"
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Send Code"
+    }
+  },
+  "EmailVerification": {
+    "description": "Open your email, copy the 6-digit code and paste it into the form",
+    "summary": "We have sent a 6-digit code to",
+    "instruction": "Please enter it below to verify your account",
+    "note": "The code is valid for 10 minutes",
+    "resend": {
+      "prompt": "Didn't receive the code? ",
+      "cooldown": "Resend in 00:",
+      "button": "Resend"
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Next"
+    }
+  },
+  "PasswordSettings": {
+    "description": "Enter a new password for your account",
+    "inputs": {
+      "password_label": "Password",
+      "password_placeholder": "••••••••",
+      "confirmation_label": "Confirm Password",
+      "confirmation_placeholder": "••••••••"
+    },
+    "confirmation": {
+      "label": "Confirm Password",
+      "placeholder": "••••••••"
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Set up"
+    }
+  },
+  "PasswordSuccess": {
+    "title": "Password Changed Successfully",
+    "summary": "You can now use your new password to log in to the system",
+    "button": {
+      "next": "Go to Login"
+    }
+  },
+  "login": {
+    "description": "Enter your email and password to log in to your account",
+    "inputs": {
+      "email_label": "Email",
+      "email_placeholder": "you@example.com",
+      "password_label": "Password",
+      "password_placeholder": "••••••••"
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Login",
+      "forgot_password": "Forgot password?"
+    }
+  },
+  "ClientSetting": {
+    "description": "Please fill in some information about yourself so we can better serve you",
+    "inputs": {
+      "first_name_label": "First Name",
+      "first_name_placeholder": "John",
+      "last_name_label": "Last Name",
+      "last_name_placeholder": "Doe",
+      "role_label": "Role",
+      "roles": {
+        "client": "Client",
+        "employee": "Employee",
+        "engineer": "Engineer"
+      }
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Set Password"
+    }
+  },  
+  "CompanySetting": {
+    "description": "Please fill in some information about your company so we can better serve you",
+    "inputs": {
+      "company_name_label": "Company Name",
+      "company_name_placeholder": "Acme Inc.",
+      "position_label": "Position",
+      "position_placeholder": "e.g. CEO, HR Manager, etc."
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Next"
+    }
+  },
+  "validation": {
+    "password": {
+      "tooShort": "Password is too short. It must be at least 8 characters long",
+      "lettersAndNumbers": "Password must contain both letters and numbers",
+      "requireUppercase": "Password must contain at least one uppercase letter",
+      "mustMatch": "Passwords do not match"
+    },
+    "email": {
+      "invalid": "Invalid email"
+    },
+    "phone": {
+      "invalid": "Invalid phone number"
+    },
+    "name": {
+      "invalid": "Invalid name"
+    }
+  },
+  "errors": {
+    "login_failed": "Invalid email or password",
+    "register_failed": "Registration failed. Please try again."
+  },
+  "verify_email": {
+    "title": {
+      "desktop": "Email confirmation",
+      "mobile": "Email confirmation"
+    },
+    "codeSentTo": "We sent a 6-digit code to",
+    "enterBelow": "Please enter it below to confirm your account",
+    "codeValid": "Code is valid for 10 minutes",
+    "resend": {
+      "prompt": "Didn't receive the code? ",
+      "cooldown": "Resend in 00:",
+      "button": "Resend"
+    },
+    "errorMessage": "",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "loading": "Loading...",
+    "next": {
+      "back": "Back",
+      "next": "Далі",
+      "skip": "Skip"
+    }
+  },
+  "api": {
+    "auth": {
+      "login": {
+        "loading": "Logging in...",
+        "success": "You have successfully logged in!"
+      },
+      "register": {
+        "loading": "Registering...",
+        "success": "Account created successfully!"
+      },
+      "otp": {
+        "loading": "Sending code...",
+        "success": "Code sent successfully!"
+      },
+      "verifyEmail": {
+        "loading": "Verifying email...",
+        "success": "Email verified successfully!"
+      },
+      "updatePassword": {
+        "loading": "Updating password...",
+        "success": "Password updated successfully!"
+      },
+      "logout": {
+        "loading": "Logging out...",
+        "success": "You have successfully logged out!"
+      }
+    },
+    "profile": {
+      "create": {
+        "loading": "Creating profile...", 
+        "success": "Profile created successfully!"
+      },
+      "get": {
+        "loading": "Loading profile...",
+        "success": "Data retrieved"
+      },
+      "update": {
+        "loading": "Updating data...",
+        "success": "Changes saved"
+      },
+      "delete": {
+        "loading": "Deleting...",
+        "success": "Profile deleted successfully"
+      }
+    }
+  }
+}

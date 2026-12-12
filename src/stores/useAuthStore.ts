@@ -1,11 +1,11 @@
 import { create } from "zustand";
-
+import type { UserRole } from '../features/auth/types';
 /*
 * AuthStore — глобальный стор для управления состоянием аутентификации и модального окна.
 */
 
 export type AuthTab  = "login" | "register";
-export type UserRole = "client" | "engineer" | "manager" | "supervisor" | "director";
+//export type UserRole = "client" | "engineer" | "manager" | "supervisor" | "director";
 
 export interface AuthUser {
   id: string;
