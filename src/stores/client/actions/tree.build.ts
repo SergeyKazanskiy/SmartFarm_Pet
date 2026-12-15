@@ -1,17 +1,12 @@
-// Пересборка discipline_items и tree_items из закэшированного workspace.
-// Вызывается после смены проекта / категории / дисциплины.
-
 import { useClientData } from "../useClientData";
 import { buildTree } from "@/utils/file-manager/build-tree";
 import { getDisciplineOptions } from "@/utils/file-manager/get-discipline-options";
 import { getCurrentContext } from "./context";
+import type { IconName } from "@/components/icons/icon-paths";
 
 /**
- * Пересобирает:
- *   - discipline_items (из workspace.folders + workspace.disciplines по категории)
- *   - tree_items (buildTree по текущему scope)
- *
- * Если контекст неполный — обнуляет оба списка.
+ * Пересборка discipline_items и tree_items из закэшированного workspace.
+ * DisciplineOption { code, title, icon } маппится в IconItem { id, name, iconName }.
  */
 export function rebuildTree() {
   const ctx = getCurrentContext();
@@ -26,9 +21,20 @@ export function rebuildTree() {
   const workspace = data.workspacesByProject[ctx.projectId];
   if (!workspace) return;
 
-  data.setDisciplineItems(
-    getDisciplineOptions(workspace.folders, workspace.disciplines, ctx.categoryId),
+  // getDisciplineOptions → DisciplineOption[]; IconItem требует id/name/iconName.
+  const options = getDisciplineOptions(
+    workspace.folders,
+    workspace.disciplines,
+    ctx.categoryId,
   );
+  data.setDisciplineItems(
+    options.map((d) => ({
+      id: d.code,
+      name: d.title,
+      iconName: d.icon as IconName, // если Discipline['icon'] — не строгий IconName
+    })),
+  );
+
   data.setTreeItems(
     buildTree(
       workspace.categories,

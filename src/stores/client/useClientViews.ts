@@ -42,15 +42,15 @@ function toFlowId(id: string | FlowId): FlowId {
 }
 
 interface ClientViewsState {
-  flow_selectedId: FlowId;
-  view_selectedId: ViewId;
-  viewByFlow: Partial<Record<FlowId, ViewId>>;
+  flow_selectedId: FlowId; // текущий flow (для FlowTabs)
+  view_selectedId: ViewId; // текущий view (для IconsBar)
+  viewByFlow: Partial<Record<FlowId, ViewId>>; // запоминаем view каждого flow, чтобы при переключении flow возвращаться к последнему view
 
-  flow_setActive: (id: FlowId | string) => void;
-  view_setActive: (id: ViewId | string) => void;
-  resetToFirst: () => void;
-  clearViewByFlow: () => void;
-  setFlowView: (flowId: FlowId, viewId: ViewId) => void;
+  flow_setActive: (id: FlowId | string) => void; // переключить flow, запомнить view текущего flow в viewByFlow, выбрать view последнего flow (или первый, если нет сохранённого)
+  view_setActive: (id: ViewId | string) => void; // переключить view, запомнить его в viewByFlow для текущего flow
+  resetToFirst: () => void; // сбросить flow → первый, view → первый, viewByFlow → пустой
+  clearViewByFlow: () => void; // очистить viewByFlow (вызывается при смене файла, чтобы не возвращаться к view предыдущего файла)
+  setFlowView: (flowId: FlowId, viewId: ViewId) => void; // установить flow + view, очистить viewByFlow (вызывается при восстановлении flow/view из памяти scope)
 }
 
 export const useClientViews = create<ClientViewsState>()((set) => ({

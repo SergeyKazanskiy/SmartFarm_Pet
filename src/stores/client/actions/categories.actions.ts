@@ -1,17 +1,18 @@
-// Переключение категории (Сооружения, Узлы, ...).
-// Это ПЕРЕХОД ПО SCOPE, не смена файла:
-//   - правило марки НЕ применяется
-//   - view/file/expanded восстанавливаются из view_selectedByScope и per-scope Record
-
 import { useClientData } from "../useClientData";
 import { useClientState } from "../useClientState";
 import { useClientViews } from "../useClientViews";
-import { FLOW_IDS } from "@/settings/flows";
-import { categoryKey, getCurrentContext, scopeKey, syncActiveFields, saveViewToScope, clearSidePanelsData } from "./context";
+import { categoryKey, scopeKey } from '../keys';
+import { getCurrentContext, syncActiveFields, saveViewToScope, clearSidePanelsData } from "./context";
 import { rebuildTree } from "./tree.build";
 import { restoreSelectedFile } from "./files.actions";
 import { getDisciplineOptions } from "@/utils/file-manager/get-discipline-options";
 
+/**
+* Переключение категории (Сооружения, Узлы, ...).
+* Это ПЕРЕХОД ПО SCOPE, не смена файла:
+*  - правило марки НЕ применяется
+*  - view/file/expanded восстанавливаются из view_selectedByScope и per-scope Record
+*/
 
 export const actions = {
   async category_setActive(categoryId: string) {

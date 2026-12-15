@@ -1,21 +1,23 @@
-// Загрузка списка проектов и выбор проекта.
-//
-// Смена проекта = полный сброс всей памяти контекста
-// (per-scope Record, viewByFlow, view_selectedByScope, lastFileMark).
-// Проекты переключаются редко — переживать за UX сохранения не нужно.
-
 import { fileManagerApi } from "@/api/site/file-manager.api";
 import { useClientData } from "../useClientData";
 import { useClientState } from "../useClientState";
 import { useClientViews } from "../useClientViews";
-import { FLOW_IDS } from "@/settings/flows";
-import { categoryKey, syncActiveFields, clearSidePanelsData } from "./context";
+import { categoryKey } from '../keys';
+import { syncActiveFields, clearSidePanelsData } from "./context";
 import { rebuildTree } from "./tree.build";
 import { restoreSelectedFile } from "./files.actions";
 import { getDisciplineOptions } from "@/utils/file-manager/get-discipline-options";
-import { DEFAULT_CATEGORY_ITEMS } from "@/settings/categories";
+import { DEFAULT_CATEGORY_ITEMS } from "@/types/categories";
+
+/**
+* Загрузка списка проектов и выбор проекта.
+* Смена проекта = полный сброс всей памяти контекста
+* (per-scope Record, viewByFlow, view_selectedByScope, lastFileMark).
+* Проекты переключаются редко — переживать за UX сохранения не нужно.
+*/
 
 export const actions = {
+
   /** Загрузить список проектов. */
   async projects_load() {
     const data = useClientData.getState();
@@ -72,7 +74,7 @@ export const actions = {
     // ── Категории проекта ──
     const categoryItems =
       workspace.categories.length > 0
-        ? workspace.categories.map((c) => ({ id: c.id, name: c.name }))
+        ? workspace.categories.map((c) => ({ id: c.id, name: c.title }))
         : DEFAULT_CATEGORY_ITEMS;
     useClientData.getState().setCategoryItems(categoryItems);
 

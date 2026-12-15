@@ -20,8 +20,8 @@ import { useClientViews, useFlowItems, useViewItems } from "@/stores/client/useC
 import { FlowTabs } from '@/components/lists/tabs/FlowTabs';
 import { Surface } from "@/components/panels/Surface";
 import { useSettingsStore } from "@/stores/useSettingsStore";
-import { usePropertiesStore } from "@/stores/client/usePropertiesStore";
-import { useActionsStore } from "@/stores/client/useActionsStore";
+import { usePropertiesStore } from "@/stores/usePropertiesStore";
+import { useActionsStore } from "@/stores/useActionsStore";
 import { DropupSelect } from "@/components/lists/dropdowns/DropupSelect";
 import { useTranslations } from "@/hooks/useTranslations";
 
@@ -107,6 +107,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <main className="relative flex min-h-0 flex-1 overflow-hidden">
         <SlidingTrack leftOpen={leftOpen} duration={duration}>
 					<aside className="flex min-h-0 w-[var(--nav-w)] shrink-0">
+
+            {/* Левая панель с выбором категории, дисциплины, навигатором файлов и кнопкой добавления раздела */}
 						<nav className="flex w-12 min-h-0 shrink-0 flex-col border-r border-border">
               <ButtonsBar label="Выбор категории" flowDirection="vertical" textDirection="vertical" material
                 items={data.category_items}
@@ -119,6 +121,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 onClick={actions.discipline_setActive}
               />
             </nav>
+
+            {/* Навигатор файлов и кнопка добавления раздела */}
             <nav className="flex min-h-0 flex-1 flex-col">
               <FileNavigator label="Навигатор файлов" className="min-h-0 flex-1 overflow-hidden"
                 items={data.tree_items}
@@ -137,11 +141,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             </nav>
           </aside>
 
+          {/* Рабочая область с текущим представлением (view) */}
           <FlowViewport leftOpen={leftOpen} rightOpen={rightOpen} duration={duration}>
             {children}
           </FlowViewport>
         </SlidingTrack>
 
+        {/* Правая панель со свойствами и действиями */}
         <SlidingDrawer side="right" open={rightOpen} duration={duration}>
           <Surface material="glass" className="p-2">
             <div className="flex min-h-0 flex-col gap-2">

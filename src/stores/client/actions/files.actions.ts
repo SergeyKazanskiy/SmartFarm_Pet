@@ -11,7 +11,9 @@ import { fileManagerApi } from "@/api/site/file-manager.api";
 import { useClientData } from "../useClientData";
 import { useClientState } from "../useClientState";
 import { useClientViews } from "../useClientViews";
-import { getCurrentContext, findFileInTree, scopeKey, nextFileVersion, isCurrentFileVersion, syncActiveFields, saveViewToScope, clearSidePanelsData } from "./context";
+import { scopeKey } from '../keys';
+import { getCurrentContext, findFileInTree, nextFileVersion, isCurrentFileVersion,
+  syncActiveFields, saveViewToScope, clearSidePanelsData } from "./context";
 
 /**
  * Восстановить выбранный файл текущего scope.
@@ -20,6 +22,7 @@ import { getCurrentContext, findFileInTree, scopeKey, nextFileVersion, isCurrent
  *
  * Если файла нет в дереве (удалён / категория изменилась) — сбрасываем модель.
  */
+
 export async function restoreSelectedFile() {
   const ctx = getCurrentContext();
   const data = useClientData.getState();
@@ -46,9 +49,8 @@ export async function restoreSelectedFile() {
 }
 
 export const actions = {
-  /**
-   * Клик по файлу в дереве. Применяет правило марки.
-   */
+  
+  // Клик по файлу в дереве. Применяет правило марки.
   async file_setActive(fileId: string) {
     const ctx = getCurrentContext();
     if (!ctx) return;

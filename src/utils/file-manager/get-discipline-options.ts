@@ -1,7 +1,6 @@
-import type {
-  Discipline, DisciplineOption, Folder,
-} from '@/types/file-manager'
+import type { Discipline, DisciplineOption, Folder } from '@/types/file-manager'
 
+// Функция возвращает уникальные дисциплины для выбранной категории, отсортированные по коду.
 export function getDisciplineOptions(
   folders: Folder[],
   disciplines: Discipline[],

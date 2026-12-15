@@ -1,11 +1,15 @@
-// Общие хелперы для actions. Не публикуются в index.ts.
-
 import { useClientState } from "../useClientState";
 import { useClientData } from "../useClientData";
 import { useClientViews } from "../useClientViews";
 import { categoryKey, scopeKey } from "../keys";
 import type { TreeItem } from "@/types/file-manager";
 
+/**
+* Контекст — это тройка (projectId, categoryId, discipline).
+* Все per-scope Record (file_selectedByDiscipline, folder_expandedByScope, view_selectedByScope)
+* индексируются ключом scopeKey(projectId, categoryId, discipline).
+* Если хотя бы один уровень не выбран — контекст считается null.
+*/
 
 let _fileVersion = 0; // Версионирование запросов к API файла (race-guard)
 

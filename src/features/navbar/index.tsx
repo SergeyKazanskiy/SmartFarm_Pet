@@ -106,19 +106,17 @@ export function Navbar() {
 				<div className="app-header-actions">
 
 					{/* Кнопка входа или меню пользователя */}
-					{isAuthenticated ? (
+					{isAuthenticated === false ? (
 						<HeaderUserMenu
 							roleLabel={roleLabel}
 							profileLabel={t.str("auth.profile") ?? "Профиль"}
 							logoutLabel={t.str("auth.logout") ?? "Выйти"}
-							onProfile={() => router.push("/profile")}
+							onProfile={() => router.push("/client")}
 							onLogout={() => {logout(); router.push("/"); }}
 						/>
 					) : (
-						<button
-							type="button"
+						<button type="button" className="app-header-login"
 							onClick={() => openModal(AuthModal, { size: "sm" })}
-							className="app-header-login"
 						>
 							<Icon name="logIn" size={15} strokeWidth={1.6} />
 							<span>{t.str("auth.login") ?? "Войти"}</span>

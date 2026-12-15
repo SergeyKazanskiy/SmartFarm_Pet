@@ -47,13 +47,14 @@ export interface ClientData {
   loading: Record<LoadingKey, boolean>;
 
   // ── СЕТТЕРЫ ──
-  setProjectItems: (items: SelectItem[]) => void;
-  setCategoryItems: (items: SelectItem[]) => void;
-  setDisciplineItems: (items: IconItem[]) => void;
-  setTreeItems: (items: TreeItem[]) => void;
-  setWorkspace: (projectId: string, workspace: ProjectWorkspace) => void;
-  setCurrentFileModel: (model: FileModel | null) => void;
+  setProjectItems: (items: SelectItem[]) => void; // Список проектов (грузится через actions.projects_load)
+  setCategoryItems: (items: SelectItem[]) => void; // Список сооружений (заполняется в project_select)
+  setDisciplineItems: (items: IconItem[]) => void; // Список дисциплин (заполняется в category_select)
+  setTreeItems: (items: TreeItem[]) => void; // Дерево для FileNavigator (пересобирается в rebuildTree)
+  setWorkspace: (projectId: string, workspace: ProjectWorkspace) => void; // Кэш «сырых» workspace по проекту. НЕ для рендера — только для локального построения дерева без повторных запросов при смене категории/дисциплины
+  setCurrentFileModel: (model: FileModel | null) => void; // Модель выбранного файла (nodes/edges). Сбрасывается при смене файла/view
   setLoading: (key: LoadingKey, value: boolean) => void;
+  setMarkItems: (items: SelectItem[]) => void;
 }
 
 export const useClientData = create<ClientData>()((set) => ({
@@ -81,6 +82,6 @@ export const useClientData = create<ClientData>()((set) => ({
       workspacesByProject: { ...s.workspacesByProject, [projectId]: workspace },
     })),
   setCurrentFileModel: (currentFileModel) => set({ currentFileModel }),
-  setLoading: (key, value) =>
-    set((s) => ({ loading: { ...s.loading, [key]: value } })),
+  setLoading: (key, value) => set((s) => ({ loading: { ...s.loading, [key]: value } })),
+  setMarkItems: (mark_items) => set({ mark_items }),
 }));

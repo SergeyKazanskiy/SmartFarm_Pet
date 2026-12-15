@@ -18,6 +18,8 @@ import { actions as fileActions } from "./files.actions";
  * Данные зависят от view (nodes/edges для schema ≠ nodes/edges для 3d),
  * поэтому запрос нужен при каждом реальном изменении.
  */
+
+// Проверяем, изменился ли flow/view относительно предыдущих значений.
 async function reloadFileIfViewChanged(prevFlow: FlowId, prevView: ViewId) {
   const { flow_selectedId, view_selectedId } = useClientViews.getState();
   if (flow_selectedId === prevFlow && view_selectedId === prevView) return;
@@ -27,6 +29,7 @@ async function reloadFileIfViewChanged(prevFlow: FlowId, prevView: ViewId) {
 }
 
 export const actions = {
+  
   /** Клик по flow в ClientFlowTabs. */
   async set_flow(flowId: FlowId) {
     const prev = useClientViews.getState();

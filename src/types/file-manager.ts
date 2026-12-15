@@ -54,6 +54,7 @@ export type TreeItem = {
   title: string
   status?: FileStatus
   children?: TreeItem[]
+  mark?: string
 }
 
 export type ProjectWorkspace = {

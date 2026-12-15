@@ -48,7 +48,7 @@ export interface ClientState {
   manager_isActive: boolean; // Флаг «файл выбран и модель загружена» (для индикаторов).
 
   // ── СЕТТЕРЫ ──
-  setProjectSelectedId: (id: string | null) => void;
+  setProjectSelectedId: (id: string | null) => void; // Устанавливает project_selected. Вызывается при выборе проекта в списке проектов.
 }
 
 export const useClientState = create<ClientState>()((set) => ({

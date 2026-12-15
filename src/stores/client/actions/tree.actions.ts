@@ -1,11 +1,15 @@
-// Раскрытие/сворачивание папки в дереве файлов.
-// Память раскрытых папок — per-scope (folder_expandedByScope).
-
 import { useClientState } from "../useClientState";
-import { getCurrentContext, scopeKey, syncActiveFields } from "./context";
+import { getCurrentContext, syncActiveFields } from "./context";
+import { scopeKey } from '../keys';
 
+/**
+ * Действия, которые меняют состояние раскрытых папок в дереве файлов.
+ * Память раскрытых папок — per-scope (folder_expandedByScope).
+ * folder_toggle(folderId) — переключает раскрытие папки в текущем scope.
+ */
 
 export const actions = {
+
   /** Toggle раскрытия папки в текущем scope. */
   folder_toggle(folderId: string) {
     const ctx = getCurrentContext();
@@ -24,6 +28,7 @@ export const actions = {
       };
     });
 
-    syncActiveFields();   // tree_expandedIds обновились
+    // tree_expandedIds обновились — синхронизируем активные поля.
+    syncActiveFields();   
   },
 };

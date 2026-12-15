@@ -1,6 +1,3 @@
-// Переключение дисциплины (Электрика, Сантехника, ...).
-// Это ПЕРЕХОД ПО SCOPE, не смена файла: правило марки не применяется.
-
 import { useClientData } from "../useClientData";
 import { useClientState } from "../useClientState";
 import { useClientViews } from "../useClientViews";
@@ -10,7 +7,16 @@ import { rebuildTree } from "./tree.build";
 import { restoreSelectedFile } from "./files.actions";
 import { getDisciplineOptions } from "@/utils/file-manager/get-discipline-options";
 
+/**
+* Переключение дисциплины (Архитектура, Конструкции, ...).
+* Это ПЕРЕХОД ПО SCOPE, не смена файла:
+*  - правило марки НЕ применяется
+*  - view/file/expanded восстанавливаются из view_selectedByScope и per-scope Record
+*/
+
 export const actions = {
+
+  // Установить активную дисциплину для текущей категории проекта.
   async discipline_setActive(discipline: string) {
     const ctx = getCurrentContext();
     if (!ctx || ctx.discipline === discipline) return;
@@ -56,6 +62,8 @@ export const actions = {
     clearSidePanelsData();
     await restoreSelectedFile();
   },
+
+  // Переключение марки (A, B, C, ...).
   async mark_select(mark: string) {
     const ctx = getCurrentContext();
     if (!ctx) return;
