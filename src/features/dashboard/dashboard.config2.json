@@ -1,0 +1,176 @@
+
+{
+    "id": "dash-production-main",
+    "title": "Виробництво — Командний центр",
+    "subtitle": "Оперативний моніторинг цехів, обладнання та аварійних подій",
+    "layout": "three-zones",
+    "sections": [
+      {
+        "id": "sec-kpi",
+        "type": "kpi",
+        "title": "1. Ключові показники (KPI)",
+        "widgets": [
+          {
+            "id": "kpi-1",
+            "type": "Indicator",
+            "title": "Випуск продукції",
+            "subtitle": "План: 350.00 т",
+            "dataSource": "ds_production_summary",
+            "field": "actual_tons",
+            "comparisonField": "planned_tons",
+            "aggregation": "SUM",
+            "format": "weight",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "kpi-2",
+            "type": "Indicator",
+            "title": "Загальна ефективність (OEE)",
+            "subtitle": "Ціль: > 85%",
+            "dataSource": "ds_equipment_status",
+            "field": "oee",
+            "aggregation": "AVG",
+            "format": "percent",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "kpi-3",
+            "type": "Indicator",
+            "title": "Критичний брак",
+            "subtitle": "Норма: < 1.5%",
+            "dataSource": "ds_production_summary",
+            "field": "defects_pcs",
+            "aggregation": "SUM",
+            "unit": "шт",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "kpi-4",
+            "type": "Indicator",
+            "title": "Собівартість тонни",
+            "subtitle": "Розрахунок по зміні",
+            "dataSource": "ds_production_summary",
+            "aggregation": "EXPRESSION",
+            "expression": "total_cost / actual_tons",
+            "format": "currency",
+            "grid": { "w": 3 }
+          }
+        ]
+      },
+      {
+        "id": "sec-analytics",
+        "type": "analytics",
+        "title": "2. Аналітичний блок",
+        "widgets": [
+          {
+            "id": "chart-main-analytics",
+            "type": "Chart",
+            "chartType": "column",
+            "title": "Динаміка виробітку та планові показники",
+            "subtitle": "Порівняння планових і фактичних обсягів по змінах",
+            "dataSource": "ds_production_summary",
+            "category": "shift",
+            "series": [
+              { "field": "planned_tons", "label": "План (т)", "color": "#60a5fa" },
+              { "field": "actual_tons", "label": "Факт (т)", "color": "#34d399" }
+            ],
+            "leftAxis": { "unit": "т", "format": "weight" },
+            "gradient": true,
+            "showGrid": true,
+            "showLegend": true,
+            "height": 380,
+            "grid": { "w": 7 }
+          },
+          {
+            "id": "table-equipment-analytics",
+            "type": "Table",
+            "title": "Моніторинг виробничих ліній",
+            "subtitle": "Статус та завантаження обладнання",
+            "dataSource": "ds_equipment_status",
+            "pageSize": 5,
+            "enableSearch": true,
+            "enableExport": true,
+            "columns": [
+              { "field": "line_name", "title": "Лінія", "width": 140 },
+              {
+                "field": "status",
+                "title": "Статус",
+                "align": "center",
+                "widget": {
+                  "type": "status",
+                  "statusMap": {
+                    "В роботі": "success",
+                    "Обслуговування": "warning",
+                    "Аварія": "danger",
+                    "Простой": "neutral"
+                  }
+                }
+              },
+              {
+                "field": "load_pct",
+                "title": "Завантаження",
+                "align": "right",
+                "summary": "AVG",
+                "widget": { "type": "progress", "max": 100 }
+              },
+              {
+                "field": "oee",
+                "title": "OEE",
+                "align": "right",
+                "formatter": "percent",
+                "summary": "AVG"
+              }
+            ],
+            "grid": { "w": 5 }
+          }
+        ]
+      },
+      {
+        "id": "sec-alerts",
+        "type": "alerts",
+        "title": "3. Аварійні події та сповіщення",
+        "widgets": [
+          {
+            "id": "alt-1",
+            "type": "Alert",
+            "title": "Аварії обладнання",
+            "subtitle": "Зупинка лінії проката №2",
+            "severity": "danger",
+            "count": 1,
+            "modalId": "modal_equipment_breakdown",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "alt-2",
+            "type": "Alert",
+            "title": "Прострочені задачі",
+            "subtitle": "Плановий ТО насосної станції",
+            "severity": "warning",
+            "count": 3,
+            "modalId": "modal_overdue_tasks",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "alt-3",
+            "type": "Alert",
+            "title": "Критичний брак",
+            "subtitle": "Перевищення ліміту в зміні №2",
+            "severity": "warning",
+            "count": 2,
+            "modalId": "modal_high_defect_rate",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "alt-4",
+            "type": "Alert",
+            "title": "Недостатньо матеріалів",
+            "subtitle": "Дефіцит сталевого швелера",
+            "severity": "danger",
+            "count": 4,
+            "modalId": "modal_material_shortage",
+            "grid": { "w": 3 }
+          }
+        ]
+      }
+    ]
+  }

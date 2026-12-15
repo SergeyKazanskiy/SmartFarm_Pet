@@ -1,0 +1,93 @@
+{
+  "id": "dash-prod-06",
+  "dashboardCode": "DASH-PROD-06",
+  "title": "Анализ технологических параметров",
+  "subtitle": "Контроль отклонений технологических параметров от допусков",
+  "roles": [
+    "технолог",
+    "контролер"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-06-kpi",
+      "type": "kpi",
+      "title": "1. Ключевые показатели (KPI)",
+      "widgets": [
+        {
+          "id": "w06-02",
+          "widgetCode": "W06-02",
+          "type": "Indicator",
+          "title": "Количество отклонений за период",
+          "dataSource": "Q-PROD-06-02",
+          "linkedOperations": [
+            "OP-PROD-08",
+            "OP-PROD-38"
+          ],
+          "field": "deviations_count",
+          "aggregation": "COUNT",
+          "grid": {
+            "w": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-dash-prod-06-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w06-01",
+          "widgetCode": "W06-01",
+          "type": "Table",
+          "title": "Операции с отклонением фактических параметров сверх допуска",
+          "dataSource": "Q-PROD-06-01",
+          "linkedOperations": [
+            "OP-PROD-08",
+            "OP-PROD-38"
+          ],
+          "columns": [
+            {
+              "field": "execution_id",
+              "title": "ID Выполнения",
+              "width": 140
+            },
+            {
+              "field": "operation_name",
+              "title": "Операция"
+            },
+            {
+              "field": "parameter_name",
+              "title": "Параметр"
+            },
+            {
+              "field": "measured_value",
+              "title": "Факт",
+              "align": "right"
+            },
+            {
+              "field": "target_value",
+              "title": "План",
+              "align": "right"
+            },
+            {
+              "field": "tolerance",
+              "title": "Допуск",
+              "align": "right"
+            },
+            {
+              "field": "start_time",
+              "title": "Время измерения"
+            }
+          ],
+          "pageSize": 10,
+          "enableSearch": true,
+          "grid": {
+            "w": 12
+          }
+        }
+      ]
+    }
+  ]
+}

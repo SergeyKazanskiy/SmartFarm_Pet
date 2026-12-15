@@ -1,0 +1,16 @@
+{
+    "type": "Chart",
+    "chartType": "column",
+    "title": "Выработка литейного цеха №3",
+    "subtitle": "Сравнение плановых и фактических показателей",
+    "dataSource": "5501",
+    "category": "shift",
+    "series": [
+      { "field": "planned", "label": "План (т)", "color": "#60a5fa" },
+      { "field": "actual", "label": "Факт (т)", "color": "#34d399" }
+    ],
+    "leftAxis": { "unit": "т", "format": "weight" },
+    "gradient": true,
+    "showGrid": true,
+    "showLegend": true
+  }

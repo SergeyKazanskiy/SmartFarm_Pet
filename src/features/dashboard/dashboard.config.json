@@ -1,0 +1,138 @@
+{
+    "id": "dash-production-01",
+    "title": "Управление производством — Цех №3",
+    "subtitle": "Оперативный мониторинг показателей смены",
+    "layout": "three-zones",
+    "sections": [
+      {
+        "id": "sec-kpi",
+        "type": "kpi",
+        "title": "Ключевые показатели (KPI)",
+        "widgets": [
+          {
+            "id": "kpi-1",
+            "type": "Indicator",
+            "title": "Выработка металла",
+            "dataSource": "5501",
+            "field": "actual",
+            "comparisonField": "planned",
+            "aggregation": "SUM",
+            "format": "weight",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "kpi-2",
+            "type": "Indicator",
+            "title": "Эффективность оборудования (OEE)",
+            "dataSource": "5503",
+            "field": "oee",
+            "aggregation": "AVG",
+            "format": "percent",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "kpi-3",
+            "type": "Indicator",
+            "title": "Брак продукции",
+            "dataSource": "5501",
+            "field": "defects",
+            "aggregation": "SUM",
+            "unit": "шт",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "kpi-4",
+            "type": "Indicator",
+            "title": "Себестоимость тонны (Расчет)",
+            "dataSource": "5501",
+            "aggregation": "EXPRESSION",
+            "expression": "cost / actual",
+            "format": "currency",
+            "grid": { "w": 3 }
+          }
+        ]
+      },
+      {
+        "id": "sec-analytics",
+        "type": "analytics",
+        "title": "Аналитика и динамика",
+        "widgets": [
+          {
+            "id": "chart-1",
+            "type": "Chart",
+            "title": "Выполнение плана по сменам",
+            "chartType": "column",
+            "dataSource": "5501",
+            "category": "shift",
+            "series": [
+              { "field": "planned", "label": "План", "color": "#60a5fa" },
+              { "field": "actual", "label": "Факт", "color": "#34d399" }
+            ],
+            "leftAxis": { "unit": "т", "format": "weight" },
+            "gradient": true,
+            "grid": { "w": 8 }
+          },
+          {
+            "id": "table-1",
+            "type": "Table",
+            "title": "Состояние линий",
+            "dataSource": "5503",
+            "pageSize": 5,
+            "columns": [
+              { "field": "line", "title": "Линия" },
+              { "field": "status", "title": "Статус", "widget": { "type": "status" } },
+              { "field": "oee", "title": "OEE %", "align": "right", "formatter": "percent" }
+            ],
+            "grid": { "w": 4 }
+          }
+        ]
+      },
+      {
+        "id": "sec-alerts",
+        "type": "alerts",
+        "title": "Аварии и предупреждения",
+        "widgets": [
+          {
+            "id": "alt-1",
+            "type": "Alert",
+            "title": "Дефицит сырья",
+            "subtitle": "Стальной швеллер",
+            "severity": "danger",
+            "count": 2,
+            "modalId": "material_shortage",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "alt-2",
+            "type": "Alert",
+            "title": "Просроченные ТО",
+            "subtitle": "Линия №2",
+            "severity": "warning",
+            "count": 1,
+            "modalId": "overdue_maintenance",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "alt-3",
+            "type": "Alert",
+            "title": "Превышение брака",
+            "subtitle": "Цех №3",
+            "severity": "warning",
+            "count": 5,
+            "modalId": "high_defects",
+            "grid": { "w": 3 }
+          },
+          {
+            "id": "alt-4",
+            "type": "Alert",
+            "title": "Система в норме",
+            "subtitle": "Энергоснабжение",
+            "severity": "success",
+            "count": 0,
+            "modalId": "power_ok",
+            "grid": { "w": 3 }
+          }
+        ]
+      }
+    ]
+  }

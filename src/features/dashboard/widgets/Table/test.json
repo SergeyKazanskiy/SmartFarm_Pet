@@ -1,0 +1,28 @@
+{
+    "type": "Table",
+    "title": "Загрузка складских ячеек",
+    "subtitle": "Зона А & Б",
+    "dataSource": "wms_zone_a",
+    "pageSize": 20,
+    "enableSearch": true,
+    "columns": [
+      { "field": "zone", "title": "Зона", "width": 80 },
+      { "field": "rack", "title": "Стеллаж", "width": 100 },
+      { 
+        "field": "occupancy", 
+        "title": "% Загрузки", 
+        "align": "right", 
+        "summary": "AVG",
+        "widget": { "type": "progress", "max": 100 } 
+      },
+      { 
+        "field": "status", 
+        "title": "Статус", 
+        "align": "center",
+        "widget": { 
+          "type": "status", 
+          "statusMap": { "Норма": "success", "Переполнен": "danger", "Пуст": "neutral" } 
+        } 
+      }
+    ]
+  }

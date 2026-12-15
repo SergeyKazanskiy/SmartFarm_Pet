@@ -1,0 +1,133 @@
+{
+  "id": "dash-prod-05",
+  "dashboardCode": "DASH-PROD-05",
+  "title": "Контроль качества",
+  "subtitle": "Мониторинг брака и результатов контроля качества операций",
+  "roles": [
+    "директор",
+    "технолог",
+    "мастер",
+    "контролер"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-05-kpi",
+      "type": "kpi",
+      "title": "1. Ключевые показатели (KPI)",
+      "widgets": [
+        {
+          "id": "w05-01",
+          "widgetCode": "W05-01",
+          "type": "Indicator",
+          "title": "% операций, не прошедших контроль",
+          "dataSource": "Q-PROD-05-01",
+          "linkedOperations": [
+            "OP-PROD-39"
+          ],
+          "field": "fail_rate_percent",
+          "format": "percent",
+          "grid": {
+            "w": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-dash-prod-05-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w05-02",
+          "widgetCode": "W05-02",
+          "type": "Chart",
+          "title": "Годно / Брак",
+          "dataSource": "Q-PROD-05-02",
+          "linkedOperations": [
+            "OP-PROD-39"
+          ],
+          "chartType": "pie",
+          "category": "quality_category",
+          "series": [
+            {
+              "field": "result_count",
+              "label": "Количество"
+            }
+          ],
+          "grid": {
+            "w": 4
+          }
+        },
+        {
+          "id": "w05-03",
+          "widgetCode": "W05-03",
+          "type": "Chart",
+          "title": "Карта брака по рабочим центрам",
+          "dataSource": "Q-PROD-05-03",
+          "linkedOperations": [
+            "OP-PROD-39"
+          ],
+          "chartType": "heatmap",
+          "category": "work_center_name",
+          "series": [
+            {
+              "field": "defect_count",
+              "label": "Брак"
+            }
+          ],
+          "grid": {
+            "w": 12
+          }
+        },
+        {
+          "id": "w05-04",
+          "widgetCode": "W05-04",
+          "type": "Table",
+          "title": "Операции с непройденным контролем",
+          "dataSource": "Q-PROD-05-04",
+          "linkedOperations": [
+            "OP-PROD-39",
+            "OP-PROD-41"
+          ],
+          "columns": [
+            {
+              "field": "execution_id",
+              "title": "ID Выполнения",
+              "width": 140
+            },
+            {
+              "field": "operation_name",
+              "title": "Операция"
+            },
+            {
+              "field": "work_center_name",
+              "title": "Рабочий центр"
+            },
+            {
+              "field": "performed_by_employee_id",
+              "title": "Исполнитель"
+            },
+            {
+              "field": "quality_point_id",
+              "title": "КТ Качества"
+            },
+            {
+              "field": "comment",
+              "title": "Причина / Комментарий"
+            },
+            {
+              "field": "end_time",
+              "title": "Время фиксации"
+            }
+          ],
+          "pageSize": 10,
+          "enableSearch": true,
+          "grid": {
+            "w": 12
+          }
+        }
+      ]
+    }
+  ]
+}

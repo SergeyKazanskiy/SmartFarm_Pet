@@ -1,0 +1,17 @@
+Документация и Примеры использования
+
+1. Описание Props
+
+Prop	Тип	По умолчанию	Описание
+value	number	обязательный	Текущее значение KPI.
+title	string	—	Заголовок показателя.
+layout	"card" | "compact" | "inline"	"card"	Режим отображения компонента.
+size	"xs" | "sm" | "md" | "lg" | "xl"	"md"	Размер шрифтов и отступов.
+status	"success" | "warning" | "danger" | "info" | "neutral"	—	Прямой статус бизнеса (без перерасчета).
+comparison	"target" | "previous" | "none"	"target"	База для вычисления тренда/дельта.
+deltaMode	"difference" | "percentage"	"percentage"	Тип дельты: относительная (%) или абсолютная (+100).
+higherIsBetter	boolean	true	Рост значения — это хорошо (true) или плохо (false).
+targetMin, targetMax	number	—	Диапазон нормальных значений.
+history	number[]	—	Массив точек для рисуемого SVG Sparkline.
+secondaryMetrics	SecondaryMetric[]	—	Массив дополнительных сравнений (со вчера, с прошлым годом).
+conditions	IndicatorCondition[]	—	Кастомные правила форматирования с операторами (>, between и т.д.).

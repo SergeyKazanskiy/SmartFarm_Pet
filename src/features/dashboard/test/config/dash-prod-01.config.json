@@ -1,0 +1,136 @@
+{
+  "id": "dash-prod-01",
+  "dashboardCode": "DASH-PROD-01",
+  "title": "Производственные заказы",
+  "subtitle": "Оперативный мониторинг состояния и статусов производственных заказов",
+  "roles": [
+    "директор",
+    "планировщик",
+    "мастер"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-01-kpi",
+      "type": "kpi",
+      "title": "1. Ключевые показатели (KPI)",
+      "widgets": [
+        {
+          "id": "w01-01",
+          "widgetCode": "W01-01",
+          "type": "Indicator",
+          "title": "Активные заказы",
+          "dataSource": "Q-PROD-01-01",
+          "linkedOperations": [
+            "OP-PROD-20",
+            "OP-PROD-21",
+            "OP-PROD-24"
+          ],
+          "field": "active_orders",
+          "aggregation": "COUNT",
+          "grid": {
+            "w": 4
+          }
+        },
+        {
+          "id": "w01-02",
+          "widgetCode": "W01-02",
+          "type": "Indicator",
+          "title": "Просроченные заказы",
+          "dataSource": "Q-PROD-01-02",
+          "linkedOperations": [
+            "OP-PROD-22",
+            "OP-PROD-24"
+          ],
+          "field": "overdue_orders",
+          "aggregation": "COUNT",
+          "grid": {
+            "w": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-dash-prod-01-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w01-03",
+          "widgetCode": "W01-03",
+          "type": "Chart",
+          "title": "Распределение заказов по статусам",
+          "dataSource": "Q-PROD-01-03",
+          "linkedOperations": [
+            "OP-PROD-20",
+            "OP-PROD-21",
+            "OP-PROD-24",
+            "OP-PROD-25",
+            "OP-PROD-26"
+          ],
+          "chartType": "pie",
+          "category": "status_id",
+          "series": [
+            {
+              "field": "order_count",
+              "label": "Количество заказов"
+            }
+          ],
+          "grid": {
+            "w": 4
+          }
+        },
+        {
+          "id": "w01-04",
+          "widgetCode": "W01-04",
+          "type": "Table",
+          "title": "Реестр активных заказов",
+          "dataSource": "Q-PROD-01-04",
+          "linkedOperations": [
+            "OP-PROD-20",
+            "OP-PROD-23"
+          ],
+          "columns": [
+            {
+              "field": "production_order_id",
+              "title": "ID Заказа",
+              "width": 140
+            },
+            {
+              "field": "bom_name",
+              "title": "Спецификация (BOM)"
+            },
+            {
+              "field": "routing_name",
+              "title": "Маршрут"
+            },
+            {
+              "field": "planned_quantity",
+              "title": "План кол-во",
+              "align": "right"
+            },
+            {
+              "field": "planned_start_date",
+              "title": "План старт"
+            },
+            {
+              "field": "planned_end_date",
+              "title": "План финиш"
+            },
+            {
+              "field": "status_id",
+              "title": "Статус",
+              "align": "center"
+            }
+          ],
+          "pageSize": 10,
+          "enableSearch": true,
+          "enableExport": true,
+          "grid": {
+            "w": 12
+          }
+        }
+      ]
+    }
+  ]
+}

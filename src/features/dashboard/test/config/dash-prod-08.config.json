@@ -1,0 +1,77 @@
+{
+  "id": "dash-prod-08",
+  "dashboardCode": "DASH-PROD-08",
+  "title": "Перерасход материалов",
+  "subtitle": "Анализ отклонений фактического расхода сырья от нормативов BOM",
+  "roles": [
+    "директор",
+    "планировщик",
+    "мастер"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-08-kpi",
+      "type": "kpi",
+      "title": "1. Ключевые показатели (KPI)",
+      "widgets": [
+        {
+          "id": "w08-02",
+          "widgetCode": "W08-02",
+          "type": "Indicator",
+          "title": "Количество позиций с перерасходом",
+          "dataSource": "Q-PROD-08-02",
+          "linkedOperations": [
+            "OP-PROD-17",
+            "OP-PROD-18",
+            "OP-PROD-34"
+          ],
+          "field": "overrun_items_count",
+          "aggregation": "COUNT",
+          "grid": {
+            "w": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-dash-prod-08-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w08-01",
+          "widgetCode": "W08-01",
+          "type": "Chart",
+          "title": "Перерасход материалов (факт vs норма) по заказам",
+          "dataSource": "Q-PROD-08-01",
+          "linkedOperations": [
+            "OP-PROD-17",
+            "OP-PROD-18",
+            "OP-PROD-34"
+          ],
+          "chartType": "column",
+          "category": "production_order_id",
+          "series": [
+            {
+              "field": "planned_quantity",
+              "label": "План"
+            },
+            {
+              "field": "actual_quantity",
+              "label": "Факт"
+            },
+            {
+              "field": "overrun_quantity",
+              "label": "Перерасход",
+              "color": "#ef4444"
+            }
+          ],
+          "grid": {
+            "w": 8
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "dash-prod-03",
+  "dashboardCode": "DASH-PROD-03",
+  "title": "Технологическая матрица",
+  "subtitle": "Структура технологических операций и ресурсных потребностей",
+  "roles": [
+    "планировщик",
+    "технолог",
+    "мастер",
+    "контролер"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-03-kpi",
+      "type": "kpi",
+      "title": "1. Ключевые показатели (KPI)",
+      "widgets": [
+        {
+          "id": "w03-01",
+          "widgetCode": "W03-01",
+          "type": "Indicator",
+          "title": "Всего технологических операций",
+          "dataSource": "Q-PROD-03-01",
+          "linkedOperations": [
+            "OP-PROD-07"
+          ],
+          "field": "total_operations",
+          "aggregation": "COUNT",
+          "grid": {
+            "w": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-dash-prod-03-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w03-02",
+          "widgetCode": "W03-02",
+          "type": "Table",
+          "title": "Операции и их ресурсные потребности",
+          "dataSource": "Q-PROD-03-02",
+          "linkedOperations": [
+            "OP-PROD-07",
+            "OP-PROD-09",
+            "OP-PROD-10",
+            "OP-PROD-11"
+          ],
+          "columns": [
+            {
+              "field": "operation_id",
+              "title": "ID Операции",
+              "width": 120
+            },
+            {
+              "field": "routing_name",
+              "title": "Маршрут"
+            },
+            {
+              "field": "sequence_no",
+              "title": "№",
+              "width": 60,
+              "align": "center"
+            },
+            {
+              "field": "operation_name",
+              "title": "Наименование операции"
+            },
+            {
+              "field": "work_center_name",
+              "title": "Рабочий центр"
+            },
+            {
+              "field": "resources_json",
+              "title": "Ресурсы"
+            }
+          ],
+          "pageSize": 10,
+          "enableSearch": true,
+          "grid": {
+            "w": 12
+          }
+        },
+        {
+          "id": "w03-03",
+          "widgetCode": "W03-03",
+          "type": "Chart",
+          "title": "Доля операций с контролем качества",
+          "dataSource": "Q-PROD-03-03",
+          "linkedOperations": [
+            "OP-PROD-07",
+            "OP-PROD-13"
+          ],
+          "chartType": "pie",
+          "category": "category",
+          "series": [
+            {
+              "field": "operation_count",
+              "label": "Кол-во операций"
+            }
+          ],
+          "grid": {
+            "w": 8
+          }
+        }
+      ]
+    }
+  ]
+}
