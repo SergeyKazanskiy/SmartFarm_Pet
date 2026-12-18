@@ -52,7 +52,7 @@ export default function WeatherBackdrop() {
 			className={`pointer-events-none fixed inset-x-0 bottom-0 ${
 				persistedMode === "modal"
 					? "top-0 z-40"
-					: "top-[var(--app-header-h)] z-20"
+					: "top-0 z-20"
 			}`}
 		>
 			{/* Тёмный слой */}

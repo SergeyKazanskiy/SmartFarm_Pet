@@ -55,24 +55,25 @@
     --color-foreground: oklch(var(--fg-l) 0.02 var(--p-h)); /* Основной текст */
     --color-muted-foreground: oklch(calc((var(--fg-l) + var(--bg-l)) * 0.5) 0.02 var(--p-h)); /* Приглушенный текст */
   
-    /* --- 3. ГРАНИЦЫ И РАЗДЕЛИТЕЛИ --- */
+    /* --- 3. СОСТОЯНИЯ (Accent) --- */
+    --color-accent: oklch(var(--p-l) 0.08 var(--p-h)); /* Цвет для состояний (Hover, Active, Focus) */
+    --color-accent-foreground: oklch(var(--p-l) var(--p-c) var(--p-h)); /* Цвет текста для состояний (Hover, Active, Focus) */
+  
+
+    /* --- 4. ГРАНИЦЫ И РАЗДЕЛИТЕЛИ --- */
     --color-border: oklch(calc((var(--fg-l) + var(--bg-l) * 3) * 0.25) 0.01 var(--p-h)); /* Граница (border) */
     --color-input: oklch(calc(var(--bg-l) - 0.05) 0.02 var(--p-h)); /* Поля ввода (input) */
   
-    /* --- 4. ОСНОВНОЙ АКЦЕНТ (Primary) --- */
+    /* --- 5. ОСНОВНОЙ АКЦЕНТ (Primary) --- */
     --color-primary: oklch(var(--p-l) var(--p-c) var(--p-h)); /* Основной цвет акцента (кнопки, ссылки) */
     --color-primary-foreground: oklch(var(--p-fg-l) 0.01 var(--p-h)); /* Цвет текста на кнопках и ссылках */
   
-    /* --- 5. ВТОРОСТЕПЕННЫЕ (Secondary/Muted) --- */
+    /* --- 6. ВТОРОСТЕПЕННЫЕ (Secondary/Muted) --- */
     --color-secondary: oklch(calc(var(--bg-l) - 0.04) 0.04 var(--p-h)); /* Второстепенный цвет (Secondary) */
     --color-secondary-foreground: var(--color-foreground); /* Цвет текста для второстепенного цвета */
     --color-muted: oklch(calc(var(--bg-l) - 0.04) 0.02 var(--p-h)); /* Приглушенный цвет (Muted) */
   
-    /* --- 6. СОСТОЯНИЯ (Accent) --- */
-    /* Чтобы сделать фон 15% в HTML, пишите класс: bg-accent/15 */
-    --color-accent: oklch(var(--p-l) 0.08 var(--p-h)); /* Цвет для состояний (Hover, Active, Focus) */
-    --color-accent-foreground: var(--color-primary); /* Цвет текста для состояний (Hover, Active, Focus) */
-  
+
     /* --- 7. ICONS --- */
     --color-icon-active: oklch(var(--fg-l) var(--icon-active-c) var(--p-h));
     --color-icon-inactive: oklch(var(--icon-inactive-l) 0.02 var(--p-h));

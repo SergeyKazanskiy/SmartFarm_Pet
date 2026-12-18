@@ -13,20 +13,19 @@ type SlidingDrawerProps = {
   side?: "left" | "right";
   open: boolean;
   duration: number;
-  className?: string;
+  width?: string
   children: ReactNode;
 };
 
-export function SlidingDrawer({ side = "right", open, duration, className, children }: SlidingDrawerProps) {
+export function SlidingDrawer({ side = "right", open, duration, width = '260px', children }: SlidingDrawerProps) {
   return (
-    <div
+    <div 
       className={cn(
         "absolute inset-y-0 z-10 w-[var(--props-w)] transition-transform ease-out",
         side === "right" ? "right-0" : "left-0",
         open ? "translate-x-0" : side === "right" ? "translate-x-full" : "-translate-x-full",
-        className,
       )}
-      style={{ transitionDuration: `${duration}ms` }}
+      style={{ transitionDuration: `${duration}ms`, width }}
     >
       <aside
         className={cn(

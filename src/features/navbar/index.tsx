@@ -3,23 +3,29 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Icon } from "@/components/icons/icon";
+
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import { useLogoStore } from "@/stores/useLogoStore";
 import { useOverlayStore } from "@/stores/useOverlayStore";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useWeatherStore } from "@/stores/useWeatherStore";
+
 import { LANGUAGES } from "@/types/languages";
 import { LOGO_ICONS } from "@/types/logo-icons";
+import { STATIC_PAGES } from "@/settings/pages";
+
 import { useTranslations } from "@/hooks/useTranslations";
+
 import LanguagePanel from "@/features/language/LanguagePanel";
 import LogoPicker from "@/features/logo/LogoPicker";
 import { SettingsPanel } from "@/features/settings";
 import AuthModal from "@/features/auth";
-import { STATIC_PAGES } from "@/settings/pages";
+
 import { HeaderIconButton } from "./ui/IconButton";
 import { HeaderEmojiButton } from "./ui/EmojiButton";
 import { HeaderUserMenu } from "./ui/UserMenu";
+
+import { Icon } from "@/components/icons/icon";
 import type { IconName } from "@/components/icons/icon-paths";
 import "./style.css";
 
@@ -64,7 +70,7 @@ export function Navbar() {
 	const roleLabel = t.str(`roles.${userRole}`) ?? userRole;
 
 	return (
-		<header className="shrink-0 px-3 pt-3">
+		<header className="relative z-30 shrink-0 px-2 pt-2">
 			<div className="app-header">
 				<div className="app-header-logo">
 

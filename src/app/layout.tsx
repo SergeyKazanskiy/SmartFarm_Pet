@@ -24,20 +24,41 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
-		<html lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-			<body className="flex min-h-full flex-col">
-				<ThemeProvider>
-					<TooltipProvider>
-						<Navbar />
-						<main className="flex-1 min-h-0 overflow-y-auto">{children}</main>
-						<PopupWrapper />
-					</TooltipProvider>
-				</ThemeProvider>
+	  <html
+		lang="en"
+		suppressHydrationWarning
+		className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+	  >
+		<body className="flex min-h-full flex-col">
+		  <ThemeProvider>
+		  	<TooltipProvider>
+            {/* 1. Добавляем relative на main и переносим Navbar внутрь */}
+            <main className="relative flex-1 min-h-0 overflow-y-auto scroll-pt-20">
+              {/* 2. Меняем fixed на absolute */}
+              <div className="absolute inset-x-0 top-0 z-50">
+                <Navbar />
+              </div>
 
-				<WeatherBackdrop />
-			</body>
-		</html>
+              {children}
+            </main>
+
+            <PopupWrapper />
+          </TooltipProvider>
+			{/* <TooltipProvider>
+			  <div className="fixed inset-x-0 top-0 z-50">
+				<Navbar />
+			  </div>
+  
+			  <main className="flex-1 min-h-0 overflow-y-auto scroll-pt-20">
+				{children}
+			  </main>
+  
+			  <PopupWrapper />
+			</TooltipProvider> */}
+		  </ThemeProvider>
+  
+		  <WeatherBackdrop />
+		</body>
+	  </html>
 	);
-}
+  }

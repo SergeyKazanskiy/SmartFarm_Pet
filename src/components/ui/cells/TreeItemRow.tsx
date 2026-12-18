@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronRight, FileCode2, Folder, FolderOpen } from 'lucide-react'
+import { getIconPath, type IconName } from '@/components/icons/icon-paths'
 import type { TreeItem } from '@/types/file-manager'
 
 const statusClass = {
@@ -21,8 +21,45 @@ type Props = {
   onFolderToggle: (id: string) => void
 }
 
+/*
+  Инлайн-иконка — использует getIconPath напрямую (не Icon),
+  чтобы цвет задавался через className (folder = amber, file = sky).
+*/
+function TreeIcon({
+  name,
+  size = 16,
+  className,
+}: {
+  name: IconName
+  size?: number
+  className?: string
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d={getIconPath(name)} />
+    </svg>
+  )
+}
+
 export function TreeItemRow({
-  item, level, selectedId, expandedIds, isActive, onFileSelect, onFolderToggle,
+  item,
+  level,
+  selectedId,
+  expandedIds,
+  isActive,
+  onFileSelect,
+  onFolderToggle,
 }: Props) {
   const isFolder = item.type === 'folder'
   const expanded = isFolder && expandedIds.includes(item.id)
@@ -32,33 +69,34 @@ export function TreeItemRow({
     <div>
       <button
         type="button"
-        onClick={() => isFolder ? onFolderToggle(item.id) : onFileSelect(item.id)}
-        onDoubleClick={() => {
-          // При необходимости здесь можно добавить отдельное событие открытия редактора.
-        }}
+        onClick={() => (isFolder ? onFolderToggle(item.id) : onFileSelect(item.id))}
         aria-expanded={isFolder ? expanded : undefined}
         aria-current={selected ? 'true' : undefined}
         className={[
           'flex h-7 w-full min-w-0 items-center gap-1 pr-2 text-left text-sm',
-          'select-none whitespace-nowrap hover:bg-[var(--muted)]',
+          'select-none whitespace-nowrap hover:bg-muted',
           selected && isActive ? 'bg-blue-500/15 text-blue-600' : '',
         ].join(' ')}
         style={{ paddingLeft: `${level * 14 + 8}px` }}
       >
         {isFolder ? (
           <>
-            <ChevronRight
+            {/* Наш chevron смотрит вниз. Для «свернуто» — поворачиваем вправо. */}
+            <TreeIcon
+              name="chevron"
               size={14}
-              className={`shrink-0 transition-transform ${expanded ? 'rotate-90' : ''}`}
+              className={`shrink-0 transition-transform ${expanded ? '' : '-rotate-90'}`}
             />
-            {expanded
-              ? <FolderOpen size={16} className="shrink-0 text-amber-500" />
-              : <Folder size={16} className="shrink-0 text-amber-500" />}
+            <TreeIcon
+              name={expanded ? 'folderOpen' : 'folder'}
+              size={16}
+              className="shrink-0 text-amber-500"
+            />
           </>
         ) : (
           <>
             <span className="w-[14px] shrink-0" />
-            <FileCode2 size={16} className="shrink-0 text-sky-500" />
+            <TreeIcon name="fileCode" size={16} className="shrink-0 text-sky-500" />
           </>
         )}
 

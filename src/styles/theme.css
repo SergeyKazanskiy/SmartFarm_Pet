@@ -22,7 +22,18 @@
     --font-weight-medium:   calc(500 * var(--weight-scale));
     --font-weight-semibold: calc(600 * var(--weight-scale));
     --font-weight-bold:     calc(700 * var(--weight-scale));
+
+    /* Размеры текста для секций (масштабируются от настройки пользователя) */
+    --text-section-title:    calc(3rem * var(--font-size-scale));   /* База: 48px */
+    --text-section-question: calc(1.5rem * var(--font-size-scale)); /* База: 24px */
+    --text-section-body:     calc(1.125rem * var(--font-size-scale)); /* База: 18px */
+    --text-section-caption:  calc(0.875rem * var(--font-size-scale)); /* База: 14px */
+    --text-section-statement: calc(1.5rem * var(--font-size-scale)); /* База: 24px (бывший md:text-2xl) */
+    --text-section-link:      calc(1rem * var(--font-size-scale));   /* База: 16px */
   
+     /* Тень текста, реагирующая на --shadow-scale */
+    --drop-shadow-text: 0 calc(4px * var(--shadow-scale)) calc(8px * var(--shadow-scale)) rgb(0 0 0 / 0.45);
+
     /* Тени */
     --shadow-sm:
       0 calc(1px * var(--shadow-scale)) calc(2px * var(--shadow-scale)) rgb(0 0 0 / 0.06);

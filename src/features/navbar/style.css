@@ -8,37 +8,38 @@
 
 /* ─── Локальные переменные: светлая тема ─── */
 :root {
-    --header-start: oklch(.94 .045 150);
-    --header-focus: oklch(.96 .05 105);
-    --header-end: oklch(.975 .016 200);
-    --header-border: oklch(1 0 0 / .85);
-    --header-shadow: 0 8px 20px oklch(.28 .04 160 / .07), 0 2px 3px oklch(.28 .04 160 / .04);
-    --icon-surface: oklch(1 0 0 / .52);
-    --icon-border: oklch(.64 .04 160 / .16);
-    --active-surface: oklch(1 0 0 / .65);
-    --logo-surface: oklch(.34 .07 160);
-    --logo-ink: oklch(.94 .12 130);
-    --brand-ink: oklch(.26 .035 160);
-    --app-header-h: 80px; /* высота шапки: pt-3 (12) + min-h 68px */
-  }
-  
-  /* ─── Локальные переменные: тёмная тема ─── */
-  .dark {
-    --header-start: oklch(.31 .048 160);
-    --header-focus: oklch(.32 .035 115);
-    --header-end: oklch(.245 .025 200);
-    --header-border: oklch(.55 .035 145 / .25);
-    --header-shadow: 0 10px 24px oklch(.1 .015 160 / .35), 0 2px 3px oklch(.1 .015 160 / .2);
-    --icon-surface: oklch(.58 .018 150 / .13);
-    --icon-border: oklch(.73 .025 155 / .15);
-    --active-surface: oklch(.72 .03 145 / .12);
-    --brand-ink: oklch(.97 .015 145);
-    --logo-surface: oklch(.78 .13 140);
-    --logo-ink: oklch(.26 .06 160);
-  }
+  /* светлая тема */
+  --header-start: rgb(215, 244, 220);
+  --header-focus: rgb(246, 244, 206);
+  --header-end: rgb(235, 250, 251);
+  --header-border: rgba(255, 255, 255, 0.85);
+  --header-shadow: 0 8px 20px rgba(22, 47, 34, 0.07), 0 2px 3px rgba(22, 47, 34, 0.04);
+  --icon-surface: rgba(255, 255, 255, 0.52);
+  --icon-border: rgba(120, 148, 132, 0.16);
+  --active-surface: rgba(255, 255, 255, 0.65);
+  --logo-surface: rgb(11, 67, 43);
+  --logo-ink: rgb(209, 252, 165);
+  --brand-ink: rgb(20, 41, 30);
+
+  --app-header-h: 80px;
+}
+
+.dark {
+  --header-start: rgb(24, 37, 56);
+  --header-focus: rgb(50, 53, 32);
+  --header-end: rgb(17, 36, 37);
+  --header-border: rgba(101, 119, 101, 0.25);
+  --header-shadow: 0 10px 24px rgba(1, 4, 2, 0.35), 0 2px 3px rgba(1, 4, 2, 0.2);
+  --icon-surface: rgba(115, 126, 117, 0.13);
+  --icon-border: rgba(156, 173, 161, 0.15);
+  --active-surface: rgba(153, 170, 153, 0.12);
+  --brand-ink: rgb(239, 248, 239);
+  --logo-surface: rgb(137, 204, 123);
+  --logo-ink: rgb(0, 45, 26);
+}
   
   /* ─── Баннер ─── */
-  .app-header {
+  /* .app-header {
     position: relative;
     z-index: 10;
     display: flex;
@@ -57,6 +58,27 @@
       var(--header-focus) 100%
     );
     background-size: 180% 180%;
+    box-shadow: var(--header-shadow);
+  } */
+
+  .app-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 58px;
+    padding: 0 1rem;
+    border-radius: calc(0.5rem * var(--radius-scale, 1));
+    border: 1px solid var(--header-border);
+    
+    /* Полупрозрачный фон (адаптируется под вашу тему через --bg-l) */
+    background-color: oklch(var(--bg-l, 0.2) 0.02 var(--p-h, 250) / 0.65);
+    
+    /* Эффект размытия фона под шапкой */
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    
     box-shadow: var(--header-shadow);
   }
   
@@ -135,7 +157,7 @@
     padding: 0 11px;
     border-radius: 5px;
     border: 1px solid transparent;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--color-muted-foreground);
     white-space: nowrap;
     text-decoration: none;
@@ -172,8 +194,8 @@
     border-radius: 5px;
     border: none;
     background-color: var(--color-primary);
-    color: var(--color-primary-foreground);
-    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
     white-space: nowrap;
     cursor: pointer;
     transition: opacity 150ms ease;

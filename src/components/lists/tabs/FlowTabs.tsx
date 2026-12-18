@@ -24,23 +24,38 @@ export function FlowTabs({ label, items, selectedId, onClick, className }: Props
         const active = item.id === selectedId;
 
         return (
-          <button
+          /* Обертка нужна для drop-shadow, так как clip-path на самой кнопке обрежет тень */
+          <div
             key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            onClick={() => onClick(item.id)}
-            style={{ clipPath: isFirst ? FIRST_CLIP : NEXT_CLIP }}
             className={cn(
-              'relative inline-flex items-center h-8 whitespace-nowrap pr-4 text-xs font-medium transition-colors cursor-pointer',
-              isFirst ? 'pl-4 rounded-l-md' : 'pl-6 -ml-2',
+              'relative transition-transform duration-150',
+              !isFirst && '-ml-2',
+              /* Приподнимаем активную кнопку над соседними и даем ей более глубокую тень */
               active
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'z-10 -translate-y-px drop-shadow-[0_3px_4px_rgba(37,99,235,0.35)]'
+                : 'z-0 drop-shadow-[0_2px_2px_rgba(0,0,0,0.12)]'
             )}
           >
-            {item.name}
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onClick(item.id)}
+              style={{ clipPath: isFirst ? FIRST_CLIP : NEXT_CLIP }}
+              className={cn(
+                'inline-flex h-8 cursor-pointer items-center whitespace-nowrap pr-4 text-xs font-medium transition-all select-none',
+                'active:translate-y-px', // Эффект нажатия
+                isFirst ? 'rounded-l-md pl-4' : 'pl-6',
+                active === false
+                  ? /* Неактивная: синий градиент + яркий блик сверху (inset_0_1px_0) + темная нижняя грань */
+                    'bg-gradient-to-b from-blue-500 to-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_1px_rgba(0,0,0,0.25)] hover:from-blue-600 hover:to-blue-700'
+                  : /* Активная: светлый градиент + белый блик сверху + мягкая тень снизу */
+                    'bg-gradient-to-b from-gray-200 to-blue-300 text-gray-700 shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_1px_rgba(0,0,0,0.1)] hover:from-gray-50 hover:to-gray-200'
+              )}
+            >
+              {item.name}
+            </button>
+          </div>
         );
       })}
     </div>

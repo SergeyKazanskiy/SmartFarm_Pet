@@ -1,0 +1,160 @@
+{
+	"homepage": {
+		"hero": {
+		  "brand": "SMART FARM",
+		  "slogan": "Imagine. Design. Build. Make it yours."
+		},
+		"sections": {
+		  "dream": {
+			"number": "01",
+			"key": "DREAM",
+			"title": "Everything starts with a dream",
+			"question": "What if you could create something of your own?",
+			"paragraphs": [
+			  "Imagine a farm of your own. A place where modern technology, well-thought-out solutions and your ideas come together as one.",
+			  "It might be a greenhouse complex, a farm or a small production facility. Not just a building with equipment, but a business you are building for yourself and for your future.",
+			  "Where do you start? How do you turn an idea into reality?"
+			],
+			"statement": "Smart Farm helps you find the way from an idea to your own enterprise.",
+			"links": [
+			  {"label": "From idea to project", "modal": "idea_to_project"},
+			  {"label": "Platform capabilities", "modal": "platform_capabilities"},
+			  {"label": "Where to start", "modal": "getting_started"}
+			],
+			"caption": "Every great achievement begins with an idea."
+		  },
+		  "design": {
+			"number": "02",
+			"key": "DESIGN",
+			"title": "Create a digital model",
+			"question": "Your idea deserves a solid foundation.",
+			"paragraphs": [
+			  "Assemble your future enterprise from ready-made technical solutions. Define its structure, equipment, engineering systems and process connections.",
+			  [
+				{"type": "text", "value": "Smart Farm brings together "},
+				{"type": "modal", "label": "engineering knowledge", "key": "engineering_knowledge"},
+				{"type": "text", "value": ", "},
+				{"type": "modal", "label": "design calculation methods", "key": "engineering_methods"},
+				{"type": "text", "value": " and "},
+				{"type": "modal", "label": "ready-made technical solutions", "key": "technical_solutions"},
+				{"type": "text", "value": ", turning them into the foundation of design."}
+			  ],
+			  [
+				{"type": "text", "value": "This is how a "},
+				{"type": "modal", "label": "digital twin", "key": "digital_twin"},
+				{"type": "text", "value": " is created — an intelligent model of a real facility that reflects its structure, properties and interconnections."}
+			  ],
+			  "Individual structures, utility networks and process lines become parts of a single system."
+			],
+			"statement": "You are not designing a picture. You are building a model of your future enterprise.",
+			"links": [
+			  {"label": "Modeling", "modal": "modeling"},
+			  {"label": "Engineering disciplines", "modal": "engineering_disciplines"},
+			  {"label": "Digital twin", "modal": "digital_twin"}
+			],
+			"caption": "Design with knowledge. Build with confidence."
+		  },
+		  "build": {
+			"number": "03",
+			"key": "BUILD",
+			"title": "Turn the model into reality",
+			"question": "From digital design to real construction.",
+			"paragraphs": [
+			  "The digital model becomes the foundation for delivering the project.",
+			  [
+				{"type": "text", "value": "Smart Farm helps produce "},
+				{"type": "modal", "label": "project documentation", "key": "project_documentation"},
+				{"type": "text", "value": ", organize "},
+				{"type": "modal", "label": "equipment manufacturing and supply", "key": "equipment_manufacturing"},
+				{"type": "text", "value": ", and bring together specialists and companies."}
+			  ],
+			  [
+				{"type": "text", "value": "Design, construction, installation and commissioning become consecutive stages of a single "},
+				{"type": "modal", "label": "enterprise lifecycle", "key": "enterprise_lifecycle"},
+				{"type": "text", "value": "."}
+			  ],
+			  "Every structure, every assembly and every engineering system takes its place in the real facility."
+			],
+			"statement": "The digital model becomes physical reality.",
+			"links": [
+			  {"label": "Documentation", "modal": "documentation"},
+			  {"label": "Manufacturing and installation", "modal": "production_and_installation"},
+			  {"label": "Project management", "modal": "project_management"}
+			],
+			"caption": "Bring your vision to life."
+		  },
+		  "own": {
+			"number": "04",
+			"key": "OWN",
+			"title": "Build an enterprise that grows with you",
+			"question": "What you dreamed of. What you built. What belongs to you.",
+			"paragraphs": [
+			  "Your enterprise is built. The equipment is installed. The processes are ready to run.",
+			  [
+				{"type": "text", "value": "But the digital twin does not end with construction. It grows together with the real facility."}
+			  ],
+			  [
+				{"type": "modal", "label": "Expansion", "key": "expansion"},
+				{"type": "text", "value": ", "},
+				{"type": "modal", "label": "modernization", "key": "modernization"},
+				{"type": "text", "value": ", "},
+				{"type": "modal", "label": "reconstruction", "key": "reconstruction"},
+				{"type": "text", "value": " and "},
+				{"type": "modal", "label": "restoration", "key": "restoration"},
+				{"type": "text", "value": " — all of this becomes part of a single digital model."}
+			  ],
+			  "Add new buildings, change equipment, rebuild process lines. Your enterprise can grow, change and adapt to new challenges.",
+			  "A business of your own is a chance to create a long-term source of income and to gradually build a future that depends on your decisions."
+			],
+			"statement": "Today — one greenhouse. Tomorrow — a whole farm.",
+			"links": [
+			  {"label": "Enterprise development", "modal": "enterprise_development"},
+			  {"label": "Scaling", "modal": "scaling"},
+			  {"label": "Lifecycle", "modal": "enterprise_lifecycle"}
+			],
+			"caption": "Create something that will live and grow."
+		  },
+		  "control": {
+			"number": "05",
+			"key": "CONTROL",
+			"title": "Manage everything from one place",
+			"question": "You built it. Now help it work for you.",
+			"paragraphs": [
+			  "Your farm is running. Now you can monitor its condition, control equipment and keep track of process flows.",
+			  [
+				{"type": "text", "value": "Smart Farm brings together "},
+				{"type": "modal", "label": "monitoring", "key": "monitoring"},
+				{"type": "text", "value": ", "},
+				{"type": "modal", "label": "automation", "key": "automation"},
+				{"type": "text", "value": " and "},
+				{"type": "modal", "label": "enterprise management", "key": "enterprise_management"},
+				{"type": "text", "value": " in a single information environment."}
+			  ],
+			  [
+				{"type": "text", "value": "Track performance, receive notifications, review the "},
+				{"type": "modal", "label": "event history", "key": "event_history"},
+				{"type": "text", "value": " and notice deviations in time."}
+			  ],
+			  "Choose how involved you want to be: manage processes yourself or leave day-to-day operations to automated systems."
+			],
+			"statement": "One farm. One model. A full view of what is happening.",
+			"links": [
+			  {"label": "SCADA", "modal": "scada"},
+			  {"label": "Automated control", "modal": "automated_control"},
+			  {"label": "Equipment monitoring", "modal": "equipment_monitoring"}
+			],
+			"caption": "Your time. Your freedom. Your business."
+		  }
+		},
+		"summary": {
+		  "title": "What could your future become?",
+		  "paragraphs": [
+			"Time has a remarkable quality: while we live in the present, it quietly turns our decisions into the past.",
+			"A farm of your own is a journey measured in years: growth, experience, invested effort and constant improvement. Over time it can become not only something you love, but also a reliable economic foundation for you and your family.",
+			"Smart Farm is not a cure for every problem, but a tool that unites engineering knowledge, modern technology and management to help turn your idea into reality."
+		  ],
+		  "statement": "You are creating more than a farm. You are creating your future.",
+		  "brand": "SMART FARM"
+		}
+	  }
+}

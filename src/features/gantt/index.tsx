@@ -1,7 +1,7 @@
 "use client";
 
 //export { GanttContainer } from "./GanttContainer";
-export { GanttChart } from "./ui/GanttChart";
+export { GanttChart } from "./views/GanttChart";
 export { mergeLabels, GANTT_DEFAULT_LABELS } from "./types/labels";
 export type { GanttLabels } from "./types/labels";
 export { ganttActions } from "./model/gantt.actions";
@@ -13,7 +13,7 @@ import { ganttActions } from "./model/gantt.actions";
 import { useGanttData, useGanttUi } from "./model/gantt.store";
 import { getRows, getSegmentsByTrack, getStageBands } from "./model/gantt.selectors";
 import type { GanttCell, GanttMilestone, GanttPayload, GanttTrackSegment } from "./model/gantt.types";
-import { GanttChart } from "./ui/GanttChart";
+import { GanttChart } from "./views/GanttChart";
 import { mergeLabels, type GanttLabels } from "./types/labels";
 
 /*

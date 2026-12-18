@@ -63,7 +63,7 @@ export function DropupSelect({ text, items,	disabled, onSelect, className }: Dro
 
 	return (
 		<div ref={wrapperRef} className={cn("relative", className)}>
-			<RaisedButton
+			<RaisedButton size="sm"
 				fullWidth
 				disabled={disabled}
 				onClick={handleToggle}

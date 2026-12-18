@@ -8,6 +8,7 @@ export interface ProjectItem {
 }
 
 export interface ProjectSelectorProps {
+  label?: string
   width?: string
   items: ProjectItem[]
   selectedId: string | null
