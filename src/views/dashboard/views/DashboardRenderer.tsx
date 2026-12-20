@@ -1,6 +1,6 @@
 import React, { memo, Suspense } from "react";
-import { BaseWidgetConfig } from "./types/dashboard";
-import { getWidgetComponent } from "./registry/widgetRegistry";
+import { BaseWidgetConfig } from "../types/dashboard";
+import { getWidgetComponent } from "../registry/widgetRegistry";
 
 export const DashboardRenderer = memo(function DashboardRenderer({
   widget,

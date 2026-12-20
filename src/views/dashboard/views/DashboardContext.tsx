@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from "react";
-import { DashboardFilterState, AlertModalContent } from "./types/dashboard";
+import { DashboardFilterState, AlertModalContent } from "../types/dashboard";
 
 interface DashboardContextType {
   filters: DashboardFilterState;

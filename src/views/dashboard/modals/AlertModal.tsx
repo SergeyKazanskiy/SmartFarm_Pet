@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useDashboardContext } from "../DashboardContext";
+import { useDashboardContext } from "../views/DashboardContext";
 import { AlertModalContent } from "../types/dashboard";
 import { X, AlertTriangle, Check, FileText, User } from "../components/icons";
 

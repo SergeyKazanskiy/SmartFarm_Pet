@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { DashboardJsonConfig } from "./types/dashboard";
-import { DashboardProvider } from "./DashboardContext";
-import { DashboardSection } from "./DashboardSection";
+import { DashboardProvider } from "./views/DashboardContext";
+import { DashboardSection } from "./views/DashboardSection";
 import { AlertModal } from "./modals/AlertModal";
 
 export interface DashboardProps {

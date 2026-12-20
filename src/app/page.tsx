@@ -109,6 +109,8 @@ export default function Home() {
               '/home/section-2/design-2.png',
               '/home/section-2/design-3.png',
               '/home/section-2/design-4.png',
+              '/home/section-2/design-5.png',
+              '/home/section-2/design-6.png',
             ]}
             onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
           />
@@ -189,6 +191,8 @@ export default function Home() {
               '/home/section-4/own-2.png',
               '/home/section-4/own-3.png',
               '/home/section-4/own-4.png',
+              '/home/section-4/own-5.png',
+              '/home/section-4/own-6.png',
             ]}
             onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
           />

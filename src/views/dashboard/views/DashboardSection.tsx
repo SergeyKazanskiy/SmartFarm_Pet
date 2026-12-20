@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { DashboardSectionConfig } from "./types/dashboard";
+import { DashboardSectionConfig } from "../types/dashboard";
 import { DashboardGrid } from "./DashboardGrid";
 
 export const DashboardSection = memo(function DashboardSection({

@@ -1,5 +1,5 @@
 import React, { memo, ReactNode } from "react";
-import { BaseWidgetConfig } from "./types/dashboard";
+import { BaseWidgetConfig } from "../types/dashboard";
 import { DashboardRenderer } from "./DashboardRenderer";
 
 interface DashboardGridProps {
