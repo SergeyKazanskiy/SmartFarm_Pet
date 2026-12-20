@@ -73,7 +73,7 @@ export const useClientData = create<ClientData>()((set) => ({
     isFileLoading: false,
   },
 
-  setProjectItems: (project_items) => set({ project_items }),
+  setProjectItems: (project_items) => { set({ project_items })},
   setCategoryItems: (category_items) => set({ category_items }),
   setDisciplineItems: (discipline_items) => set({ discipline_items }),
   setTreeItems: (tree_items) => set({ tree_items }),

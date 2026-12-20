@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
 import { useLanguageStore } from "@/stores/useLanguageStore";
@@ -43,12 +44,19 @@ export function Navbar() {
 
 	// Переключение темы и времени суток
 	const setTimeOfDay = useWeatherStore((s) => s.setTimeOfDay);
-	const { resolvedTheme, setTheme } = useTheme();
-	const themeIcon: IconName = resolvedTheme === "dark" ? "sun" : "moon";
+	const { resolvedTheme, setTheme } = useTheme(); // ⚠️ next-themes: на сервере resolvedTheme = undefined,
+	const [mounted, setMounted] = useState(false); // на клиенте после гидрации — реальное значение. До монтирования
+	useEffect(() => setMounted(true), []); // рендерим детерминированный дефолт, совпадающий с серверным.
+
+	const isDark = mounted && resolvedTheme === "dark";
+	const themeIcon: IconName = isDark ? "sun" : "moon";
+
 	const toggleTheme = () => {
-		setTheme(resolvedTheme === "dark" ? "light" : "dark");
-		setTimeOfDay(resolvedTheme === "dark" ? "day" : "night");
-	}
+		// Клик возможен только после mount (кнопка в DOM, React её уже показал), но подстрахуемся: без mounted setTheme всё равно отработает корректно.
+		const next = resolvedTheme === "dark" ? "light" : "dark";
+		setTheme(next);
+		setTimeOfDay(next === "dark" ? "night" : "day");
+	};
 
 	// Переключение языка и логотипа
 	const language = useLanguageStore((s) => s.language);

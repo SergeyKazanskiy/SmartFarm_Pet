@@ -1,0 +1,51 @@
+/* src/components/ui/ThemeImage/ThemeImage.css */
+
+.theme-image {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .theme-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity var(--theme-image-duration, 600ms) ease-out;
+    pointer-events: none;
+    user-select: none;
+    will-change: opacity;
+  }
+  
+  /*
+    z-index фиксирован: light всегда сверху (z=2), dark всегда снизу (z=1).
+    Обе картинки имеют opacity: 1 в покое.
+  
+    Light theme (нет html.dark):
+      - light@1 z=2 (сверху)
+      - dark@1  z=1 (под ним)
+      → визуально видна только light (покрывает dark)
+  
+    Dark theme (html.dark):
+      - light@0 (растворена)
+      - dark@1 (видна)
+      → визуально видна dark
+  
+    При смене темы light переходит 1↔0 с transition 600ms,
+    dark всегда opacity: 1. В итоге — плавный crossfade.
+  */
+  
+  .theme-image-light {
+    z-index: 2;
+    opacity: 1;
+  }
+  
+  .theme-image-dark {
+    z-index: 1;
+    opacity: 1;
+  }
+  
+  html.dark .theme-image-light {
+    opacity: 0;
+  }

@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useCallback, useState } from 'react';
 
+/**
+ * useSectionSnap — React hook для плавного скролла к секциям внутри контейнера.
+ */
+
 const SCROLL_STOP_DELAY_MS = 100;
 const SNAP_LOCK_BUFFER_MS = 100;
 const DEFAULT_DURATION_MS = 800;   // было 2000 — быстрее и отзывчивее

@@ -31,20 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 	  >
 		<body className="flex min-h-full flex-col">
 		  <ThemeProvider>
-		  	<TooltipProvider>
-            {/* 1. Добавляем relative на main и переносим Navbar внутрь */}
-            <main className="relative flex-1 min-h-0 overflow-y-auto scroll-pt-20">
-              {/* 2. Меняем fixed на absolute */}
-              <div className="absolute inset-x-0 top-0 z-50">
-                <Navbar />
-              </div>
+			<TooltipProvider>
 
-              {children}
-            </main>
-
-            <PopupWrapper />
-          </TooltipProvider>
-			{/* <TooltipProvider>
 			  <div className="fixed inset-x-0 top-0 z-50">
 				<Navbar />
 			  </div>
@@ -54,7 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			  </main>
   
 			  <PopupWrapper />
-			</TooltipProvider> */}
+			  
+			</TooltipProvider>
 		  </ThemeProvider>
   
 		  <WeatherBackdrop />

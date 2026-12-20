@@ -20,15 +20,7 @@ interface IconButtonProps {
   onClick?: () => void;
 }
 
-export function IconButton({
-  name,
-  label,
-  state = "inactive",
-  size = 24,
-  buttonSize = 40,
-  border = false,
-  onClick,
-}: IconButtonProps) {
+export function IconButton({ name, label, state = "inactive", size = 24, buttonSize = 40, border = false, onClick }: IconButtonProps) {
   const isDisabled = state === "disabled";
 
   return (

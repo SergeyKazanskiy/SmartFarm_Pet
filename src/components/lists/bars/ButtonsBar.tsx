@@ -47,7 +47,7 @@ export function ButtonsBar({ flowDirection = "horizontal", textDirection = "hori
   const isVerticalText = textDirection === "vertical";
 
   // Если текст вертикальный, добавляем классы для кнопки, чтобы она была выше и уже.
-  const verticalTextButtonClass = isVerticalText ? "h-auto px-2 py-3" : "";
+  const verticalTextButtonClass = isVerticalText ? "h-auto! max-h-none! px-2 py-3" : "";
 
   return (
     <div
@@ -70,7 +70,7 @@ export function ButtonsBar({ flowDirection = "horizontal", textDirection = "hori
         const tooltipText = entry?.tooltip ?? item.tooltip;
 
         const content = (
-          <span className={cn(isVerticalText && "[writing-mode:vertical-rl]")}>
+          <span className={cn(isVerticalText && "[writing-mode:sideways-lr]")}>
             {displayName}
           </span>
         );
@@ -90,7 +90,7 @@ export function ButtonsBar({ flowDirection = "horizontal", textDirection = "hori
           </MaterialButton>
         ) : (
           <Button
-            variant={isSelected ? "primary" : "ghost"}
+            variant={isSelected ? "primary" : "secondary"}
             size="md"
             onClick={() => onClick(item.id)}
             aria-pressed={isSelected}

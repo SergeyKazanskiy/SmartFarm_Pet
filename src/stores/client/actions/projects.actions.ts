@@ -24,9 +24,9 @@ export const actions = {
     data.setLoading("isProjectsLoading", true);
     try {
       const items = await fileManagerApi.getProjects();
-      useClientData.getState().setProjectItems(items);
+      data.setProjectItems(items);
     } finally {
-      useClientData.getState().setLoading("isProjectsLoading", false);
+      data.setLoading("isProjectsLoading", false);
     }
   },
 
@@ -111,5 +111,10 @@ export const actions = {
     rebuildTree();
     syncActiveFields();
     await restoreSelectedFile();
+  },
+
+  /** Загрузить список проектов. */
+  async project_create() {
+   
   },
 };

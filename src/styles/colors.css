@@ -37,7 +37,7 @@
   
     /* --- ИКОНКИ --- */
     --icon-inactive-l: 0.65; 
-    --icon-disabled-l: 0.35; 
+    --icon-disabled-l: 0.35;
   
     /* --- RGB ДЛЯ JS (Значения для темной темы) --- */
     --js-primary-rgb: 96, 165, 250; /* Пример для темного индиго */
@@ -73,11 +73,10 @@
     --color-secondary-foreground: var(--color-foreground); /* Цвет текста для второстепенного цвета */
     --color-muted: oklch(calc(var(--bg-l) - 0.04) 0.02 var(--p-h)); /* Приглушенный цвет (Muted) */
   
-
     /* --- 7. ICONS --- */
-    --color-icon-active: oklch(var(--fg-l) var(--icon-active-c) var(--p-h));
-    --color-icon-inactive: oklch(var(--icon-inactive-l) 0.02 var(--p-h));
-    --color-icon-disabled: oklch(var(--icon-disabled-l) 0.01 var(--p-h));
+    --color-icon-active:   oklch(var(--p-l, 0.62) var(--icon-active-c) var(--p-h));
+    --color-icon-inactive: oklch(var(--fg-l) 0.02 var(--p-h) / 0.6);
+    --color-icon-disabled: oklch(var(--fg-l) 0.01 var(--p-h) / 0.3);
     
     /* Перепривязка JS-переменных в общую карту Tailwind (необязательно, но полезно) */
     --color-primary-rgb: var(--js-primary-rgb);

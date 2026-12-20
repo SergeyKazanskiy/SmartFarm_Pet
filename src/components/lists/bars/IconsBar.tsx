@@ -38,6 +38,7 @@ export function IconsBar({ label = "Представление", orientation = '
           state={item.id === selectedId ? "active" : "inactive"}
           size={20}
           buttonSize={32}
+          border={false}
           onClick={() => onClick(item.id)}
         />
       ))}

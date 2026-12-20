@@ -10,13 +10,14 @@ export interface ProjectItem {
 export interface ProjectSelectorProps {
   label?: string
   width?: string
+  placeholder?: string
   items: ProjectItem[]
   selectedId: string | null
   onSelect: (id: string) => void
-  placeholder?: string
+  onCreate: () => void
 }
 
-export function ProjectSelector({ width = '200px', items, selectedId, onSelect, placeholder = 'Выберите проект' }: ProjectSelectorProps) {
+export function ProjectSelector({ width = '200px', items, selectedId, placeholder = 'Выберите проект', onSelect, onCreate }: ProjectSelectorProps) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -57,6 +58,7 @@ export function ProjectSelector({ width = '200px', items, selectedId, onSelect, 
       </button>
 
       {open && (
+        <>
         <ul className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-md border border-gray-200 bg-white py-1 shadow-lg">
           {items.length === 0 && (
             <li className="px-3 py-2 text-sm text-gray-400">Нет проектов</li>
@@ -81,6 +83,26 @@ export function ProjectSelector({ width = '200px', items, selectedId, onSelect, 
             )
           })}
         </ul>
+
+        {/* Закрепленная кнопка "Создать" */}
+        {/* <div className="p-1.5 bg-slate-50 border-t border-slate-200">
+          <button
+            type="button"
+            onClick={() => {
+              onCreate()
+              setOpen(false)
+            }}
+            className="flex items-center justify-center gap-1.5 w-full py-2 px-3 text-sm font-medium
+                      text-blue-600 bg-white hover:bg-blue-50 active:bg-blue-100
+                      border border-blue-200 rounded-md shadow-xs transition-colors cursor-pointer"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Создать
+          </button>
+        </div> */}
+      </>
       )}
     </div>
   )

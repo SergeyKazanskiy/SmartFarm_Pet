@@ -6,7 +6,7 @@ import { create } from 'zustand';
  * useCarouselStore — Zustand store для карусели изображений.
  */
 
-export const SLIDE_COUNT = 3;
+export const SLIDE_COUNT = 4;
 
 interface CarouselState {
   index: number;

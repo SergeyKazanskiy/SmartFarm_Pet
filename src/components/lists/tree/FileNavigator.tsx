@@ -10,7 +10,6 @@ FileNavigator — компонент, который отображает нав
 
 type Props = {
   label?: string;
-  width?: number | string
   items: TreeItem[]
   selectedId: string | null
   expandedIds: string[]
@@ -20,11 +19,10 @@ type Props = {
   className?: string;
 }
 
-export function FileNavigator({ width = 240, items, selectedId, expandedIds, isActive, onFileSelect, onFolderToggle, className }: Props) {
+export function FileNavigator({ items, selectedId, expandedIds, isActive, onFileSelect, onFolderToggle, className }: Props) {
   return (
     <div
-      className={cn(className, "h-full min-h-0 shrink-0 overflow-auto border-r border-[var(--border)] py-2")}
-      style={{ width }}
+      className={cn(className, "h-full w-full min-h-0 shrink-0 overflow-auto border-r border-[var(--border)] py-2")}
       role="tree"
       aria-label="Файлы проекта"
     >

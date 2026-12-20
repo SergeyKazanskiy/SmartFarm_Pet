@@ -73,7 +73,7 @@
     border: 1px solid var(--header-border);
     
     /* Полупрозрачный фон (адаптируется под вашу тему через --bg-l) */
-    background-color: oklch(var(--bg-l, 0.2) 0.02 var(--p-h, 250) / 0.65);
+    background-color: oklch(var(--bg-l, 0.2) 0.02 var(--p-h, 250) / 0.4);
     
     /* Эффект размытия фона под шапкой */
     backdrop-filter: blur(12px) saturate(140%);

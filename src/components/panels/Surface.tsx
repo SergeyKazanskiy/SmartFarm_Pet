@@ -14,7 +14,7 @@ import type { ContainerFamily, MaterialId } from "@/types/materials";
 
 interface SurfaceProps extends ComponentPropsWithoutRef<"div"> {
   material?: ContainerFamily;
-  materialOverride?: MaterialId;
+  materialOverride?: MaterialId; // Если нужно переопределить материал, например, для конкретного экземпляра.
   children?: ReactNode;
 }
 
@@ -28,18 +28,16 @@ export function Surface({
   const { materialId, style } = useMaterialStyle(material, materialOverride);
 
   return (
-    <div
-      data-material={materialId}
-      className={cn(
-        "relative h-full w-full",
-        "bg-[var(--surface-bg,var(--color-surface))]",
-        "text-[var(--surface-fg,var(--color-foreground))]",
-        className,
-      )}
-      style={style}
-      {...rest}
-    >
-      <div className="relative z-10 h-full w-full">{children}</div>
+    <div data-material={materialId}>
+      {children}
     </div>
   );
 }
+
+/**
+ * Примеры использования:
+ * 
+ * <Surface material="wood" className="p-4 rounded-lg shadow-md">
+ * </Surface>
+ * 
+ */

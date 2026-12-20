@@ -10,9 +10,10 @@ import { useSectionSnap } from '@/hooks/useSectionSnap';
 import { SectionHeader, SectionBody, SectionLinks, SectionStatement, SectionCaption } from '@/features/section-texts';
 import { type Paragraph, type SectionLinkItem } from '@/features/section-texts/types';
 import { useTranslations } from "@/features/section-texts/hooks/useTranslations";
+import AuthModal from "@/features/auth";
 
 import { RevealCarousel } from '@/components/layouts/RevealCarousel';
-import AuthModal from "@/features/auth";
+import ThemeImage from '@/components/overlays/ThemeImage';
 
 /**
  * Home — главная страница приложения.
@@ -66,13 +67,10 @@ export default function Home() {
       {/* ───────── Секция 1 ───────── */}
       <section data-section className="relative isolate min-h-[100dvh] overflow-hidden">
         <div className="absolute inset-0">
-          <RevealCarousel className="h-full w-full" index={index} 
-            images={[
-              '/home/section-1/dream-1.png',
-              '/home/section-1/dream-2.png',
-              '/home/section-1/dream-3.png',
-            ]}
-            onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
+          <ThemeImage
+            light="home/section-1/dream-2.png"
+            dark="/home/section-1/dream-1.png"
+            duration={800}
           />
         </div>
 
@@ -110,6 +108,7 @@ export default function Home() {
               '/home/section-2/design-1.png',
               '/home/section-2/design-2.png',
               '/home/section-2/design-3.png',
+              '/home/section-2/design-4.png',
             ]}
             onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
           />
@@ -149,6 +148,7 @@ export default function Home() {
               '/home/section-3/process-1.png',
               '/home/section-3/build-2.png',
               '/home/section-3/build-3.png',
+              '/home/section-3/build-4.png',
             ]}
             onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
           />
@@ -188,6 +188,7 @@ export default function Home() {
               '/home/section-4/own-1.png',
               '/home/section-4/own-2.png',
               '/home/section-4/own-3.png',
+              '/home/section-4/own-4.png',
             ]}
             onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
           />
@@ -227,6 +228,7 @@ export default function Home() {
               '/home/section-5/control-1.png',
               '/home/section-5/control-2.png',
               '/home/section-5/control-3.png',
+              '/home/section-5/control-4.png',
             ]}
             onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
           />
