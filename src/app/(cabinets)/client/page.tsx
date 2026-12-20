@@ -21,7 +21,8 @@ const VIEW_COMPONENTS = {
   delivery:     { list: dynamic(() => import("@/features/flow-tabs/DeliveryListView")) },
   installation: { list: dynamic(() => import("@/features/flow-tabs/InstallationListView")) },
   launch:       { list: dynamic(() => import("@/features/flow-tabs/LaunchListView")) },
-  management:   { list: dynamic(() => import("@/features/flow-tabs/ManagementListView")) },
+  management:   { list: dynamic(() => import("@/features/dashboard/tests/TestIndicator")) },
+  //management:   { list: dynamic(() => import("@/features/flow-tabs/ManagementListView")) },
 } satisfies Record<FlowId, Record<string, ComponentType>>;
 
 // Страница /client/[flow]/[view] → рендерит соответствующий view. Если view не найден — рендерит первый доступный для flow.

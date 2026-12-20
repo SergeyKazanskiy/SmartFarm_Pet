@@ -1,0 +1,10 @@
+{
+    "labels": {
+      "inRange": "У діапазоні",
+      "outOfRange": "Поза діапазоном",
+      "targetMet": "Ціль досягнута",
+      "targetMissed": "Нижче цілі",
+      "target": "Ціль",
+      "ariaLabel": "Показник"
+    }
+  }

@@ -1,0 +1,10 @@
+{
+    "labels": {
+      "inRange": "В диапазоне",
+      "outOfRange": "Вне диапазона",
+      "targetMet": "Цель достигнута",
+      "targetMissed": "Ниже цели",
+      "target": "Цель",
+      "ariaLabel": "Показатель"
+    }
+  }

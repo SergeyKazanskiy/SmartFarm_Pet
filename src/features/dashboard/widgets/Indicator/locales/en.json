@@ -1,0 +1,10 @@
+{
+    "labels": {
+      "inRange": "In range",
+      "outOfRange": "Out of range",
+      "targetMet": "Target met",
+      "targetMissed": "Below target",
+      "target": "Target",
+      "ariaLabel": "Indicator"
+    }
+  }

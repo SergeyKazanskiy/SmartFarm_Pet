@@ -71,50 +71,47 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   // Загрузка данных проекта при монтировании компонента
   useEffect(() => { void actions.projects_load(); }, []);
 
-  // useEffect(() => {
-  //   alert(JSON.stringify(data.discipline_items, null, 2))
-  // }, [data.project_items]);
-
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground mt-16">
 
 			{/* Верхняя панель с навигацией по проекту, этапам и представлениям */}
       <Surface material="wood">
-      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border px-3">
-      
-        <AsideToggle label="Скрытие навигатора" side="left" isOpen={leftOpen}
-          onToggle={() => {
-            if (left.locked) return;
-            left.lock();
-            setLeftOpen((v) => !v);
-          }}
-        />
-        <ProjectSelector label="Выбор проекта" width="280px"
-          items={data.project_items}
-          selectedId={state.project_selected}
-          onSelect={actions.project_select}
-					onCreate={actions.project_create}
-        />
-				<FlowTabs label="Этапы проекта" className="min-w-0 flex-1 overflow-x-auto gap-0.5"
-          items={flows.items}
-          selectedId={flows.selectedId}
-          onClick={flow_setActive}
-        />
-        <IconsBar label="Выбор представления" orientation="horizontal"
-          items={views.items}
-          selectedId={views.selectedId}
-          onClick={view_setActive}
-        />
-        <AsideToggle label="Скрытие свойств" side="right" isOpen={rightOpen}
-          onToggle={() => {
-            if (right.locked) return;
-            right.lock();
-            setRightOpen((v) => !v);
-          }}
-        />
-      
-      </header>
+        <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border px-3">
+        
+          <AsideToggle label="Скрытие навигатора" side="left" isOpen={leftOpen}
+            onToggle={() => {
+              if (left.locked) return;
+              left.lock();
+              setLeftOpen((v) => !v);
+            }}
+          />
+          <ProjectSelector label="Выбор проекта" width="280px"
+            items={data.project_items}
+            selectedId={state.project_selected}
+            onSelect={actions.project_select}
+            onCreate={actions.project_create}
+          />
+          <FlowTabs label="Этапы проекта" className="min-w-0 flex-1 overflow-x-auto gap-0.5"
+            items={flows.items}
+            selectedId={flows.selectedId}
+            onClick={flow_setActive}
+          />
+          <IconsBar label="Выбор представления" orientation="horizontal"
+            items={views.items}
+            selectedId={views.selectedId}
+            onClick={view_setActive}
+          />
+          <AsideToggle label="Скрытие свойств" side="right" isOpen={rightOpen}
+            onToggle={() => {
+              if (right.locked) return;
+              right.lock();
+              setRightOpen((v) => !v);
+            }}
+          />
+        
+        </header>
       </Surface>
+      
 			{/* Основная область с навигатором файлов, рабочей областью и панель со свойствами и действиями */}		
       <section className="relative flex min-h-0 flex-1 overflow-hidden">
 
