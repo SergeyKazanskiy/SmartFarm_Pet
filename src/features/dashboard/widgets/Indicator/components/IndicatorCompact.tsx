@@ -24,9 +24,8 @@ export function IndicatorCompact(props: Props) {
       aria-label={d.title || labels.ariaLabel}
       title={d.tooltip}
       className={cn(
-        // Строка-плашка
-        "inline-flex items-center gap-ind-md rounded-[var(--radius-md)] border border-border bg-surface text-foreground",
-        "px-ind-md py-ind-xs shadow-[var(--shadow-sm)]",
+        "inline-flex items-center gap-sm rounded-[var(--radius-md)] border border-border bg-surface text-foreground",
+        "px-2.5 py-1 shadow-[var(--shadow-sm)]",
         props.className,
       )}
       style={{ borderLeft: `calc(3px * var(--intensity-scale,1)) solid ${d.color}`, ...props.style }}
@@ -34,9 +33,9 @@ export function IndicatorCompact(props: Props) {
       {d.showIcon && d.icon && (
         <IndicatorIcon icon={d.icon} color={d.iconColor || d.color} size={d.iconSize} sizePreset="xs" />
       )}
-      <div className="flex items-baseline gap-ind-sm">
+      <div className="flex items-baseline gap-xs">
         {d.showTitle && d.title && (
-          <span className="text-ind-xs font-[var(--font-weight-medium)] text-muted-foreground">{d.title}</span>
+          <span className="text-xs font-[var(--font-weight-medium)] text-muted-foreground">{d.title}</span>
         )}
         <IndicatorValue value={d.formattedValue} color={d.color} size="sm" />
       </div>

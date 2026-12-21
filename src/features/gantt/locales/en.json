@@ -1,0 +1,36 @@
+{
+    "gantt": {
+      "stageColumnTitle": "Payment stage",
+      "stageColumnHint": "weeks · weight",
+      "milestoneColumnTitle": "Payment after acceptance",
+      "milestoneColumnHint": "cumulative",
+      "legendPrep": "preparation within stage",
+      "legendMilestone": "stage closing and cumulative payment %",
+      "cellRoles": "Roles",
+      "cellDocuments": "Documents",
+      "cellWorks": "Works",
+      "cellEmpty": "No works",
+      "prepPrefix": "prep",
+      "weekSuffix": "wk",
+      "stagePrefix": "Stage",
+      "kpiPaid": "Paid",
+      "kpiReadiness": "Readiness",
+      "kpiInvoiced": "Invoiced",
+      "kpiDuration": "Duration",
+      "kpiStages": "stages",
+      "kpiInvoicedHint": "awaiting receipt",
+      "readiness": {
+        "not_started":          { "label": "Not started",          "short": "—" },
+        "in_progress":          { "label": "In progress",          "short": "In progress" },
+        "ready_for_acceptance": { "label": "Ready for acceptance", "short": "Ready" },
+        "accepted":             { "label": "Accepted",             "short": "Accepted" },
+        "blocked":              { "label": "Blocked",              "short": "Blocked" }
+      },
+      "payment": {
+        "unpaid":   { "label": "Unpaid" },
+        "invoiced": { "label": "Invoiced" },
+        "paid":     { "label": "Paid" },
+        "withheld": { "label": "Withheld" }
+      }
+    }
+  }

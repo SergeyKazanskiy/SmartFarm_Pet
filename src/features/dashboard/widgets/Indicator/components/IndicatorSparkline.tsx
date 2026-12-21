@@ -6,7 +6,6 @@ import { cn } from "@/utils/cn";
 
 /**
  * Мини-график тренда: линия + полупрозрачная заливка.
- * "use client" — из-за useId (нужен для уникального id градиента).
  */
 
 interface Props {
@@ -25,7 +24,6 @@ export function IndicatorSparkline({ data, color = "currentColor", width = 120, 
 
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className={cn(className)} aria-hidden="true">
-      {/* Градиент заливки: 25% цвета линии → 0% */}
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={color} stopOpacity={0.25} />

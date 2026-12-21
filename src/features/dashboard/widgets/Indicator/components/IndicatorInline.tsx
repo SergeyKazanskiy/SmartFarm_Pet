@@ -23,10 +23,7 @@ export function IndicatorInline(props: Props) {
       role="figure"
       aria-label={d.title || labels.ariaLabel}
       title={d.tooltip}
-      className={cn(
-        "inline-flex items-center gap-ind-sm font-[var(--font-weight-medium)]",
-        props.className,
-      )}
+      className={cn("inline-flex items-center gap-xs font-[var(--font-weight-medium)]", props.className)}
       style={props.style}
     >
       {d.showTitle && d.title && <span className="text-muted-foreground">{d.title}:</span>}

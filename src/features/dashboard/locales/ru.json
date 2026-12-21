@@ -1,0 +1,16 @@
+{
+  "dashboard": {
+    "missingConfig": "Конфигурация Dashboard отсутствует",
+    "unknownWidget": "Неизвестный тип виджета"
+  },
+  "alert": {
+    "loadingData": "Загрузка данных...",
+    "fetching": "Получение информации с сервера...",
+    "reasons": "Причины",
+    "recommendations": "Рекомендуемые действия",
+    "responsibles": "Ответственные",
+    "documents": "Документы",
+    "close": "Закрыть",
+    "goToTask": "Перейти к задаче"
+  }
+}

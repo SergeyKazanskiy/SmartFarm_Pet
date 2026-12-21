@@ -23,9 +23,9 @@ export function IndicatorFooter({ targetFormatted, targetRangeFormatted, targetL
   const targetText = targetRangeFormatted || targetFormatted;
 
   return (
-    <div className={cn("mt-ind-sm flex flex-col gap-ind-xs text-muted-foreground", footerMetaSizes[size])}>
+    <div className={cn("mt-2 flex flex-col gap-1 text-muted-foreground", footerMetaSizes[size])}>
       {/* Строка с целью и меткой статуса */}
-      <div className="flex flex-wrap items-center justify-between gap-ind-md">
+      <div className="flex flex-wrap items-center justify-between gap-sm">
         {showTarget && targetText ? (
           <span>
             {targetLabel}: <span className="font-[var(--font-weight-medium)] tabular-nums">{targetText}</span>
@@ -36,9 +36,9 @@ export function IndicatorFooter({ targetFormatted, targetRangeFormatted, targetL
 
       {/* Вторичные метрики */}
       {secondaryMetrics && secondaryMetrics.length > 0 && (
-        <div className="mt-ind-xs flex flex-wrap gap-x-ind-lg gap-y-ind-xs border-t border-border pt-ind-xs">
+        <div className="mt-1 flex flex-wrap gap-x-md gap-y-xs border-t border-border pt-1">
           {secondaryMetrics.map((metric, idx) => (
-            <div key={idx} className="flex items-center gap-ind-xs">
+            <div key={idx} className="flex items-center gap-xs">
               <span className="text-muted-foreground">{metric.label}:</span>
               <IndicatorTrend
                 deltaRaw={metric.value}
@@ -52,7 +52,7 @@ export function IndicatorFooter({ targetFormatted, targetRangeFormatted, targetL
       )}
 
       {/* Текстовая сноска */}
-      {caption && <p className="mt-ind-2xs text-ind-xs text-muted-foreground">{caption}</p>}
+      {caption && <p className="mt-0.5 text-xs text-muted-foreground">{caption}</p>}
     </div>
   );
 }

@@ -11,8 +11,8 @@
     --radius-lg: calc(10px * var(--radius-scale));
     --radius-xl: calc(16px * var(--radius-scale));
   
-    /* Размеры контролов (layout — не масштабируются) */
-    --spacing-control-xs: 24px;
+    /* Размеры контролов нужны для ? */
+    --spacing-control-xs: 24px; 
     --spacing-control-sm: 32px;
     --spacing-control-md: 40px;
     --spacing-control-lg: 48px;
@@ -62,13 +62,38 @@
     --ease-out-expo:    cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
 
-    /* Семантические размерные токены (не путать с tailwind-scale)
-    --spacing-sm: 0.5rem;
-    --spacing-md: 1rem;
-    --spacing-lg: 1.5rem;
-    --spacing-xl: 2rem; */
-
     /* Границы */
     --border-thin:  1px;
     --border-thick: 2px;
+
+    /* ─── Текстовые размеры (scale-aware, заменяют --text-section-*) ─── */
+    --text-xs:   calc(0.75rem  * var(--font-size-scale, 1)); /* 12px * scale */
+    --text-sm:   calc(0.875rem * var(--font-size-scale, 1)); /* 14px * scale */
+    --text-base: calc(1rem     * var(--font-size-scale, 1)); /* 16px * scale */
+    --text-lg:   calc(1.125rem * var(--font-size-scale, 1)); /* 18px * scale */
+    --text-xl:   calc(1.25rem  * var(--font-size-scale, 1)); /* 20px * scale */
+    --text-2xl:  calc(1.5rem   * var(--font-size-scale, 1)); /* 24px * scale */
+    --text-3xl:  calc(1.875rem * var(--font-size-scale, 1)); /* 30px * scale */
+    --text-4xl:  calc(2.25rem  * var(--font-size-scale, 1)); /* 36px * scale */
+    --text-5xl:  calc(3rem     * var(--font-size-scale, 1)); /* 48px * scale */
+
+    /* line-height — парные к text-*, чтобы текст не «сжимался» при увеличении */
+    --text-2xs: calc(0.625rem * var(--font-size-scale, 1));               /* 10px * scale */
+    --text-2xs--line-height: calc(0.875rem * var(--font-size-scale, 1));  /* 14px * scale */
+    --text-xs--line-height:   calc(1rem     * var(--font-size-scale, 1)); /* 16px * scale */
+    --text-sm--line-height:   calc(1.25rem  * var(--font-size-scale, 1)); /* 20px * scale */
+    --text-base--line-height: calc(1.5rem   * var(--font-size-scale, 1)); /* 24px * scale */
+    --text-lg--line-height:   calc(1.75rem  * var(--font-size-scale, 1)); /* 28px * scale */
+    --text-xl--line-height:   calc(1.75rem  * var(--font-size-scale, 1)); /* 28px * scale */
+    --text-2xl--line-height:  calc(2rem     * var(--font-size-scale, 1)); /* 32px * scale */
+    --text-3xl--line-height:  calc(2.25rem  * var(--font-size-scale, 1)); /* 36px * scale */
+    --text-4xl--line-height:  calc(2.5rem   * var(--font-size-scale, 1)); /* 40px * scale */
+    --text-5xl--line-height:  calc(3rem     * var(--font-size-scale, 1)); /* 48px * scale */
+
+    /* ─── Spacing-токены для gap (scale-aware). также появятся p-xs, w-xs, h-xs и т.д. ─── */
+    --spacing-xs: calc(0.25rem * var(--font-size-scale, 1)); /* 4px  * scale */
+    --spacing-sm: calc(0.5rem  * var(--font-size-scale, 1)); /* 8px  * scale */
+    --spacing-md: calc(0.75rem * var(--font-size-scale, 1)); /* 12px * scale */
+    --spacing-lg: calc(1rem    * var(--font-size-scale, 1)); /* 16px * scale */
+    --spacing-xl: calc(1.5rem  * var(--font-size-scale, 1)); /* 24px * scale */
   }

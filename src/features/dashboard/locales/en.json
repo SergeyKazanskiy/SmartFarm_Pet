@@ -1,0 +1,16 @@
+{
+  "dashboard": {
+    "missingConfig": "Dashboard configuration is missing",
+    "unknownWidget": "Unknown widget type"
+  },
+  "alert": {
+    "loadingData": "Loading data...",
+    "fetching": "Fetching data from server...",
+    "reasons": "Reasons",
+    "recommendations": "Recommended actions",
+    "responsibles": "Responsibles",
+    "documents": "Documents",
+    "close": "Close",
+    "goToTask": "Go to task"
+  }
+}

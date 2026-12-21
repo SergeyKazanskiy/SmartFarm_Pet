@@ -1,0 +1,99 @@
+{
+  "id": "dash-prod-04",
+  "dashboardCode": "DASH-PROD-04",
+  "title": "Спецификации изделий (BOM)",
+  "subtitle": "Анализ норм расхода материалов и структуры компонентов",
+  "roles": [
+    "технолог"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-04-kpi",
+      "type": "kpi",
+      "title": "1. Ключевые показатели (KPI)",
+      "widgets": [
+        {
+          "id": "w04-01",
+          "widgetCode": "W04-01",
+          "type": "Indicator",
+          "title": "Количество спецификаций",
+          "dataSource": "Q-PROD-04-01",
+          "linkedOperations": [
+            "OP-PROD-15"
+          ],
+          "field": "bom_count",
+          "aggregation": "COUNT",
+          "grid": {
+            "w": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-dash-prod-04-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w04-02",
+          "widgetCode": "W04-02",
+          "type": "Table",
+          "title": "Нормы расхода материалов по спецификациям",
+          "dataSource": "Q-PROD-04-02",
+          "linkedOperations": [
+            "OP-PROD-17",
+            "OP-PROD-18",
+            "OP-PROD-19"
+          ],
+          "columns": [
+            {
+              "field": "bom_id",
+              "title": "ID BOM",
+              "width": 120
+            },
+            {
+              "field": "bom_name",
+              "title": "Наименование спецификации"
+            },
+            {
+              "field": "material_id",
+              "title": "Материал"
+            },
+            {
+              "field": "consumption_rate",
+              "title": "Норма расхода",
+              "align": "right"
+            }
+          ],
+          "pageSize": 10,
+          "enableSearch": true,
+          "grid": {
+            "w": 12
+          }
+        },
+        {
+          "id": "w04-03",
+          "widgetCode": "W04-03",
+          "type": "Chart",
+          "title": "ТОП изделий по количеству компонентов",
+          "dataSource": "Q-PROD-04-03",
+          "linkedOperations": [
+            "OP-PROD-17"
+          ],
+          "chartType": "bar",
+          "category": "bom_name",
+          "series": [
+            {
+              "field": "component_count",
+              "label": "Кол-во компонентов"
+            }
+          ],
+          "grid": {
+            "w": 8
+          }
+        }
+      ]
+    }
+  ]
+}

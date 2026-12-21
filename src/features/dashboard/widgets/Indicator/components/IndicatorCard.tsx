@@ -30,7 +30,7 @@ export function IndicatorCard(props: Props) {
       className={cn(
         // Внешняя форма: рамка, фон, скругление, тень, плавность
         "relative flex flex-col justify-between rounded-[var(--radius-lg)] border border-border bg-surface text-foreground",
-        "shadow-[var(--shadow-sm)] transition-all duration-ind-fast",
+        "shadow-[var(--shadow-sm)] transition-all duration-fast",
         cardPadClasses[d.size],
         props.className,
       )}
@@ -45,8 +45,8 @@ export function IndicatorCard(props: Props) {
       />
 
       {/* Тело: значение + тренд слева, спарклайн справа */}
-      <div className="mt-ind-sm flex items-baseline justify-between gap-ind-md">
-        <div className="flex flex-wrap items-baseline gap-ind-md">
+      <div className="mt-2 flex items-baseline justify-between gap-sm">
+        <div className="flex flex-wrap items-baseline gap-sm">
           {d.showIcon && d.icon && d.iconPosition === "left" && (
             <IndicatorIcon icon={d.icon} color={d.iconColor || d.color} size={d.iconSize} sizePreset={d.size} />
           )}
@@ -62,7 +62,7 @@ export function IndicatorCard(props: Props) {
         )}
       </div>
 
-      {/* Подвал: цель, метка статуса, вторичные метрики */}
+      {/* Подвал */}
       {d.showFooter && (
         <IndicatorFooter
           targetLabel={labels.target}

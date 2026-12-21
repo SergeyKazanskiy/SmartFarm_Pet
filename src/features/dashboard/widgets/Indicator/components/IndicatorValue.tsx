@@ -15,7 +15,7 @@ interface Props {
 export function IndicatorValue({ value, color, size }: Props) {
   return (
     <span
-      className={cn("tabular-nums transition-colors duration-ind-normal", valueSizeClasses[size])}
+      className={cn("tabular-nums transition-colors duration-normal", valueSizeClasses[size])}
       style={color ? { color } : undefined}
     >
       {value}

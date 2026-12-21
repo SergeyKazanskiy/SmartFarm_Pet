@@ -1,0 +1,16 @@
+{
+  "dashboard": {
+    "missingConfig": "Конфігурація Dashboard відсутня",
+    "unknownWidget": "Невідомий тип віджета"
+  },
+  "alert": {
+    "loadingData": "Завантаження даних...",
+    "fetching": "Отримання інформації з сервера...",
+    "reasons": "Причини",
+    "recommendations": "Рекомендовані дії",
+    "responsibles": "Відповідальні",
+    "documents": "Документи",
+    "close": "Закрити",
+    "goToTask": "Перейти до задачі"
+  }
+}

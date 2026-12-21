@@ -1,6 +1,5 @@
 "use client";
 
-import "./styles.css";
 import { IndicatorProps } from "./types";
 import { IndicatorCard } from "./components/IndicatorCard";
 import { IndicatorCompact } from "./components/IndicatorCompact";

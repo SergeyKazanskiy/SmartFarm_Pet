@@ -1,0 +1,89 @@
+{
+  "id": "dash-prod-02",
+  "dashboardCode": "DASH-PROD-02",
+  "title": "Выполнение нарядов в срок",
+  "subtitle": "Анализ своевременности выполнения производственных нарядов",
+  "roles": [
+    "директор",
+    "планировщик"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-02-kpi",
+      "type": "kpi",
+      "title": "1. Ключевые показатели (KPI)",
+      "widgets": [
+        {
+          "id": "w02-01",
+          "widgetCode": "W02-01",
+          "type": "Indicator",
+          "title": "% нарядов, завершённых вовремя",
+          "dataSource": "Q-PROD-02-01",
+          "linkedOperations": [
+            "OP-PROD-31"
+          ],
+          "field": "on_time_percent",
+          "format": "percent",
+          "grid": {
+            "w": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-dash-prod-02-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w02-02",
+          "widgetCode": "W02-02",
+          "type": "Chart",
+          "title": "ТОП отклонений факт/план по нарядам",
+          "dataSource": "Q-PROD-02-02",
+          "linkedOperations": [
+            "OP-PROD-33",
+            "OP-PROD-31"
+          ],
+          "chartType": "bar",
+          "category": "work_order_id",
+          "series": [
+            {
+              "field": "deviation_hours",
+              "label": "Отклонение (ч)",
+              "color": "#f87171"
+            }
+          ],
+          "grid": {
+            "w": 8
+          }
+        },
+        {
+          "id": "w02-03",
+          "widgetCode": "W02-03",
+          "type": "Chart",
+          "title": "Динамика завершения нарядов по неделям",
+          "dataSource": "Q-PROD-02-03",
+          "linkedOperations": [
+            "OP-PROD-27",
+            "OP-PROD-28",
+            "OP-PROD-31"
+          ],
+          "chartType": "line",
+          "category": "week_start",
+          "series": [
+            {
+              "field": "completed_orders",
+              "label": "Завершено нарядов",
+              "color": "#34d399"
+            }
+          ],
+          "grid": {
+            "w": 12
+          }
+        }
+      ]
+    }
+  ]
+}

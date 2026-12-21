@@ -20,15 +20,15 @@ interface Props {
 
 export function IndicatorHeader({ title, subtitle, showTitle, showIcon, icon, iconColor, iconSize, size, iconPosition }: Props) {
   return (
-    <div className="flex items-start justify-between gap-ind-md">
+    <div className="flex items-start justify-between gap-sm">
       {/* Левая колонка: заголовок и подзаголовок */}
       <div>
         {showTitle && title && (
-          <h4 className="text-ind-xs font-[var(--font-weight-medium)] uppercase tracking-wide text-muted-foreground">
+          <h4 className="text-xs font-[var(--font-weight-medium)] uppercase tracking-wide text-muted-foreground">
             {title}
           </h4>
         )}
-        {subtitle && <p className="text-ind-xs text-muted-foreground">{subtitle}</p>}
+        {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
       </div>
 
       {/* Иконка справа */}

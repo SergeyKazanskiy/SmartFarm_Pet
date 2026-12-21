@@ -1,24 +1,21 @@
-// Константы размеров для Indicator. Используют @utility-классы из styles.css.
+// Константы размеров Indicator.
+// Текст — через глобальные text-* (scale-aware из theme.css).
+// Отступы p/m — стандартные Tailwind (фиксированные).
 
 import { IndicatorSize } from "./types";
 
-// Размеры шрифта для значения (size → text-класс + вес)
+// Размеры шрифта значения (scale-aware через --text-*)
 export const valueSizeClasses: Record<IndicatorSize, string> = {
-  xs: "text-ind-lg  font-[var(--font-weight-semibold)]",
-  sm: "text-ind-xl  font-[var(--font-weight-semibold)]",
-  md: "text-ind-2xl font-[var(--font-weight-bold)]",
-  lg: "text-ind-3xl font-[var(--font-weight-bold)]",
-  xl: "text-ind-4xl font-[var(--font-weight-bold)]",
+  xs: "text-lg  font-[var(--font-weight-semibold)]",
+  sm: "text-xl  font-[var(--font-weight-semibold)]",
+  md: "text-3xl font-[var(--font-weight-bold)]",
+  lg: "text-4xl font-[var(--font-weight-bold)]",
+  xl: "text-5xl font-[var(--font-weight-bold)]",
 };
 
-// Размеры стрелок тренда
-export const trendIconSizes: Record<IndicatorSize, string> = {
-  xs: "size-ind-xs", sm: "size-ind-sm", md: "size-ind-md", lg: "size-ind-lg", xl: "size-ind-xl",
-};
-
-// Размеры текста тренда
+// Размеры текста тренда (scale-aware)
 export const trendTextSizes: Record<IndicatorSize, string> = {
-  xs: "text-ind-xs", sm: "text-ind-xs", md: "text-ind-sm", lg: "text-ind-base", xl: "text-ind-lg",
+  xs: "text-xs", sm: "text-xs", md: "text-sm", lg: "text-base", xl: "text-lg",
 };
 
 // Размеры иконок по умолчанию (px; умножается на --font-size-scale в IndicatorIcon)
@@ -26,12 +23,12 @@ export const iconDefaultSizes: Record<IndicatorSize, number> = {
   xs: 16, sm: 20, md: 24, lg: 32, xl: 40,
 };
 
-// Мета-текст в подвале
+// Мета-текст в подвале (scale-aware)
 export const footerMetaSizes: Record<IndicatorSize, string> = {
-  xs: "text-ind-2xs", sm: "text-ind-xs", md: "text-ind-sm", lg: "text-ind-sm", xl: "text-ind-base",
+  xs: "text-xs", sm: "text-xs", md: "text-sm", lg: "text-sm", xl: "text-base",
 };
 
-// Отступы карточки
+// Отступы карточки (фиксированные, не scale-aware — стандартные p-*)
 export const cardPadClasses: Record<IndicatorSize, string> = {
-  xs: "p-ind-xs", sm: "p-ind-sm", md: "p-ind-md", lg: "p-ind-lg", xl: "p-ind-xl",
+  xs: "p-2", sm: "p-3", md: "p-4", lg: "p-5", xl: "p-6",
 };

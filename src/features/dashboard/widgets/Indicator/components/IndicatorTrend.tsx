@@ -1,6 +1,6 @@
 import { ArrowUp, ArrowDown, Minus } from "@/features/dashboard/components/icons";
 import { IndicatorSize, TrendDirection } from "../types";
-import { trendIconSizes, trendTextSizes } from "../types";
+import { trendTextSizes } from "../types";
 import { cn } from "@/utils/cn";
 
 /**
@@ -32,12 +32,13 @@ export function IndicatorTrend({ deltaPct, deltaRaw, direction = "auto", color, 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-ind-2xs font-[var(--font-weight-medium)] transition-colors duration-ind-normal",
+        "inline-flex items-center gap-xs font-[var(--font-weight-medium)] transition-colors duration-normal",
         trendTextSizes[size],
       )}
       style={{ color }}
     >
-      <Icon className={cn(trendIconSizes[size], "transition-transform duration-ind-normal")} aria-hidden="true" />
+      {/* Иконка масштабируется через 1em — размер = font-size родителя */}
+      <Icon className="w-[1em] h-[1em] transition-transform duration-normal" aria-hidden="true" />
       <span>{displayText}</span>
     </span>
   );

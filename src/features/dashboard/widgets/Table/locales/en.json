@@ -1,0 +1,10 @@
+{
+  "labels": {
+    "search": "Search...",
+    "export": "Export",
+    "noData": "No data",
+    "noRows": "0 rows",
+    "range": "of",
+    "loading": "Loading..."
+  }
+}

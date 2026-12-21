@@ -1,0 +1,87 @@
+{
+  "id": "dash-prod-07",
+  "dashboardCode": "DASH-PROD-07",
+  "title": "Загруженность рабочих центров",
+  "subtitle": "Оценка времени работы и загрузки оборудования / рабочих центров",
+  "roles": [
+    "планировщик",
+    "мастер"
+  ],
+  "layout": "standard",
+  "sections": [
+    {
+      "id": "sec-dash-prod-07-analytics",
+      "type": "analytics",
+      "title": "2. Аналитический блок",
+      "widgets": [
+        {
+          "id": "w07-01",
+          "widgetCode": "W07-01",
+          "type": "Chart",
+          "title": "Время выполнения операций по рабочим центрам",
+          "dataSource": "Q-PROD-07-01",
+          "linkedOperations": [
+            "OP-PROD-35",
+            "OP-PROD-40"
+          ],
+          "chartType": "bar",
+          "category": "work_center_name",
+          "series": [
+            {
+              "field": "busy_hours",
+              "label": "Загрузка (часы)",
+              "color": "#60a5fa"
+            }
+          ],
+          "grid": {
+            "w": 8
+          }
+        },
+        {
+          "id": "w07-02",
+          "widgetCode": "W07-02",
+          "type": "Table",
+          "title": "Выполненные операции по рабочим центрам",
+          "dataSource": "Q-PROD-07-02",
+          "linkedOperations": [
+            "OP-PROD-35",
+            "OP-PROD-36",
+            "OP-PROD-40"
+          ],
+          "columns": [
+            {
+              "field": "work_center_name",
+              "title": "Рабочий центр"
+            },
+            {
+              "field": "operation_name",
+              "title": "Операция"
+            },
+            {
+              "field": "performed_by_employee_id",
+              "title": "Исполнитель"
+            },
+            {
+              "field": "start_time",
+              "title": "Начало"
+            },
+            {
+              "field": "end_time",
+              "title": "Конец"
+            },
+            {
+              "field": "status_id",
+              "title": "Статус",
+              "align": "center"
+            }
+          ],
+          "pageSize": 10,
+          "enableSearch": true,
+          "grid": {
+            "w": 12
+          }
+        }
+      ]
+    }
+  ]
+}

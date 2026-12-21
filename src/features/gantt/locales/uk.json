@@ -1,0 +1,36 @@
+{
+    "gantt": {
+      "stageColumnTitle": "Етап оплати",
+      "stageColumnHint": "тижні · вага",
+      "milestoneColumnTitle": "Оплата після приймання",
+      "milestoneColumnHint": "накопичувально",
+      "legendPrep": "підготовка всередині етапу",
+      "legendMilestone": "закриття етапу та накопичувальний % оплати",
+      "cellRoles": "Ролі",
+      "cellDocuments": "Документи",
+      "cellWorks": "Роботи",
+      "cellEmpty": "Немає робіт",
+      "prepPrefix": "підготовка",
+      "weekSuffix": "тиж",
+      "stagePrefix": "Етап",
+      "kpiPaid": "Оплачено",
+      "kpiReadiness": "Готовність",
+      "kpiInvoiced": "Виставлено рахунок",
+      "kpiDuration": "Тривалість",
+      "kpiStages": "етапів",
+      "kpiInvoicedHint": "очікує надходження",
+      "readiness": {
+        "not_started":          { "label": "Не розпочато",         "short": "—" },
+        "in_progress":          { "label": "У роботі",             "short": "У роботі" },
+        "ready_for_acceptance": { "label": "Пред'явлено",          "short": "Пред'явлено" },
+        "accepted":             { "label": "Прийнято",             "short": "Прийнято" },
+        "blocked":              { "label": "Заблоковано",          "short": "Блок" }
+      },
+      "payment": {
+        "unpaid":   { "label": "Не оплачено" },
+        "invoiced": { "label": "Рахунок виставлено" },
+        "paid":     { "label": "Оплачено" },
+        "withheld": { "label": "Утримано" }
+      }
+    }
+  }

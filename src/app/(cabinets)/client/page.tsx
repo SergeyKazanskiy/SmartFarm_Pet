@@ -16,12 +16,12 @@ const VIEW_COMPONENTS = {
   },
   production:   {
     kanban: dynamic(() => import("@/features/flow-tabs/ProductionKanbanView")),
-    gantt:  dynamic(() => import("@/features/flow-tabs/ProductionGanttView")),
+    gantt:  dynamic(() => import("@/features/gantt/test/TestGantt")),
   },
-  delivery:     { list: dynamic(() => import("@/features/flow-tabs/DeliveryListView")) },
-  installation: { list: dynamic(() => import("@/features/flow-tabs/InstallationListView")) },
-  launch:       { list: dynamic(() => import("@/features/flow-tabs/LaunchListView")) },
-  management:   { list: dynamic(() => import("@/features/dashboard/tests/TestIndicator")) },
+  delivery:     { list: dynamic(() => import("@/features/dashboard/tests/TestIndicator")) },
+  installation: { list: dynamic(() => import("@/features/dashboard/tests/TestChart")) },
+  launch:       { list: dynamic(() => import("@/features/dashboard/tests/TestTable")) },
+  management:   { list: dynamic(() => import("@/features/dashboard/tests/TestDashboard")) },
   //management:   { list: dynamic(() => import("@/features/flow-tabs/ManagementListView")) },
 } satisfies Record<FlowId, Record<string, ComponentType>>;
 
