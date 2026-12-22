@@ -99,20 +99,21 @@ export function Navbar() {
 				<div className="app-header-divider" aria-hidden="true" />
 
 				{/* Навигация по статическим страницам */}
+				{/* Навигация по статическим страницам */}
 				<nav className="app-header-nav" aria-label="Основная навигация">
 					{STATIC_PAGES.map((p) => {
-						const active = pathname === p.href;
+						const active = mounted && pathname === p.href;   // ← добавили mounted &&
 						return (
-							<Link
-								key={p.href}
-								href={p.href}
-								className="app-header-nav-item"
-								data-active={active}
-								aria-current={active ? "page" : undefined}
-							>
-								{/* {p.labelKey} */}
-								{t.str(p.labelKey) ?? p.href}
-							</Link>
+						<Link
+							key={p.href}
+							href={p.href}
+							className="app-header-nav-item"
+							data-active={active}
+							aria-current={active ? "page" : undefined}
+							suppressHydrationWarning                       // ← опционально, как страховка
+						>
+							{t.str(p.labelKey) ?? p.href}
+						</Link>
 						);
 					})}
 				</nav>

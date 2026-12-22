@@ -13,4 +13,5 @@ export const STATIC_PAGES: StaticPage[] = [
 	{ href: "/about",    labelKey: "pages.about" },
 	{ href: "/services", labelKey: "pages.services" },
 	{ href: "/contacts", labelKey: "pages.contacts" },
+	{ href: "/library", labelKey: "pages.library" },
 ];

@@ -6,32 +6,33 @@ import { getCellSummary } from "../stores/selectors";
 
 /**
  * Rich-контент подсказки: работы, роли, документы.
+ * Явные min/max-width: иначе внутри тултипа текст сжимается в столбик.
  */
 
 interface Props {
-  track: GanttTrack; // Дорожка, к которой относится ячейка
-  cell: GanttCell | null; // Ячейка, для которой строится подсказка
-  stageTitle: string; // Заголовок этапа, к которому относится ячейка
-  weeksLabel: string; // Лейбл с количеством недель, к которому относится ячейка
-  labels: GanttLabels; // Лейблы для локализации
+  track: GanttTrack;
+  cell: GanttCell | null;
+  stageTitle: string;
+  weeksLabel: string;
+  labels: GanttLabels;
 }
 
 export function GanttCellTooltip({ track, cell, stageTitle, weeksLabel, labels }: Props) {
   const summary = getCellSummary(cell);
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-[200px] max-w-[320px] flex-col gap-1.5">
       {/* Заголовок */}
       <div>
         <b className="block text-xs leading-tight">{track.label}</b>
-        <span className="block text-2xs opacity-70">
+        <span className="block whitespace-nowrap text-2xs opacity-70">
           {weeksLabel} · {stageTitle}
         </span>
       </div>
 
       {/* Тело */}
       {summary.workCount === 0 ? (
-        <p className="text-xs opacity-70">{labels.cellEmpty}</p>
+        <p className="whitespace-nowrap text-xs opacity-70">{labels.cellEmpty}</p>
       ) : (
         <>
           <ul className="flex flex-col gap-0.5">

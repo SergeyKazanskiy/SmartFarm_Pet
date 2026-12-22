@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP — интерактивная карта</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#131a33; --ink:#eaf0ff; --muted:#9fb0d8;
+  --accent:#5b8cff; --accent2:#22d3a6; --card:#171f3d; --line:#2b3866;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 35%,#16204a 0%,var(--bg) 60%);
+  color:var(--ink); overflow:hidden;
+}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{
+  position:absolute; top:50%; left:50%; width:0; height:0;
+  transform-origin:0 0;
+  transition:transform 900ms cubic-bezier(.65,.02,.18,1);
+}
+.node{
+  position:absolute; transform:translate(-50%,-50%);
+  cursor:pointer; user-select:none;
+}
+/* central hub */
+#hub{
+  width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#6ea0ff,#3357d1 70%);
+  box-shadow:0 0 60px rgba(91,140,255,.55),inset 0 0 40px rgba(255,255,255,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#fff;
+}
+#hub h1{font-size:30px;letter-spacing:1px}
+#hub span{font-size:14px;opacity:.85;margin-top:6px}
+/* module bubbles */
+.mod{
+  width:170px;height:170px;border-radius:26px;
+  background:linear-gradient(160deg,var(--card),#0f1631);
+  border:1px solid var(--line);
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.mod:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--accent);
+  box-shadow:0 0 45px rgba(91,140,255,.5)}
+.mod .ico{font-size:46px;line-height:1}
+.mod .ttl{font-size:18px;font-weight:600;margin-top:10px}
+.mod .sub{font-size:12px;color:var(--muted);margin-top:4px;padding:0 10px}
+/* connectors */
+#links{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+#links line{stroke:url(#grad);stroke-width:3;opacity:.5;
+  stroke-dasharray:8 10;animation:flow 2.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+
+/* ===== controls ===== */
+.ui{position:fixed;z-index:30;font-size:14px}
+#brand{top:22px;left:26px;display:flex;align-items:center;gap:10px;font-weight:600}
+#brand .dot{width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--accent)}
+#hint{bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);
+  background:rgba(20,28,58,.7);padding:8px 16px;border-radius:20px;border:1px solid var(--line);
+  backdrop-filter:blur(6px)}
+.btn{position:fixed;z-index:40;border:1px solid var(--line);color:var(--ink);
+  background:rgba(23,31,61,.85);backdrop-filter:blur(8px);border-radius:12px;
+  padding:10px 16px;cursor:pointer;font-size:14px;transition:.2s;display:flex;gap:8px;align-items:center}
+.btn:hover{border-color:var(--accent);box-shadow:0 0 18px rgba(91,140,255,.4)}
+#backBtn{top:22px;right:26px;opacity:0;pointer-events:none}
+#prevBtn{left:26px;top:50%;transform:translateY(-50%)}
+#nextBtn{right:26px;top:50%;transform:translateY(-50%)}
+#prevBtn,#nextBtn{font-size:20px;padding:12px 16px;opacity:0;pointer-events:none}
+body.zoomed #backBtn,body.zoomed #prevBtn,body.zoomed #nextBtn{opacity:1;pointer-events:auto}
+body.zoomed #hint{opacity:0}
+
+/* ===== dashboard slide ===== */
+#dash{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .5s .25s}
+body.zoomed #dash{opacity:1;pointer-events:auto}
+.panel{width:min(1040px,92vw);height:min(660px,88vh);background:linear-gradient(160deg,#12193a,#0b1126);
+  border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.6);
+  padding:26px 30px;display:none;flex-direction:column}
+.panel.active{display:flex}
+.panel .head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.panel .head .ico{font-size:38px}
+.panel .head h2{font-size:24px}
+.panel .head p{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-size:26px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi .d{font-size:12px;margin-top:6px}
+.kpi .up{color:var(--accent2)} .kpi .down{color:#ff7a7a}
+.charts{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:16px;min-height:0}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
+  position:relative;min-height:0}
+.chartbox h3{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.chartbox canvas{max-height:100%}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <svg id="links"><defs>
+      <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5b8cff"/>
+        <stop offset="1" stop-color="#22d3a6"/>
+      </linearGradient>
+    </defs></svg>
+  </div>
+</div>
+
+<div id="brand" class="ui"><span class="dot"></span>ERP · интерактивная карта системы</div>
+<div id="hint" class="ui">👆 Нажмите на любой модуль — камера приблизит дашборд</div>
+<button id="backBtn" class="btn">✕ Назад к карте</button>
+<button id="prevBtn" class="btn">‹</button>
+<button id="nextBtn" class="btn">›</button>
+
+<div id="dash"></div>
+
+<script>
+/* ===== Данные модулей ERP ===== */
+const MODULES = [
+  { id:'sales', icon:'📈', title:'Продажи', sub:'Заказы и выручка',
+    kpis:[['₽ 4.8М','Выручка за месяц','+12.4%','up'],
+          ['1 284','Заказов','+8.1%','up'],
+          ['₽ 3 740','Средний чек','+3.2%','up'],
+          ['24.6%','Конверсия','-1.1%','down']],
+    charts:[{type:'line',title:'Динамика выручки, ₽ млн',
+      labels:['Янв','Фев','Мар','Апр','Май','Июн'],data:[3.1,3.4,3.9,4.2,4.5,4.8]},
+      {type:'doughnut',title:'Каналы продаж',
+      labels:['Онлайн','Розница','Партнёры'],data:[52,31,17]}]},
+
+  { id:'inventory', icon:'📦', title:'Склад', sub:'Запасы и логистика',
+    kpis:[['12 940','Позиций на складе','','up'],
+          ['96.2%','Точность учёта','+0.6%','up'],
+          ['3.8 дн','Средняя отгрузка','-0.4','up'],
+          ['142','Низкий остаток','+18','down']],
+    charts:[{type:'bar',title:'Оборачиваемость по складам',
+      labels:['Москва','СПб','Казань','НСК'],data:[8.2,6.4,4.1,3.3]},
+      {type:'doughnut',title:'Структура запасов',
+      labels:['Готовая','Сырьё','В пути'],data:[46,38,16]}]},
+
+  { id:'finance', icon:'💰', title:'Финансы', sub:'Бюджет и P&L',
+    kpis:[['₽ 1.42М','Прибыль','+15%','up'],
+          ['29.6%','Маржа','+2.1%','up'],
+          ['₽ 780к','Дебиторка','-5%','up'],
+          ['1.8','Ликвидность','+0.2','up']],
+    charts:[{type:'line',title:'Доходы и расходы, ₽ млн',
+      labels:['Q1','Q2','Q3','Q4'],data:[9.2,10.1,11.4,12.8],data2:[7.1,7.6,8.2,9.0]},
+      {type:'doughnut',title:'Структура расходов',
+      labels:['Закупки','ФОТ','Маркетинг','Прочее'],data:[44,28,16,12]}]},
+
+  { id:'production', icon:'🏭', title:'Производство', sub:'Цехи и заказы',
+    kpis:[['87.3%','Загрузка мощностей','+4%','up'],
+          ['312','Заказов в работе','','up'],
+          ['1.9%','Брак','-0.3%','up'],
+          ['94%','OEE','+1.5%','up']],
+    charts:[{type:'bar',title:'Выпуск по линиям, тыс ед',
+      labels:['Линия A','Линия B','Линия C','Линия D'],data:[42,38,29,21]},
+      {type:'doughnut',title:'Статус заказов',
+      labels:['Готово','В работе','Очередь'],data:[58,30,12]}]},
+
+  { id:'hr', icon:'👥', title:'Персонал', sub:'HR и зарплата',
+    kpis:[['486','Сотрудников','+12','up'],
+          ['4.3%','Текучесть','-0.8%','up'],
+          ['₽ 96к','Средняя ЗП','+3%','up'],
+          ['92%','Закрыто вакансий','+5%','up']],
+    charts:[{type:'line',title:'Численность персонала',
+      labels:['Янв','Фев','Мар','Апр','Май','Июн'],data:[452,460,468,472,480,486]},
+      {type:'doughnut',title:'По отделам',
+      labels:['Произв.','Продажи','IT','Админ'],data:[210,120,86,70]}]},
+
+  { id:'crm', icon:'🤝', title:'CRM', sub:'Клиенты и сделки',
+    kpis:[['8 420','Клиентов','+240','up'],
+          ['31.5%','Win rate','+2.4%','up'],
+          ['₽ 18М','Воронка','+9%','up'],
+          ['4.6','NPS индекс','+0.3','up']],
+    charts:[{type:'bar',title:'Сделки по этапам',
+      labels:['Лид','Квал.','КП','Оплата'],data:[520,340,210,166]},
+      {type:'doughnut',title:'Источники лидов',
+      labels:['Сайт','Реклама','Рефералы'],data:[48,34,18]}]},
+];
+</script>
+
+<script>
+/* ===== Построение карты ===== */
+const stage=document.getElementById('stage');
+const links=document.getElementById('links');
+const dash=document.getElementById('dash');
+const R=430;               // радиус расположения модулей
+const PALETTE=['#5b8cff','#22d3a6','#ffb454','#c88bff','#ff7a9c','#4dd0e1'];
+
+// центральный узел
+const hub=document.createElement('div');
+hub.className='node'; hub.id='hub';
+hub.style.left='0px'; hub.style.top='0px';
+hub.innerHTML='<h1>ERP</h1><span>единая система<br>управления</span>';
+stage.appendChild(hub);
+
+const positions=[];
+MODULES.forEach((m,i)=>{
+  const ang=(-90 + i*(360/MODULES.length))*Math.PI/180;
+  const x=Math.cos(ang)*R, y=Math.sin(ang)*R;
+  positions.push({x,y});
+  // соединительная линия
+  const ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+  ln.setAttribute('x1',0); ln.setAttribute('y1',0);
+  ln.setAttribute('x2',x); ln.setAttribute('y2',y);
+  links.appendChild(ln);
+  // узел модуля
+  const el=document.createElement('div');
+  el.className='node mod'; el.style.left=x+'px'; el.style.top=y+'px';
+  el.style.borderColor=PALETTE[i]+'66';
+  el.innerHTML=`<div class="ico">${m.icon}</div><div class="ttl">${m.title}</div><div class="sub">${m.sub}</div>`;
+  el.addEventListener('click',e=>{e.stopPropagation();focus(i);});
+  stage.appendChild(el);
+});
+
+/* ===== Дашборды ===== */
+MODULES.forEach((m,i)=>{
+  const p=document.createElement('div');
+  p.className='panel'; p.dataset.idx=i;
+  const kpis=m.kpis.map(k=>`<div class="kpi"><div class="v">${k[0]}</div>
+    <div class="l">${k[1]}</div>${k[2]?`<div class="d ${k[3]}">${k[3]==='up'?'▲':'▼'} ${k[2]}</div>`:''}</div>`).join('');
+  const cids=m.charts.map((c,j)=>`<div class="chartbox"><h3>${c.title}</h3><canvas id="c-${i}-${j}"></canvas></div>`).join('');
+  p.innerHTML=`<div class="head"><div class="ico">${m.icon}</div>
+    <div><h2>${m.title}</h2><p>${m.sub} — оперативный дашборд</p></div></div>
+    <div class="kpis">${kpis}</div><div class="charts">${cids}</div>`;
+  dash.appendChild(p);
+});
+
+/* ===== Логика зума (Prezi-style) ===== */
+let current=-1; const charts={};
+function setTransform(x,y,scale){
+  stage.style.transform=`translate(${-x*scale}px,${-y*scale}px) scale(${scale})`;
+}
+function overview(){
+  current=-1; document.body.classList.remove('zoomed');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  setTransform(0,0,1);
+}
+function focus(i){
+  current=i; const p=positions[i];
+  document.body.classList.add('zoomed');
+  setTransform(p.x,p.y,2.1);
+  document.querySelectorAll('.panel').forEach(pl=>pl.classList.remove('active'));
+  const panel=document.querySelector(`.panel[data-idx="${i}"]`);
+  panel.classList.add('active');
+  setTimeout(()=>buildCharts(i),260);
+}
+
+/* ===== Графики Chart.js ===== */
+Chart.defaults.color='#9fb0d8';
+Chart.defaults.font.family="'Segoe UI',system-ui,sans-serif";
+Chart.defaults.borderColor='rgba(120,140,200,.12)';
+function buildCharts(i){
+  MODULES[i].charts.forEach((c,j)=>{
+    const key=`c-${i}-${j}`;
+    if(charts[key]) return;
+    const ctx=document.getElementById(key);
+    const col=PALETTE[i], col2='#22d3a6';
+    let cfg;
+    if(c.type==='line'){
+      const ds=[{label:'',data:c.data,borderColor:col,backgroundColor:col+'33',
+        fill:true,tension:.4,pointRadius:3,borderWidth:3}];
+      if(c.data2) ds.push({label:'',data:c.data2,borderColor:col2,
+        backgroundColor:'transparent',tension:.4,pointRadius:3,borderWidth:2,borderDash:[6,4]});
+      cfg={type:'line',data:{labels:c.labels,datasets:ds},
+        options:{maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{y:{beginAtZero:false}}}};
+    }else if(c.type==='bar'){
+      cfg={type:'bar',data:{labels:c.labels,datasets:[{data:c.data,
+        backgroundColor:c.labels.map((_,k)=>PALETTE[k%PALETTE.length]+'cc'),borderRadius:6}]},
+        options:{maintainAspectRatio:false,plugins:{legend:{display:false}}}};
+    }else{
+      cfg={type:'doughnut',data:{labels:c.labels,datasets:[{data:c.data,
+        backgroundColor:PALETTE.map(p=>p+'dd'),borderWidth:0}]},
+        options:{maintainAspectRatio:false,cutout:'62%',
+        plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:10,font:{size:11}}}}}};
+    }
+    charts[key]=new Chart(ctx,cfg);
+  });
+}
+
+/* ===== Навигация ===== */
+document.getElementById('backBtn').onclick=overview;
+document.getElementById('prevBtn').onclick=()=>focus((current-1+MODULES.length)%MODULES.length);
+document.getElementById('nextBtn').onclick=()=>focus((current+1)%MODULES.length);
+hub.addEventListener('click',overview);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') overview();
+  if(current<0) return;
+  if(e.key==='ArrowRight') focus((current+1)%MODULES.length);
+  if(e.key==='ArrowLeft') focus((current-1+MODULES.length)%MODULES.length);
+});
+overview();
+</script>
+</body>
+</html>

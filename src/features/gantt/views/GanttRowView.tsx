@@ -1,32 +1,62 @@
 "use client";
 
-import type { GanttCell, GanttRow as GanttRowModel, GanttTrackSegment } from "../types/types";
+import type { GanttCell, GanttRow as GanttRowModel, GanttTrack, GanttTrackSegment } from "../types/types";
 import type { GanttLabels } from "../types/labels";
 import { GanttSegmentView } from "./GanttSegmentView";
 import { GANTT_LIFECYCLE_COLORS, GANTT_FALLBACK_COLOR } from "../types/colors";
 
 /**
  * Строка графика: sticky-метка слева + track с сеткой и сегментами.
+ * Треки внутри строки раскладываются по вертикальным lane'ам (main над prep).
+ * Подпись shortLabel показывается только у самого длинного куска дорожки —
+ * иначе один и тот же трек подписывается в каждом сегменте и выглядит как дубль.
  */
 
 interface Props {
-  row: GanttRowModel; // данные строки (жизненный цикл + дорожки)
-  segmentsByTrack: Record<string, GanttTrackSegment[]>; // сегменты по дорожкам (ключ — track.id)
-  stagesById: Map<string, { title: string }>; // словарь стадий по id (чтобы получить title)
-  totalWeeks: number; // общее количество недель в графике (для расчета ширины сегментов и сетки)
-  tickEvery: number; // через сколько недель рисовать вертикальные линии сетки (для экономии DOM-элементов)
-  selectedStageId: string | null; // id выбранной стадии (для подсветки сегмента)
-  labels: GanttLabels; // подписи для легенды и подсказок (чтобы локализовать)
-  getCell: (stageId: string, lifecycleId: string) => GanttCell | null; // функция для получения ячейки по паре идентификаторов (stageId, lifecycleId)
-  onSegmentClick?: (segment: GanttTrackSegment, cell: GanttCell | null) => void; // колбэк при клике на сегмент (если передан, то подсвечивает сегмент и вызывает колбэк)
+  row: GanttRowModel;
+  segmentsByTrack: Record<string, GanttTrackSegment[]>;
+  stagesById: Map<string, { title: string }>;
+  totalWeeks: number;
+  weekWidth: number;
+  tickEvery: number;
+  selectedStageId: string | null;
+  labels: GanttLabels;
+  getCell: (stageId: string, lifecycleId: string) => GanttCell | null;
+  onSegmentClick?: (segment: GanttTrackSegment, cell: GanttCell | null) => void;
 }
 
+const TOP_PAD = 6;
+const BOTTOM_PAD = 6;
+const MAIN_LANE_H = 20;
+const PREP_LANE_H = 8;
+const PREP_GAP_AFTER_MAIN = 4;
+
 export function GanttRowView({
-  row, segmentsByTrack, stagesById, totalWeeks, tickEvery,
+  row, segmentsByTrack, stagesById, totalWeeks, weekWidth, tickEvery,
   selectedStageId, labels, getCell, onSegmentClick,
 }: Props) {
   const color = GANTT_LIFECYCLE_COLORS[row.lifecycle.id] ?? GANTT_FALLBACK_COLOR;
-  const rowHeight = row.hasPrep ? 64 : 44;
+
+  const mainTracks = row.tracks.filter((t) => t.kind === "main");
+  const prepTracks = row.tracks.filter((t) => t.kind === "prep");
+  const mainCount = mainTracks.length;
+  const prepCount = prepTracks.length;
+
+  const contentHeight =
+    TOP_PAD +
+    mainCount * MAIN_LANE_H +
+    (prepCount > 0 ? PREP_GAP_AFTER_MAIN + prepCount * PREP_LANE_H : 0) +
+    BOTTOM_PAD;
+  const rowHeight = Math.max(44, contentHeight);
+
+  const getTrackTop = (track: GanttTrack): number => {
+    if (track.kind === "main") {
+      const idx = mainTracks.findIndex((t) => t.id === track.id);
+      return TOP_PAD + idx * MAIN_LANE_H;
+    }
+    const idx = prepTracks.findIndex((t) => t.id === track.id);
+    return TOP_PAD + mainCount * MAIN_LANE_H + PREP_GAP_AFTER_MAIN + idx * PREP_LANE_H;
+  };
 
   const ticks: number[] = [];
   for (let w = 0; w < totalWeeks; w += tickEvery) ticks.push(w);
@@ -61,8 +91,15 @@ export function GanttRowView({
           />
         ))}
 
-        {row.tracks.flatMap((track) =>
-          (segmentsByTrack[track.id] ?? []).map((segment) => {
+        {row.tracks.flatMap((track) => {
+          const trackSegments = segmentsByTrack[track.id] ?? [];
+
+          // Самый длинный сегмент дорожки — только он получает подпись shortLabel.
+          // (При равенстве — первый.)
+          const maxSpan = trackSegments.reduce((m, s) => Math.max(m, s.spanWeeks), 0);
+          const longest = trackSegments.find((s) => s.spanWeeks === maxSpan);
+
+          return trackSegments.map((segment) => {
             const cell = getCell(segment.stageId, track.lifecycleId);
             const stageTitle = stagesById.get(segment.stageId)?.title ?? segment.stageId;
             return (
@@ -73,13 +110,16 @@ export function GanttRowView({
                 cell={cell}
                 stageTitle={stageTitle}
                 totalWeeks={totalWeeks}
+                weekWidth={weekWidth}
                 selected={selectedStageId === segment.stageId}
                 labels={labels}
+                top={getTrackTop(track)}
+                showLabel={segment === longest}
                 onClick={onSegmentClick ? () => onSegmentClick(segment, cell) : undefined}
               />
             );
-          }),
-        )}
+          });
+        })}
       </div>
     </>
   );

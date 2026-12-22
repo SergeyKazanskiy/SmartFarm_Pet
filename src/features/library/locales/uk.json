@@ -1,0 +1,42 @@
+{
+  "shelf": {
+    "titles": {
+      "manuals": "Методички",
+      "textbooks": "Підручники",
+      "references": "Довідники",
+      "templates": "Шаблони",
+      "catalogs": "Каталоги"
+    },
+    "collapse": "Згорнути полицю",
+    "expand": "Розгорнути полицю",
+    "chooseTitle": "Назва полиці"
+  },
+  "book": {
+    "menu": {
+      "open": "Відкрити",
+      "edit": "Редагувати",
+      "move": "Перемістити",
+      "delete": "Видалити"
+    },
+    "constructor": {
+      "titleCreate": "Нова книга",
+      "titleView": "Перегляд книги",
+      "titleEdit": "Редагування книги",
+      "stub": "Конструктор книги з'явиться на наступному кроці",
+      "create": "Створити"
+    },
+    "ariaAdd": "Додати книгу",
+    "ariaMenu": "Меню книги",
+    "ariaMoving": "Переміщення книги. Клікніть для скасування"
+  },
+  "confirm": {
+    "deleteTitle": "Видалити книгу?",
+    "deleteDescription": "Книгу буде видалено без можливості відновлення.",
+    "confirm": "Видалити",
+    "cancel": "Скасувати"
+  },
+  "bookshelf": {
+    "defaultTitle": "Шафа",
+    "newShelfTitle": "Нова полиця"
+  }
+}

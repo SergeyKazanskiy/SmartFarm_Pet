@@ -19,6 +19,8 @@ import ThemeImage from '@/components/overlays/ThemeImage';
  * Home — главная страница приложения.
  */
 
+const CAROUSEL_INTERVAL = 4000; // Интервал авто-переключения каруселей (мс)
+
 export default function Home() {
   const t = useTranslations().homepage;
 
@@ -43,7 +45,7 @@ export default function Home() {
   // Авто-переключение каруселей
   useEffect(() => {
     if (isSnapping) return;   // пауза на время дотягивания
-    const id = setInterval(next, 3000); // Автоматическая смена слайдов каждые 3 секунд
+    const id = setInterval(next, CAROUSEL_INTERVAL); // Автоматическая смена слайдов
     return () => clearInterval(id);
   }, [index, next, isSnapping]);
 
@@ -145,12 +147,15 @@ export default function Home() {
       {/* ───────── Секция 3 ───────── */}
       <section data-section className="relative isolate min-h-[100dvh] overflow-hidden">
         <div className="absolute inset-0">
-          <RevealCarousel className="h-full w-full" index={index}
+          <RevealCarousel className="h-full w-full" auto interval={CAROUSEL_INTERVAL}
             images={[
-              '/home/section-3/process-1.png',
-              '/home/section-3/build-2.png',
-              '/home/section-3/build-3.png',
-              '/home/section-3/build-4.png',
+              '/home/section-3/01_modeling.png',
+              '/home/section-3/02_design.png',
+              '/home/section-3/03_production.png',
+              '/home/section-3/04_delivery.png',
+              '/home/section-3/05_procurement.png',
+              '/home/section-3/06_installation.png',
+              '/home/section-3/07_handover.png',
             ]}
             onNext={manualNext} onPrev={manualPrev} onSet={manualSet}
           />

@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP Structure Viewer</title>
+<style>
+  :root {
+    --bg:         #f1f5f9;
+    --sidebar:    #ffffff;
+    --panel:      #ffffff;
+    --surface:    #f8fafc;
+    --surface2:   #e2e8f0;
+    --border:     #e2e8f0;
+    --border-med: #cbd5e1;
+    --amber:      #d97706;
+    --amber-bg:   #fef3c7;
+    --teal:       #0369a1;
+    --teal-bg:    #e0f2fe;
+    --green:      #15803d;
+    --green-bg:   #dcfce7;
+    --rose:       #be123c;
+    --rose-bg:    #ffe4e6;
+    --violet:     #6d28d9;
+    --violet-bg:  #ede9fe;
+    --orange:     #c2410c;
+    --orange-bg:  #ffedd5;
+    --slate:      #475569;
+    --text:       #0f172a;
+    --text-dim:   #334155;
+    --text-muted: #64748b;
+    --mono:       'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    --sans:       'Inter', system-ui, sans-serif;
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md:  0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg:  0 10px 30px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 13px; }
+
+  #app { display: flex; height: 100vh; }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: 20%; min-width: 195px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.04);
+  }
+  .sidebar-header { padding: 16px 14px 12px; border-bottom: 1px solid var(--border); }
+  .sidebar-header .logo {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--amber); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .sidebar-header .subtitle { color: var(--text-muted); font-size: 10px; margin-top: 3px; }
+
+  .upload-btn {
+    margin: 10px 14px;
+    padding: 7px 12px;
+    background: var(--amber-bg);
+    border: 1px solid #fcd34d;
+    color: var(--amber);
+    border-radius: 6px; cursor: pointer;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px;
+    transition: background 0.15s, border-color 0.15s;
+    font-weight: 600;
+  }
+  .upload-btn:hover { background: #fde68a; border-color: var(--amber); }
+  #file-input { display: none; }
+
+  .sidebar-section { padding: 10px 14px 4px; }
+  .sidebar-section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+
+  .module-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 7px; cursor: pointer;
+    transition: background 0.12s; margin-bottom: 2px;
+    border: 1px solid transparent;
+  }
+  .module-item:hover { background: var(--surface); }
+  .module-item.active { background: var(--amber-bg); border-color: #fcd34d; }
+  .module-item .mod-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .module-item .mod-name { font-size: 12px; font-weight: 500; color: var(--text-dim); }
+  .module-item .mod-tag { margin-left: auto; font-family: var(--mono); font-size: 9px; color: var(--text-muted); background: var(--surface2); padding: 1px 5px; border-radius: 3px; }
+  .module-item.active .mod-name { color: var(--amber); font-weight: 600; }
+
+  .sidebar-stats { margin: auto 0 0; padding: 12px 14px; border-top: 1px solid var(--border); background: var(--surface); }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .stat-label { font-size: 10px; color: var(--text-muted); }
+  .stat-value { font-family: var(--mono); font-size: 11px; color: var(--text-dim); font-weight: 600; }
+
+  /* ── MAIN ── */
+  #main { width: 60%; display: flex; flex-direction: column; overflow: hidden; }
+  .main-toolbar {
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+    background: var(--panel); box-shadow: var(--shadow-sm);
+  }
+  .main-toolbar .module-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .main-toolbar .module-path { font-family: var(--mono); font-size: 10px; color: var(--teal); background: var(--teal-bg); padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+  .main-toolbar .hint { margin-left: auto; font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+  .hint-key { background: var(--surface2); border: 1px solid var(--border-med); border-radius: 3px; padding: 1px 5px; font-family: var(--mono); font-size: 9px; color: var(--text-dim); }
+
+  #canvas-wrap {
+    flex: 1; overflow: auto; position: relative;
+    background:
+      radial-gradient(circle at 25% 25%, rgba(217,119,6,0.04) 0%, transparent 55%),
+      radial-gradient(circle at 75% 75%, rgba(3,105,161,0.04) 0%, transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(203,213,225,0.5) 39px, rgba(203,213,225,0.5) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(203,213,225,0.5) 40px, rgba(203,213,225,0.5) 41px);
+    background-color: var(--bg);
+  }
+  #mindmap-svg { display: block; min-width: 100%; min-height: 100%; }
+
+  /* ── RIGHT PANEL ── */
+  #right-panel {
+    width: 20%; min-width: 185px;
+    background: var(--panel); border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.04);
+  }
+  .rp-header { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--text-dim); letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+  .rp-section { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .rp-section-title { font-size: 9px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  .legend-item { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; cursor: pointer; border-radius: 4px; padding: 2px 3px; transition: background 0.1s; }
+  .legend-item:hover { background: var(--surface); }
+  .legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .legend-label { font-size: 11px; color: var(--text-dim); }
+  .legend-cnt { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--text-muted); font-weight: 600; }
+
+  .search-input { width: 100%; padding: 6px 10px; background: var(--surface); border: 1px solid var(--border-med); border-radius: 5px; color: var(--text); font-family: var(--sans); font-size: 11px; outline: none; }
+  .search-input:focus { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber-bg); }
+  .search-result { padding: 5px 0; font-size: 11px; color: var(--text-dim); cursor: pointer; border-bottom: 1px solid var(--border); }
+  .search-result:hover { color: var(--amber); }
+  .search-results { max-height: 120px; overflow-y: auto; margin-top: 6px; }
+
+  .deps-item { font-size: 10px; color: var(--teal); margin-bottom: 4px; font-family: var(--mono); display: flex; align-items: center; gap: 4px; }
+  .deps-item::before { content: '→'; color: var(--text-muted); }
+
+  .health-item { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .health-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .health-label { font-size: 11px; color: var(--text-dim); flex: 1; }
+  .health-count { font-family: var(--mono); font-size: 10px; color: var(--text-muted); font-weight: 600; }
+
+  /* ── DIALOG ── */
+  #dialog-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.4); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  #dialog-overlay.open { display: flex; }
+  #dialog {
+    width: 620px; max-width: 96vw; height: 390px; max-height: 90vh;
+    background: var(--panel); border: 1px solid var(--border-med);
+    border-radius: 12px; box-shadow: var(--shadow-lg);
+    display: flex; flex-direction: column; overflow: hidden;
+    animation: dlg-in 0.17s ease;
+  }
+  @keyframes dlg-in { from { opacity:0; transform:scale(0.97) translateY(8px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+  .dlg-header { padding: 14px 16px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 10px; flex-shrink: 0; background: var(--surface); }
+  .dlg-icon { font-size: 22px; line-height: 1; margin-top: 1px; }
+  .dlg-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; }
+  .dlg-subtitle { font-size: 10px; color: var(--text-muted); font-family: var(--mono); margin-top: 2px; }
+  .dlg-close { margin-left: auto; cursor: pointer; color: var(--text-muted); font-size: 18px; line-height: 1; background: none; border: none; padding: 2px 4px; transition: color 0.1s; border-radius: 4px; }
+  .dlg-close:hover { color: var(--rose); background: var(--rose-bg); }
+
+  .dlg-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 12px; flex-shrink: 0; overflow-x: auto; scrollbar-width: none; background: var(--panel); }
+  .dlg-tab { padding: 8px 14px; font-size: 11px; cursor: pointer; color: var(--text-muted); border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.12s, border-color 0.12s; user-select: none; font-weight: 500; }
+  .dlg-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+  .dlg-tab:hover:not(.active) { color: var(--text-dim); }
+
+  .dlg-body { flex: 1; display: flex; overflow: hidden; }
+  .dlg-list { width: 195px; border-right: 1px solid var(--border); overflow-y: auto; flex-shrink: 0; background: var(--surface); scrollbar-width: thin; scrollbar-color: var(--border-med) transparent; }
+  .dlg-list-item { padding: 7px 10px; font-size: 11px; cursor: pointer; color: var(--text-dim); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; transition: background 0.1s; }
+  .dlg-list-item:hover { background: var(--surface2); }
+  .dlg-list-item.active { background: var(--amber-bg); color: var(--amber); border-left: 2px solid var(--amber); }
+  .dlg-list-item .li-badge { font-family: var(--mono); font-size: 9px; padding: 1px 4px; border-radius: 3px; margin-left: auto; flex-shrink: 0; }
+
+  .dlg-content { flex: 1; overflow-y: auto; padding: 12px 14px; scrollbar-width: thin; scrollbar-color: var(--border-med) transparent; }
+
+  /* content components */
+  .field-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start; }
+  .field-label { font-size: 10px; color: var(--text-muted); width: 90px; flex-shrink: 0; padding-top: 1px; font-weight: 600; letter-spacing: 0.02em; }
+  .field-val { font-size: 11px; color: var(--text-dim); flex: 1; line-height: 1.6; }
+  .field-val.mono { font-family: var(--mono); font-size: 10px; color: var(--teal); word-break: break-all; }
+  .field-val.warn { color: var(--rose); font-family: var(--mono); font-size: 10px; }
+  .field-val.info { color: var(--green); font-weight: 600; }
+
+  .severity-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; font-family: var(--mono); }
+  .sev-blocking { background: var(--rose-bg); color: var(--rose); }
+  .sev-info { background: var(--green-bg); color: var(--green); }
+
+  .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; margin-bottom: 7px; }
+  .step-num { font-family: var(--mono); font-size: 9px; color: var(--amber); font-weight: 700; margin-bottom: 3px; letter-spacing: 0.06em; }
+  .step-name { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .step-desc { font-size: 10px; color: var(--text-muted); line-height: 1.6; }
+  .step-cond { font-family: var(--mono); font-size: 9px; color: var(--violet); background: var(--violet-bg); padding: 2px 7px; border-radius: 4px; margin-top: 5px; display: inline-block; }
+
+  .tag-chip { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 10px; font-size: 9px; font-weight: 700; margin-right: 4px; margin-bottom: 3px; font-family: var(--mono); letter-spacing: 0.04em; }
+  .chip-ui     { background: var(--green-bg);  color: var(--green); }
+  .chip-api    { background: var(--amber-bg);  color: var(--amber); }
+  .chip-event  { background: var(--violet-bg); color: var(--violet); }
+  .chip-engine { background: var(--teal-bg);   color: var(--teal); }
+  .chip-hook   { background: var(--orange-bg); color: var(--orange); }
+  .chip-plus   { background: var(--green-bg);  color: var(--green); }
+  .chip-minus  { background: var(--rose-bg);   color: var(--rose); }
+  .chip-both   { background: var(--violet-bg); color: var(--violet); }
+  .chip-none   { background: var(--surface2);  color: var(--slate); }
+
+  .section-divider { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 10px 0 6px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .io-row { font-size: 10px; font-family: var(--mono); color: var(--text-dim); margin-bottom: 4px; }
+  .io-name { color: var(--teal); font-weight: 600; }
+  .io-type { color: var(--text-muted); }
+  .io-req  { color: var(--rose); font-size: 9px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="4" width="14" height="10" rx="1.5" stroke="#d97706" stroke-width="1.3"/>
+          <path d="M1 7h14" stroke="#d97706" stroke-width="1" opacity="0.5"/>
+          <rect x="5" y="1" width="6" height="4" rx="1" stroke="#d97706" stroke-width="1.2"/>
+          <circle cx="8" cy="10.5" r="1.5" fill="#d97706" opacity="0.7"/>
+        </svg>
+        K2 ERP Structure
+      </div>
+      <div class="subtitle">Module Architecture Viewer</div>
+    </div>
+
+    <label class="upload-btn" for="file-input">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+        <path d="M6 1v7M3.5 3.5L6 1l2.5 2.5" stroke="#d97706" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1 9v1.5a.5.5 0 00.5.5h9a.5.5 0 00.5-.5V9" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Завантажити модуль
+    </label>
+    <input type="file" id="file-input" accept=".yml,.yaml">
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Модулі системи</div>
+      <div class="module-item active" id="mod-wms" onclick="loadModule('wms')">
+        <div class="mod-dot" style="background:#d97706"></div>
+        <div class="mod-name">WMS</div>
+        <div class="mod-tag">v1.0</div>
+      </div>
+      <!-- <div class="module-item" style="opacity:0.45; cursor:not-allowed;">
+        <div class="mod-dot" style="background:#0369a1"></div>
+        <div class="mod-name">Finance</div>
+        <div class="mod-tag">—</div>
+      </div>
+      <div class="module-item" style="opacity:0.45; cursor:not-allowed;">
+        <div class="mod-dot" style="background:#15803d"></div>
+        <div class="mod-name">MES</div>
+        <div class="mod-tag">—</div>
+      </div> -->
+    </div>
+
+    <div class="sidebar-stats">
+      <div class="rp-section-title" style="margin-bottom:8px;">Статистика модуля</div>
+      <div class="stat-row"><span class="stat-label">Типи документів</span><span class="stat-value" id="st-docs">18</span></div>
+      <div class="stat-row"><span class="stat-label">Функції / API</span><span class="stat-value" id="st-funcs">39</span></div>
+      <div class="stat-row"><span class="stat-label">Технічні ланцюги</span><span class="stat-value" id="st-chains">8</span></div>
+      <div class="stat-row"><span class="stat-label">Бізнес-правила</span><span class="stat-value" id="st-rules">20</span></div>
+      <div class="stat-row"><span class="stat-label">Зовн. залежності</span><span class="stat-value" id="st-deps">7</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div class="main-toolbar">
+      <div class="module-title" id="mm-title">WMS — Управління складом</div>
+      <div class="module-path" id="mm-path">k2wms</div>
+      <div class="hint"><span class="hint-key">2× клік</span> — деталі вузла</div>
+    </div>
+    <div id="canvas-wrap">
+      <svg id="mindmap-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div id="right-panel">
+    <div class="rp-header">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <circle cx="6" cy="6" r="5" stroke="#64748b" stroke-width="1.2"/>
+        <path d="M6 5v4M6 3.5v.5" stroke="#64748b" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      Інформація
+    </div>
+    <div class="rp-section">
+      <div class="rp-section-title">Пошук вузла</div>
+      <input class="search-input" id="search-input" placeholder="Назва функції…" oninput="doSearch(this.value)">
+      <div class="search-results" id="search-results"></div>
+    </div>
+    <div class="rp-section">
+      <div class="rp-section-title">Легенда категорій</div>
+      <div id="legend"></div>
+    </div>
+    <div class="rp-section">
+      <div class="rp-section-title">Зовнішні залежності</div>
+      <div id="dep-list"></div>
+    </div>
+    <div class="rp-section" style="margin-top:auto; border-bottom:none; background:var(--surface);">
+      <div class="rp-section-title">Стан даних</div>
+      <div class="health-item"><div class="health-dot" style="background:#15803d"></div><span class="health-label">Функції</span><span class="health-count" id="h-funcs">—</span></div>
+      <div class="health-item"><div class="health-dot" style="background:#d97706"></div><span class="health-label">Правила</span><span class="health-count" id="h-rules">—</span></div>
+      <div class="health-item"><div class="health-dot" style="background:#0369a1"></div><span class="health-label">Процеси</span><span class="health-count" id="h-chains">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG -->
+<div id="dialog-overlay" onclick="handleOverlayClick(event)">
+  <div id="dialog">
+    <div class="dlg-header">
+      <div class="dlg-icon" id="dlg-icon">📦</div>
+      <div>
+        <div class="dlg-title" id="dlg-title">Заголовок</div>
+        <div class="dlg-subtitle" id="dlg-subtitle"></div>
+      </div>
+      <button class="dlg-close" onclick="closeDialog()">✕</button>
+    </div>
+    <div class="dlg-tabs" id="dlg-tabs"></div>
+    <div class="dlg-body">
+      <div class="dlg-list" id="dlg-list"></div>
+      <div class="dlg-content" id="dlg-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const WMS_DATA = {
+  meta: { module: 'WMS', full: 'Управління складом', key: 'k2wms', generated: '2026-06-25' },
+  document_types: [
+    { id:'EXPENDITURE', name:'Розхідна накладна', route:'/k2wms/expenditure', inv:'-', desc:'Відпуск товару зі складу покупцю.' },
+    { id:'RECEIPT', name:'Прибуткова накладна', route:'/k2wms/receipt', inv:'+', desc:'Оприбуткування товару на склад від постачальника.' },
+    { id:'BILL_SALE', name:'Рахунок на оплату', route:'/k2wms/bill-sale', inv:null, desc:'Виставлення рахунку без руху товару.' },
+    { id:'BILL', name:'Рахунок від постачальника', route:'/k2wms/bill', inv:null, desc:'Вхідний рахунок.' },
+    { id:'ORDER_WMS', name:'Замовлення покупця', route:'/k2wms/order-wms', inv:null, desc:'Резервування товару для покупця.' },
+    { id:'ORDER_SUPPLIER_WMS', name:'Замовлення постачальнику', route:'/k2wms/order-supplier-wms', inv:null, desc:'Запит постачальнику.' },
+    { id:'ACT_OF_COMPLETION', name:'Акт виконаних робіт', route:'/k2wms/act-of-completion', inv:'-', desc:'Списання послуг/робіт.' },
+    { id:'TAX_INVOICE', name:'Податкова накладна', route:'/k2wms/tax-invoice', inv:null, desc:'Документ для обліку ПДВ.' },
+    { id:'RETURN_TO_US', name:'Повернення від покупця', route:'/k2wms/return-to-us', inv:'+', desc:'Приймання повернення від покупця.' },
+    { id:'RETURN_TO_WE', name:'Повернення постачальнику', route:'/k2wms/return-to-we', inv:'-', desc:'Відправка повернення постачальнику.' },
+    { id:'INTERNAL_RELOCATION', name:'Внутрішнє переміщення', route:'/k2wms/internal-relocation', inv:'+/-', desc:'Переміщення товару між складами.' },
+    { id:'WRITE_OFF_ACT', name:'Акт списання', route:'/k2wms/write-off-act', inv:'-', desc:'Списання непридатного товару.' },
+    { id:'INVENTORY', name:'Інвентаризація', route:'/k2wms/inventory', inv:'+/-', desc:'Звірка фактичних залишків з обліковими.' },
+    { id:'ENTERING_REMAINDER', name:'Введення залишків', route:'/k2wms/entering-remainder', inv:'+', desc:'Початкове введення залишків (INITIAL_BALANCE).' },
+    { id:'OUTBOUND_CONTRACTS', name:'Вихідні контракти', route:'/k2wms/outbound-contracts', inv:null },
+    { id:'INBOUND_CONTRACTS', name:'Вхідні контракти', route:'/k2wms/inbound-contracts', inv:null },
+    { id:'EQUIPMENT_RENTAL', name:'Оренда обладнання', route:'/k2wms/equipment-rental', inv:null },
+    { id:'RETAIL_SALES_REPORT', name:'Звіт роздрібних продажів', route:'/k2wms/retail-sales-report', inv:'-' },
+  ],
+  functions: [
+    { id:'render_doc_page', name:'Форма документа', cat:'UI', type:'GET', endpoint:'/k2wms/{doc}', handler:'K2DocsConstruct.render_document', desc:'HTML-форма для 18 типів документів.', inputs:[{name:'doc_config_key',type:'string',req:true}], outputs:[{name:'html',type:'string'}] },
+    { id:'render_remainder_pages', name:'Звіти залишків (UI)', cat:'UI', type:'GET', endpoint:'/k2wms/remainder-*', handler:'K2Remainder', desc:'Сторінки залишків: поточні, по партіях, по позиціях.' },
+    { id:'render_container_pages', name:'Контейнери (UI)', cat:'UI', type:'GET', endpoint:'/k2wms/{container}', handler:'K2MoveContainer', desc:'Прихід/переміщення/списання контейнерів.' },
+    { id:'render_qr_page', name:'Пошук по QR (UI)', cat:'UI', type:'GET', endpoint:'/k2wms/search-by-qr', handler:'K2SearchByQR', desc:'Пошук позиції за QR-кодом.' },
+    { id:'render_flow_page', name:'Схема процесу (UI)', cat:'UI', type:'GET', endpoint:'/k2wms/flow/*', handler:'K2WmsFlow', desc:'Візуальні схеми: main, purchase-goods, sale-goods.' },
+    { id:'api_save_and_post', name:'Проведення документа', cat:'API', type:'POST', endpoint:'/k2wms/save_and_post_a_document', handler:'K2DocsGeneral.save_and_post_a_document', desc:'Головний ендпоінт проведення. Формує рухи товарів (k2goods_move) та залишки по партіях (FIFO/LIFO).', inputs:[{name:'doc_id',type:'string',req:true},{name:'value_fields',type:'object',req:true},{name:'parentID',type:'string',req:true}], outputs:[{name:'result',type:'string'},{name:'message',type:'string'}] },
+    { id:'api_calculate_invoice', name:'Перерахунок рядка', cat:'API', type:'POST', endpoint:'/k2wms/calculate-invoice', handler:'K2DocsGeneral.calculate_invoice', desc:'Заповнює ціну, од.виміру, ПДВ, суми та залишок по номенклатурі.' },
+    { id:'api_remove_from_execute', name:'Зняття з проведення', cat:'API', type:'POST', endpoint:'/k2wms/remove-from-execute', handler:'K2DocsGeneral.remove_from_execute', desc:'Відміняє проведення, відновлює залишки по партіях та позиціях.' },
+    { id:'api_save_without_residues', name:'Збереження без рухів', cat:'API', type:'POST', endpoint:'/k2wms/save-document-without-residues', desc:'Зберігає документ зі статусом 0 без зміни залишків.' },
+    { id:'api_create_base', name:'Документ на основі', cat:'API', type:'POST', endpoint:'/k2wms/create-base', handler:'K2DocsGeneral.create_base', desc:'Створює дочірній документ від активного батька з непустими рядками.' },
+    { id:'api_create_write_off', name:'Списання по QR', cat:'API', type:'POST', endpoint:'/k2wms/create-write-off', handler:'K2WmsQR', desc:'Акт списання через QR. Потребує непустий список items.' },
+    { id:'api_create_move_document', name:'Переміщення по QR', cat:'API', type:'POST', endpoint:'/k2wms/create-move-document', handler:'K2WmsQR', desc:'Документ внутрішнього переміщення через QR.' },
+    { id:'api_calculate_variance', name:'Відхилення інвентаризації', cat:'API', type:'POST', endpoint:'/k2wms/calculate-variance-and-update', handler:'K2Inventory', desc:'variance = round(total_qty − qty_accounting); actual_amount = round(qty × price, 2).' },
+    { id:'api_update_pubsub', name:'Оновлення pub/sub залишків', cat:'API', type:'POST', endpoint:'/k2wms/update-pub-sub-remainder', handler:'K2PubSub', desc:'Ротація: new→stable, stable→old, old→DELETE.' },
+    { id:'api_remainder_data', name:'Дані залишків суммарно', cat:'API', type:'POST', endpoint:'/k2wms/remainder-data', handler:'K2Remainder' },
+    { id:'api_remainder_parties', name:'Дані залишків по партіях', cat:'API', type:'POST', endpoint:'/k2wms/remainder-by-parties-data', handler:'K2Remainder' },
+    { id:'api_documents_tree', name:'Дерево документів', cat:'API', type:'GET', endpoint:'/k2wms/documents-tree', handler:'K2DocsGeneral', desc:'Ієрархія залежностей документів.' },
+    { id:'api_wms_settings', name:'Налаштування WMS', cat:'API', type:'GET/POST', endpoint:'/k2wms/wms-settings', handler:'K2WmsSettings', desc:'Читання та збереження налаштувань складу.' },
+    { id:'api_wms_data', name:'Дані документа', cat:'API', type:'POST', endpoint:'/k2wms/wms-data', handler:'K2DocsGeneral' },
+    { id:'api_create_report', name:'Створення звіту', cat:'API', type:'POST', endpoint:'/k2wms/create-report', handler:'K2Report' },
+    { id:'hooks_before_submit', name:'Хук before_submit', cat:'Hook', event:'before_submit', handler:'K2WmsHooks.before_submit', desc:'Викликається до збереження рядка форми. Дозволяє валідувати або збагатити дані.' },
+    { id:'hooks_after_submit', name:'Хук after_submit', cat:'Hook', event:'after_submit', handler:'K2WmsHooks.after_submit' },
+    { id:'hooks_before_update', name:'Хук before_update', cat:'Hook', event:'before_update', handler:'K2WmsHooks.before_update' },
+    { id:'hooks_after_update', name:'Хук after_update', cat:'Hook', event:'after_update', handler:'K2WmsHooks.after_update' },
+    { id:'hooks_before_delete', name:'Хук before_delete', cat:'Hook', event:'before_delete', handler:'K2WmsHooks.before_delete' },
+    { id:'hooks_after_delete', name:'Хук after_delete', cat:'Hook', event:'after_delete', handler:'K2WmsHooks.after_delete' },
+    { id:'event_execute_doc', name:'Проведення введення залишків', cat:'Event', event:'on_execute_document', handler:'K2InitialBalance', desc:'Тільки для типу INITIAL_BALANCE.' },
+    { id:'event_cancel_execute', name:'Зняття введення залишків', cat:'Event', event:'on_cancel_execute_document', handler:'K2InitialBalance' },
+    { id:'event_calculate_invoice', name:'Автозаповнення рядка', cat:'Event', event:'calculate_invoice', handler:'K2WmsEvents', desc:'Ціна, залишок, од.виміру при виборі номенклатури.' },
+    { id:'event_price_change', name:'Перерахунок при зміні ціни', cat:'Event', event:'calculate_price_change', handler:'K2WmsEvents' },
+    { id:'event_org_req_change', name:'Зміна реквізитів організації', cat:'Event', event:'organization_requisites_change', handler:'K2WmsEvents' },
+    { id:'event_grid_item', name:'Вибір номенклатури у гриді', cat:'Event', event:'grid_selected_item', handler:'K2WmsEvents', desc:'Одиночний вибір рядка з номенклатурою.' },
+    { id:'event_show_zero', name:'Показ нульових залишків', cat:'Event', event:'show_zero_remainder', handler:'K2WmsEvents', desc:'Увімкнути/вимкнути рядки з нульовим залишком у звіті.' },
+    { id:'engine_conduct_receipt', name:'Рух: прихід', cat:'Engine', handler:'K2Engine.conduct_receipt', desc:'Записує прибуткові рухи та залишки по партіях.' },
+    { id:'engine_conduct_write_off', name:'Рух: списання', cat:'Engine', handler:'K2Engine.conduct_write_off', desc:'Підбирає партії FIFO/LIFO, зменшує залишки.' },
+    { id:'engine_cancel_receipt', name:'Скасування приходу', cat:'Engine', handler:'K2Engine.cancel_receipt' },
+    { id:'engine_cancel_write_off', name:'Скасування списання', cat:'Engine', handler:'K2Engine.cancel_write_off' },
+    { id:'engine_save_document', name:'Збереження заголовка', cat:'Engine', handler:'K2Engine.save_document', desc:'Upsert заголовка документа в k2docs.' },
+    { id:'engine_save_relation', name:"Зв'язок документів", cat:'Engine', handler:'K2Engine.save_document_relation', desc:'Реєстрація зв\'язку дочірній ↔ батьківський.' },
+    { id:'engine_get_nomenclature', name:'Дані номенклатури', cat:'Engine', handler:'K2Engine.get_nomenclature_data', desc:'Дані номенклатури для вибору у гриді.' },
+  ],
+  chains: [
+    { id:'document_posting', name:'Проведення документа', trigger:'POST /k2wms/save_and_post_a_document', steps:[
+      {n:1, name:'Читання даних запроса', desc:"value_fields, parentID, doc_id, ім'я форми."},
+      {n:2, name:'Завантаження рядків', desc:'Активні рядки k2doc_rows по doc_id.'},
+      {n:3, name:'Розгалуження по рядках', cond:'rows_count == 0', desc:'Немає рядків → провести тільки заголовок.'},
+      {n:4, name:'Напрямок руху товару', cond:'inventory_changes: "+" або "−"', desc:'«+» — оприбуткування; «−» — списання.'},
+      {n:5, name:'Перевірка наявності', cond:'sum_goods < quantity', desc:'Якщо недостатньо — rollback + помилка.'},
+      {n:6, name:'Підбір партій FIFO/LIFO', desc:'ASC (FIFO) або DESC (LIFO) по даті документа.'},
+      {n:7, name:'Запис рухів та залишків', desc:'Пакетна вставка k2goods_move + k2remainder_by_parties.'},
+      {n:8, name:'Фіналізація заголовка', desc:'document_status=1, doc_sum, active=1.'},
+      {n:9, name:'Оновлення форми', desc:'K2Form.update_form — синхронізація інтерфейсу.'},
+    ]},
+    { id:'document_unposting', name:'Зняття з проведення', trigger:'POST /k2wms/remove-from-execute', steps:[
+      {n:1, name:'Пошук рухів документа'},
+      {n:2, name:'Відновлення залишків по партіях'},
+      {n:3, name:'Відновлення залишків по позиціях'},
+      {n:4, name:'Деактивація рухів'},
+      {n:5, name:'Редирект на форму документа'},
+    ]},
+    { id:'create_based_on', name:'Документ на основі', trigger:'POST /k2wms/create-base', steps:[
+      {n:1, name:'Перевірка активності батька', cond:'parent_active == 0', desc:'→ writeCheck=false'},
+      {n:2, name:'Перевірка рядків батька', cond:'rows_count == 0', desc:'→ помилка "Відсутні рядки"'},
+      {n:3, name:'Перевірка дублювання', cond:'base_create_exists == true', desc:'→ isCreateOnBase=false'},
+      {n:4, name:'Створення дочірнього документа', desc:"Копіювання рядків, прив'язка parent_doc_id."},
+    ]},
+    { id:'qr_write_off', name:'Списання по QR', trigger:'POST /k2wms/create-write-off', steps:[
+      {n:1, name:'Валідація items', cond:'items.length == 0', desc:'→ HTTP 400'},
+      {n:2, name:'Створення документа списання'},
+      {n:3, name:'Проведення через engine_conduct_write_off'},
+    ]},
+    { id:'inventory_variance', name:'Відхилення інвентаризації', trigger:'POST /k2wms/calculate-variance-and-update', steps:[
+      {n:1, name:'Завантаження рядків інвентаризації'},
+      {n:2, name:'Розрахунок відхилення', desc:'variance = round(total_quantity − quantity_accounting)'},
+      {n:3, name:'Розрахунок фактичної суми', desc:'actual_amount = round(quantity_accounting × price, 2)'},
+      {n:4, name:'Збереження результатів'},
+    ]},
+    { id:'pubsub_import', name:'Імпорт залишків pub/sub', trigger:'POST /k2wms/update-pub-sub-remainder', steps:[
+      {n:1, name:'Отримання нових записів'},
+      {n:2, name:'Видалення застарілих (old → DELETE)'},
+      {n:3, name:'Зниження стабільних (stable → old)'},
+      {n:4, name:'Активація нових (new → stable)'},
+    ]},
+    { id:'row_calculation', name:'Автозаповнення рядка', trigger:'event: calculate_invoice', steps:[
+      {n:1, name:'Отримання даних номенклатури', desc:'Ціна, од.виміру, ПДВ зі справочника.'},
+      {n:2, name:'Розрахунок сум', desc:'sum_vat = round(sum × vat_value/100, 2); sum_with_vat = sum + sum_vat'},
+      {n:3, name:'Розрахунок залишку', desc:'Залишок по партіях для номенклатури та складу.'},
+      {n:4, name:'Особлива логіка переміщень', cond:'formName == k2doc_rows_internal', desc:"Розв'язання nomenclature_id з remainder_by_parties_id."},
+    ]},
+    { id:'initial_balance', name:'Введення залишків', trigger:'event: on_execute_document', steps:[
+      {n:1, name:'Перевірка типу документа', cond:'type_doc_id != INITIAL_BALANCE', desc:'→ зупинити обробку.'},
+      {n:2, name:'Перевірка статусу (для зняття)', cond:'document_status != 1', desc:'→ помилка "Документ не проведений"'},
+      {n:3, name:'Оновлення залишків'},
+      {n:4, name:'Зміна document_status'},
+    ]},
+  ],
+  rules: [
+    { id:'price_qty_validation', name:'Ціна та кількість', sev:'blocking', cond:'price < 0 OR quantity <= 0', action:'Блокувати збереження/проведення.', msg:'Неверная цена или количество!' },
+    { id:'stock_availability', name:'Залишок при списанні', sev:'blocking', cond:'inventory_changes == "-" AND quantity > stock_total', action:'Відхилити операцію.', msg:'На складі недостатня кількість товару!' },
+    { id:'fifo_lifo', name:'Метод FIFO/LIFO', sev:'info', cond:'write_off_type == "FIFO" OR "write_off" in document_name', action:'Сортувати партії ASC (FIFO) або DESC (LIFO).' },
+    { id:'no_delete_posted', name:'Заборона видалення проведеного', sev:'blocking', cond:'document_status == 1', action:'Заборонити видалення.', msg:'Зніміть документ з проведення перед його видаленням!' },
+    { id:'vat_calc', name:'Розрахунок ПДВ', sev:'info', cond:'vat_value > 0', action:'sum_vat = round(sum × vat_value/100, 2)' },
+    { id:'zero_price', name:'Нульова ціна', sev:'info', cond:'price == 0 OR price == null', action:'sum = sum_vat = sum_with_vat = 0' },
+    { id:'default_unit', name:'Одиниця виміру за замовчуванням', sev:'info', cond:'measurement_unit_id == null', action:"measurement_unit_id = '1' (Шт)" },
+    { id:'default_qty', name:'Кількість за замовчуванням', sev:'info', cond:'quantity == null', action:'quantity = 1' },
+    { id:'empty_items', name:'Пустий список QR-списання', sev:'blocking', cond:'items.length == 0', action:'HTTP 400 "Items are required"' },
+    { id:'parent_active', name:'Активність батьківського документа', sev:'blocking', cond:'parent_active == 0', action:'writeCheck = false' },
+    { id:'rows_required', name:'Рядки для створення на основі', sev:'blocking', cond:'rows_count == 0', action:'Помилка "Відсутні рядки документа"' },
+    { id:'no_duplicate_base', name:'Захист від дублювання на основі', sev:'blocking', cond:'base_create_exists == true', action:'isCreateOnBase = false' },
+    { id:'unpost_check', name:'Зняття тільки проведеного', sev:'blocking', cond:'document_status != 1', action:"Помилка: 'Документ не проведений, знімати нічого'" },
+    { id:'post_status_1', name:'Проведення → статус 1', sev:'info', cond:"operation == 'post'", action:'document_status = 1' },
+    { id:'save_status_0', name:'Збереження без рухів → статус 0', sev:'info', cond:"operation == 'save_without_residues'", action:'document_status = 0' },
+    { id:'initial_balance_type', name:'Тип для введення залишків', sev:'blocking', cond:'type_doc_id != INITIAL_BALANCE', action:'Зупинити обробку.' },
+    { id:'pubsub_rotation', name:'Ротація статусів pub/sub', sev:'info', cond:'new_entries.length > 0', action:'DELETE old → stable→old → new→stable' },
+    { id:'inventory_formula', name:'Формула відхилення інвентаризації', sev:'info', cond:'total_quantity != null', action:'variance = round(total_qty − qty_acc); actual_amount = round(qty_acc × price, 2)' },
+    { id:'measurement_unit_barcode', name:'Штрихкод по одиниці виміру', sev:'info', cond:"measurement_unit_id IN ('1','2','9')", action:'bar_code_quantity = scanned_count / int(quantity)' },
+    { id:'single_nomenclature', name:'Одиночний вибір номенклатури', sev:'info', cond:'nomenclature != null AND nomenclature is not list', action:'Emit k2nomenclature_choice_element.' },
+  ],
+  dependencies: [
+    { sys:'k2docs', desc:'Базовий реєстр документів (doc_id, doc_number, doc_date, document_status).' },
+    { sys:'k2handbook', desc:'Довідники номенклатури, складів, одиниць виміру, контрагентів.' },
+    { sys:'k2remainder_by_parties', desc:'Таблиця залишків по партіях (FIFO/LIFO).' },
+    { sys:'k2goods_move', desc:'Таблиця рухів товарів.' },
+    { sys:'k2flow', desc:'Підсистема візуальних схем процесів.' },
+    { sys:'socketio', desc:'Події перезавантаження гридів в інтерфейсі.' },
+    { sys:'pub_sub_bus', desc:'Зовнішня шина для імпорту залишків.' },
+  ]
+};
+
+// ── MINDMAP CONFIG ────────────────────────────────────────────────────────────
+const CAT_COLORS = {
+  'Документи':  '#d97706',
+  'API':        '#0369a1',
+  'UI':         '#15803d',
+  'Хуки':       '#c2410c',
+  'Події':      '#6d28d9',
+  'Рушій':      '#0891b2',
+  'Процеси':    '#be123c',
+  'Правила':    '#7c3aed',
+};
+
+// Light fills for node cards (tinted white)
+const CAT_BG = {
+  'Документи':  '#fffbeb',
+  'API':        '#e0f2fe',
+  'UI':         '#dcfce7',
+  'Хуки':       '#ffedd5',
+  'Події':      '#ede9fe',
+  'Рушій':      '#cffafe',
+  'Процеси':    '#ffe4e6',
+  'Правила':    '#f3e8ff',
+};
+
+const NODES = [
+  { id:'center', label:'WMS\nСклад', icon:'🏭', isCenter:true },
+  { id:'docs',   label:'Документи\n18 типів',   icon:'📄', cat:'Документи', angle:  0,  r:175 },
+  { id:'api',    label:'API\n19 ендпоінтів',    icon:'⚡', cat:'API',       angle: 42,  r:175 },
+  { id:'ui',     label:'UI\n5 сторінок',        icon:'🖥️', cat:'UI',        angle: 83,  r:175 },
+  { id:'hooks',  label:'Хуки\n6 хуків',         icon:'🔗', cat:'Хуки',      angle:131,  r:175 },
+  { id:'events', label:'Події\n7 подій',         icon:'📡', cat:'Події',     angle:180,  r:175 },
+  { id:'engine', label:'Рушій\n7 функцій',       icon:'⚙️', cat:'Рушій',     angle:228,  r:175 },
+  { id:'chains', label:'Процеси\n8 ланцюгів',   icon:'🔄', cat:'Процеси',   angle:276,  r:175 },
+  { id:'rules',  label:'Правила\n20 правил',     icon:'📋', cat:'Правила',   angle:320,  r:175 },
+];
+
+// ── SVG RENDERER ──────────────────────────────────────────────────────────────
+function toRad(deg) { return deg * Math.PI / 180; }
+
+function drawMindmap() {
+  const svg = document.getElementById('mindmap-svg');
+  const W = svg.parentElement.clientWidth || 900;
+  const H = svg.parentElement.clientHeight || 700;
+  const cx = W / 2, cy = H / 2;
+
+  svg.innerHTML = '';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+
+  const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+  defs.innerHTML = `
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.12)"/>
+    </filter>
+    <filter id="center-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="rgba(217,119,6,0.25)"/>
+    </filter>
+  `;
+  svg.appendChild(defs);
+
+  const edgeGroup = document.createElementNS('http://www.w3.org/2000/svg','g');
+  const nodeGroup = document.createElementNS('http://www.w3.org/2000/svg','g');
+  svg.appendChild(edgeGroup);
+  svg.appendChild(nodeGroup);
+
+  // Card dimensions: icon (18px) + gap (4px) + line1 (11px) + line2 (11px) = 44px content
+  // total card height = 64, width = 108
+  const W_CARD = 108, H_CARD = 68, RX = 10;
+
+  NODES.slice(1).forEach(n => {
+    const rad = toRad(n.angle);
+    const nx = cx + n.r * Math.cos(rad);
+    const ny = cy + n.r * Math.sin(rad);
+    n._x = nx; n._y = ny;
+    const color  = CAT_COLORS[n.cat] || '#64748b';
+    const bgFill = CAT_BG[n.cat]    || '#f8fafc';
+
+    // Curved edge
+    const midX = (cx + nx) / 2;
+    const midY = (cy + ny) / 2 - 25;
+    const pathEl = document.createElementNS('http://www.w3.org/2000/svg','path');
+    pathEl.setAttribute('d', `M ${cx} ${cy} Q ${midX} ${midY} ${nx} ${ny}`);
+    pathEl.setAttribute('stroke', color);
+    pathEl.setAttribute('stroke-width', '1.8');
+    pathEl.setAttribute('fill', 'none');
+    pathEl.setAttribute('opacity', '0.35');
+    edgeGroup.appendChild(pathEl);
+
+    // Node group
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform', `translate(${nx},${ny})`);
+    g.style.cursor = 'pointer';
+
+    // Card background
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x', -W_CARD/2);
+    rect.setAttribute('y', -H_CARD/2);
+    rect.setAttribute('width', W_CARD);
+    rect.setAttribute('height', H_CARD);
+    rect.setAttribute('rx', RX);
+    rect.setAttribute('fill', bgFill);
+    rect.setAttribute('stroke', color);
+    rect.setAttribute('stroke-width', '1.5');
+    rect.setAttribute('filter', 'url(#card-shadow)');
+
+    // Top color bar
+    const bar = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    bar.setAttribute('x', -W_CARD/2);
+    bar.setAttribute('y', -H_CARD/2);
+    bar.setAttribute('width', W_CARD);
+    bar.setAttribute('height', 5);
+    bar.setAttribute('rx', RX);
+    bar.setAttribute('fill', color);
+
+    // Bottom bar radius fix (cover bottom rounded corners of top bar)
+    const barFix = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    barFix.setAttribute('x', -W_CARD/2);
+    barFix.setAttribute('y', -H_CARD/2 + 2);
+    barFix.setAttribute('width', W_CARD);
+    barFix.setAttribute('height', 3);
+    barFix.setAttribute('fill', color);
+
+    // ── Layout: 3 rows centered in the card below the bar ──
+    // Available vertical space: H_CARD/2 - 5 (bar) to H_CARD/2
+    // = 34 - 5 = 29 top padding, 34 bottom padding — use center of remaining area
+    // Center of content area: y_top = -H_CARD/2 + 5, y_bot = H_CARD/2
+    // center_y = (-H_CARD/2 + 5 + H_CARD/2) / 2 = 5/2 = 2.5 from center of whole card → shift down by (5/2) = 2.5
+    // icon at contentMid - 16, line1 at contentMid + 4, line2 at contentMid + 16
+    const contentMid = 3; // slight downshift from absolute center to account for bar
+
+    // Icon
+    const iconEl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    iconEl.setAttribute('text-anchor', 'middle');
+    iconEl.setAttribute('dominant-baseline', 'middle');
+    iconEl.setAttribute('y', String(contentMid - 18));
+    iconEl.setAttribute('font-size', '18');
+    iconEl.setAttribute('font-family', 'Apple Color Emoji, Segoe UI Emoji, sans-serif');
+    iconEl.textContent = n.icon;
+
+    // Label line 1
+    const lines = n.label.split('\n');
+    const lbl1 = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl1.setAttribute('text-anchor', 'middle');
+    lbl1.setAttribute('dominant-baseline', 'middle');
+    lbl1.setAttribute('y', String(contentMid + 5));
+    lbl1.setAttribute('fill', '#0f172a');
+    lbl1.setAttribute('font-size', '10.5');
+    lbl1.setAttribute('font-family', 'Inter, system-ui, sans-serif');
+    lbl1.setAttribute('font-weight', '700');
+    lbl1.setAttribute('letter-spacing', '0.01em');
+    lbl1.textContent = lines[0] || '';
+
+    // Label line 2
+    const lbl2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl2.setAttribute('text-anchor', 'middle');
+    lbl2.setAttribute('dominant-baseline', 'middle');
+    lbl2.setAttribute('y', String(contentMid + 19));
+    lbl2.setAttribute('fill', color);
+    lbl2.setAttribute('font-size', '9.5');
+    lbl2.setAttribute('font-family', 'Inter, system-ui, sans-serif');
+    lbl2.setAttribute('font-weight', '600');
+    lbl2.textContent = lines[1] || '';
+
+    g.appendChild(rect);
+    g.appendChild(bar);
+    g.appendChild(barFix);
+    g.appendChild(iconEl);
+    g.appendChild(lbl1);
+    g.appendChild(lbl2);
+
+    // Hover
+    g.addEventListener('mouseenter', () => {
+      rect.setAttribute('fill', '#ffffff');
+      rect.setAttribute('stroke-width', '2');
+    });
+    g.addEventListener('mouseleave', () => {
+      rect.setAttribute('fill', bgFill);
+      rect.setAttribute('stroke-width', '1.5');
+    });
+    g.addEventListener('dblclick', () => openDialog(n.id));
+
+    nodeGroup.appendChild(g);
+  });
+
+  // ── Center node ──
+  const cg = document.createElementNS('http://www.w3.org/2000/svg','g');
+  cg.setAttribute('transform', `translate(${cx},${cy})`);
+
+  const halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  halo.setAttribute('r', '52'); halo.setAttribute('fill', '#fffbeb');
+  halo.setAttribute('stroke', '#d97706'); halo.setAttribute('stroke-width', '2');
+  halo.setAttribute('filter', 'url(#center-shadow)');
+
+  const ring2 = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  ring2.setAttribute('r', '42'); ring2.setAttribute('fill', 'none');
+  ring2.setAttribute('stroke', '#fcd34d'); ring2.setAttribute('stroke-width', '1'); ring2.setAttribute('stroke-dasharray', '3 3');
+
+  const ci = document.createElementNS('http://www.w3.org/2000/svg','text');
+  ci.setAttribute('text-anchor', 'middle');
+  ci.setAttribute('dominant-baseline', 'middle');
+  ci.setAttribute('y', '-10');
+  ci.setAttribute('font-size', '22');
+  ci.setAttribute('font-family', 'Apple Color Emoji, Segoe UI Emoji, sans-serif');
+  ci.textContent = '🏭';
+
+  const ct1 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  ct1.setAttribute('text-anchor', 'middle');
+  ct1.setAttribute('dominant-baseline', 'middle');
+  ct1.setAttribute('y', '14');
+  ct1.setAttribute('fill', '#92400e');
+  ct1.setAttribute('font-size', '13');
+  ct1.setAttribute('font-weight', '800');
+  ct1.setAttribute('font-family', 'Inter, system-ui, sans-serif');
+  ct1.setAttribute('letter-spacing', '0.05em');
+  ct1.textContent = 'WMS';
+
+  const ct2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  ct2.setAttribute('text-anchor', 'middle');
+  ct2.setAttribute('dominant-baseline', 'middle');
+  ct2.setAttribute('y', '30');
+  ct2.setAttribute('fill', '#92400e');
+  ct2.setAttribute('font-size', '8.5');
+  ct2.setAttribute('font-family', 'JetBrains Mono, Courier New, monospace');
+  ct2.setAttribute('opacity', '0.7');
+  ct2.textContent = 'k2wms';
+
+  cg.appendChild(halo);
+  cg.appendChild(ring2);
+  cg.appendChild(ci);
+  cg.appendChild(ct1);
+  cg.appendChild(ct2);
+  nodeGroup.appendChild(cg);
+}
+
+// ── RIGHT PANEL ───────────────────────────────────────────────────────────────
+function populateRightPanel() {
+  const catCounts = {
+    'Документи': ACTIVE.document_types.length,
+    'API':       ACTIVE.functions.filter(f=>f.cat==='API').length,
+    'UI':        ACTIVE.functions.filter(f=>f.cat==='UI').length,
+    'Хуки':      ACTIVE.functions.filter(f=>f.cat==='Hook').length,
+    'події':     ACTIVE.functions.filter(f=>f.cat==='Event').length,
+    'Рушій':     ACTIVE.functions.filter(f=>f.cat==='Engine').length,
+    'Процеси':   ACTIVE.chains.length,
+    'Правила':   ACTIVE.rules.length,
+  };
+  const legend = document.getElementById('legend');
+  legend.innerHTML = '';
+  const nodeIdMap = { 'Документи':'docs','API':'api','UI':'ui','Хуки':'hooks','події':'events','Рушій':'engine','Процеси':'chains','Правила':'rules' };
+  Object.entries(catCounts).forEach(([cat,cnt]) => {
+    if (cnt === 0) return;
+    const el = document.createElement('div');
+    el.className = 'legend-item';
+    el.innerHTML = `<div class="legend-swatch" style="background:${CAT_COLORS[cat]||'#64748b'}"></div><span class="legend-label">${cat}</span><span class="legend-cnt">${cnt}</span>`;
+    const nid = nodeIdMap[cat] || cat.toLowerCase();
+    el.onclick = () => openDialog(nid);
+    legend.appendChild(el);
+  });
+
+  document.getElementById('dep-list').innerHTML = ACTIVE.dependencies.map(d =>
+    `<div class="deps-item">${d.sys}</div>`
+  ).join('') || '<div style="color:var(--text-muted);font-size:10px">—</div>';
+
+  document.getElementById('h-funcs').textContent  = ACTIVE.functions.length;
+  document.getElementById('h-rules').textContent  = ACTIVE.rules.length;
+  document.getElementById('h-chains').textContent = ACTIVE.chains.length;
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────────────────
+function doSearch(q) {
+  const res = document.getElementById('search-results');
+  if (!q || q.length < 2) { res.innerHTML = ''; return; }
+  const ql = q.toLowerCase();
+  const hits = [
+    ...ACTIVE.functions.filter(f => f.name.toLowerCase().includes(ql) || (f.endpoint||'').includes(ql)),
+    ...ACTIVE.rules.filter(r => r.name.toLowerCase().includes(ql)),
+    ...ACTIVE.chains.filter(c => c.name.toLowerCase().includes(ql)),
+  ].slice(0, 8);
+  res.innerHTML = hits.map(h => `<div class="search-result" onclick="openDialogItem('${h.cat||'chain'}','${h.id}')">${h.name}</div>`).join('')
+    || '<div style="color:var(--text-muted);font-size:10px;padding:4px 0">Нічого не знайдено</div>';
+}
+
+function openDialogItem(cat, id) {
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-results').innerHTML = '';
+  const m = { API:'api', UI:'ui', Hook:'hooks', Event:'events', Engine:'engine', chain:'chains' };
+  openDialog(m[cat] || 'api', id);
+}
+
+// ── DIALOG ────────────────────────────────────────────────────────────────────
+let DS = { nodeId: null, tab: 0, listIndex: 0 };
+
+function invChip(inv) {
+  if (inv==='+')   return '<span class="tag-chip chip-plus">+ прихід</span>';
+  if (inv==='-')   return '<span class="tag-chip chip-minus">− списання</span>';
+  if (inv==='+/-') return '<span class="tag-chip chip-both">± рух</span>';
+  return '<span class="tag-chip chip-none">— без руху</span>';
+}
+function invClass(inv) {
+  if (inv==='+') return 'chip-plus'; if (inv==='-') return 'chip-minus';
+  if (inv==='+/-') return 'chip-both'; return 'chip-none';
+}
+
+const DIALOG_CONFIGS = {
+  docs: {
+    icon:'📄', title:'Типи документів', subtitle:'document_types',
+    tabs:['Огляд','Деталі'],
+    listFn: () => WMS_DATA.document_types.map(d => ({ label:d.name, badge:d.inv||'—', badgeClass:invClass(d.inv) })),
+    contentFn: (idx, tab) => {
+      const d = WMS_DATA.document_types[idx]; if (!d) return '';
+      if (tab===0) return `
+        <div class="field-row"><div class="field-label">ID</div><div class="field-val mono">${d.id}</div></div>
+        <div class="field-row"><div class="field-label">Назва</div><div class="field-val">${d.name}</div></div>
+        <div class="field-row"><div class="field-label">Маршрут</div><div class="field-val mono">${d.route}</div></div>
+        <div class="field-row"><div class="field-label">Рух товару</div><div class="field-val">${invChip(d.inv)}</div></div>
+        ${d.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${d.desc}</div></div>`:''}`;
+      return `<div style="color:var(--text-muted);font-size:11px">doc_config_key: <span style="color:var(--teal);font-family:var(--mono)">${d.id}</span></div>`;
+    }
+  },
+  api: {
+    icon:'⚡', title:'API Ендпоінти', subtitle:'functions / category: API',
+    tabs:['Огляд','Параметри'],
+    listFn: () => WMS_DATA.functions.filter(f=>f.cat==='API').map(f=>({ label:f.name, badge:f.type||'', badgeClass:'chip-api' })),
+    contentFn: (idx, tab) => {
+      const items = WMS_DATA.functions.filter(f=>f.cat==='API'); const f=items[idx]; if(!f) return '';
+      if(tab===0) return `
+        <div class="field-row"><div class="field-label">Метод</div><div class="field-val"><span class="tag-chip chip-api">${f.type}</span></div></div>
+        <div class="field-row"><div class="field-label">Endpoint</div><div class="field-val mono">${f.endpoint||'—'}</div></div>
+        <div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler||'—'}</div></div>
+        ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+      const ins=(f.inputs||[]).map(i=>`<div class="io-row"><span class="io-name">${i.name}</span>: <span class="io-type">${i.type}</span>${i.req?'<span class="io-req"> *</span>':''}</div>`).join('')||'<div style="color:var(--text-muted);font-size:10px">—</div>';
+      const outs=(f.outputs||[]).map(o=>`<div class="io-row"><span class="io-name">${o.name}</span>: <span class="io-type">${o.type}</span></div>`).join('')||'<div style="color:var(--text-muted);font-size:10px">—</div>';
+      return `<div class="section-divider">Inputs</div>${ins}<div class="section-divider">Outputs</div>${outs}`;
+    }
+  },
+  ui: {
+    icon:'🖥️', title:'UI Сторінки', subtitle:'functions / category: UI',
+    tabs:['Огляд'],
+    listFn: () => WMS_DATA.functions.filter(f=>f.cat==='UI').map(f=>({ label:f.name, badge:'GET', badgeClass:'chip-ui' })),
+    contentFn: (idx) => {
+      const items=WMS_DATA.functions.filter(f=>f.cat==='UI'); const f=items[idx]; if(!f) return '';
+      return `<div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler}</div></div>
+        <div class="field-row"><div class="field-label">Маршрути</div><div class="field-val mono" style="font-size:9px">${(f.routes||[f.endpoint]).join('<br>')}</div></div>
+        ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+    }
+  },
+  hooks: {
+    icon:'🔗', title:'Lifecycle Хуки', subtitle:'functions / category: Hook',
+    tabs:['Огляд'],
+    listFn: () => WMS_DATA.functions.filter(f=>f.cat==='Hook').map(f=>({ label:f.name, badge:'hook', badgeClass:'chip-hook' })),
+    contentFn: (idx) => {
+      const items=WMS_DATA.functions.filter(f=>f.cat==='Hook'); const f=items[idx]; if(!f) return '';
+      return `<div class="field-row"><div class="field-label">Подія</div><div class="field-val mono">${f.event}</div></div>
+        <div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler}</div></div>
+        ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+    }
+  },
+  events: {
+    icon:'📡', title:'Обробники подій', subtitle:'functions / category: Event',
+    tabs:['Огляд'],
+    listFn: () => WMS_DATA.functions.filter(f=>f.cat==='Event').map(f=>({ label:f.name, badge:'ev', badgeClass:'chip-event' })),
+    contentFn: (idx) => {
+      const items=WMS_DATA.functions.filter(f=>f.cat==='Event'); const f=items[idx]; if(!f) return '';
+      return `<div class="field-row"><div class="field-label">Подія</div><div class="field-val mono">${f.event}</div></div>
+        <div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler}</div></div>
+        ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+    }
+  },
+  engine: {
+    icon:'⚙️', title:'Рушій (Engine)', subtitle:'functions / category: Engine',
+    tabs:['Огляд'],
+    listFn: () => WMS_DATA.functions.filter(f=>f.cat==='Engine').map(f=>({ label:f.name, badge:'eng', badgeClass:'chip-engine' })),
+    contentFn: (idx) => {
+      const items=WMS_DATA.functions.filter(f=>f.cat==='Engine'); const f=items[idx]; if(!f) return '';
+      return `<div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler}</div></div>
+        ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+    }
+  },
+  chains: {
+    icon:'🔄', title:'Технічні процеси', subtitle:'technical_chains',
+    tabs:['Кроки','Тригер'],
+    listFn: () => WMS_DATA.chains.map(c=>({ label:c.name, badge:`${c.steps.length}кр`, badgeClass:'chip-api' })),
+    contentFn: (idx, tab) => {
+      const c=WMS_DATA.chains[idx]; if(!c) return '';
+      if(tab===0) return c.steps.map(s=>`
+        <div class="step-card">
+          <div class="step-num">КРОК ${s.n}</div>
+          <div class="step-name">${s.name}</div>
+          ${s.desc?`<div class="step-desc">${s.desc}</div>`:''}
+          ${s.cond?`<div class="step-cond">if: ${s.cond}</div>`:''}
+        </div>`).join('');
+      return `<div class="field-row"><div class="field-label">Тригер</div><div class="field-val mono">${c.trigger}</div></div>
+        <div class="field-row"><div class="field-label">Кроків</div><div class="field-val">${c.steps.length}</div></div>
+        <div class="field-row"><div class="field-label">При помилці</div><div class="field-val info">rollback_transaction</div></div>`;
+    }
+  },
+  rules: {
+    icon:'📋', title:'Бізнес-правила', subtitle:'business_rules',
+    tabs:['Огляд','Всі блокуючі'],
+    listFn: () => WMS_DATA.rules.map(r=>({ label:r.name, badge:r.sev==='blocking'?'!':'i', badgeClass:r.sev==='blocking'?'chip-minus':'chip-plus' })),
+    contentFn: (idx, tab) => {
+      if(tab===1) return WMS_DATA.rules.filter(r=>r.sev==='blocking').map(r=>`
+        <div class="step-card">
+          <div class="step-name">${r.name}</div>
+          <div class="step-cond">${r.cond}</div>
+          ${r.msg?`<div class="field-val warn" style="margin-top:5px">⚠ ${r.msg}</div>`:''}
+        </div>`).join('');
+      const r=WMS_DATA.rules[idx]; if(!r) return '';
+      return `<div class="field-row"><div class="field-label">Серйозність</div><div class="field-val"><span class="severity-badge ${r.sev==='blocking'?'sev-blocking':'sev-info'}">${r.sev==='blocking'?'🔒 BLOCKING':'ℹ INFO'}</span></div></div>
+        <div class="field-row"><div class="field-label">Умова</div><div class="field-val mono">${r.cond}</div></div>
+        <div class="field-row"><div class="field-label">Дія</div><div class="field-val">${r.action}</div></div>
+        ${r.msg?`<div class="field-row"><div class="field-label">Повідомлення</div><div class="field-val warn">${r.msg}</div></div>`:''}`;
+    }
+  },
+};
+
+function openDialog(nodeId, preSelectId) {
+  const config = DIALOG_CONFIGS[nodeId]; if (!config) return;
+  DS = { nodeId, tab:0, listIndex:0 };
+  document.getElementById('dlg-icon').textContent = config.icon;
+  document.getElementById('dlg-title').textContent = config.title;
+  document.getElementById('dlg-subtitle').textContent = config.subtitle;
+  document.getElementById('dlg-tabs').innerHTML = config.tabs.map((t,i)=>
+    `<div class="dlg-tab ${i===0?'active':''}" onclick="switchTab(${i})">${t}</div>`).join('');
+  const items = config.listFn();
+  document.getElementById('dlg-list').innerHTML = items.map((item,i)=>`
+    <div class="dlg-list-item ${i===0?'active':''}" onclick="selectListItem(${i})">
+      <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.label}</span>
+      <span class="li-badge tag-chip ${item.badgeClass}">${item.badge}</span>
+    </div>`).join('');
+  renderDialogContent();
+  if (preSelectId) {
+    const idx = items.findIndex(it=>it.label.toLowerCase().includes(preSelectId.toLowerCase()));
+    if (idx>=0) selectListItem(idx);
+  }
+  document.getElementById('dialog-overlay').classList.add('open');
+}
+
+function switchTab(i) {
+  DS.tab=i;
+  document.querySelectorAll('.dlg-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  renderDialogContent();
+}
+function selectListItem(i) {
+  DS.listIndex=i;
+  document.querySelectorAll('.dlg-list-item').forEach((el,j)=>el.classList.toggle('active',j===i));
+  renderDialogContent();
+}
+function renderDialogContent() {
+  document.getElementById('dlg-content').innerHTML = DIALOG_CONFIGS[DS.nodeId].contentFn(DS.listIndex, DS.tab);
+}
+function closeDialog() { document.getElementById('dialog-overlay').classList.remove('open'); }
+function handleOverlayClick(e) { if(e.target===document.getElementById('dialog-overlay')) closeDialog(); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDialog(); });
+
+// ── YAML PARSER (js-yaml via CDN, loaded async) ───────────────────────────────
+let jsyaml = null;
+(function loadJsYaml() {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js';
+  s.onload = () => { jsyaml = window.jsyaml; };
+  document.head.appendChild(s);
+})();
+
+// ── ACTIVE MODULE DATA (pointer to current loaded module) ─────────────────────
+let ACTIVE = WMS_DATA;   // starts with built-in WMS
+
+// ── PARSE unified YAML → internal format ─────────────────────────────────────
+function parseUnifiedYaml(raw) {
+  if (!jsyaml) { showToast('❌ YAML-парсер ще не завантажений, спробуйте ще раз.', 'error'); return null; }
+  let d;
+  try { d = jsyaml.load(raw); } catch(e) { showToast('❌ Помилка YAML: ' + e.message, 'error'); return null; }
+  if (!d || !d.metadata) { showToast('❌ Файл не відповідає уніфікованому формату (відсутній розділ metadata).', 'error'); return null; }
+
+  const meta = d.metadata;
+  const result = {
+    meta: {
+      module:    meta.module || '?',
+      full:      meta.module_full_name || meta.module || '?',
+      key:       meta.module_key || meta.module || '?',
+      generated: meta.generated_at || ''
+    },
+    document_types: [],
+    functions:      [],
+    chains:         [],
+    rules:          [],
+    dependencies:   []
+  };
+
+  // ── document_types ──
+  (d.document_types || []).forEach(dt => {
+    result.document_types.push({
+      id:   dt.id   || '',
+      name: dt.name || dt.id || '',
+      route: dt.route || '',
+      inv:  dt.inv  || null,
+      desc: dt.desc || dt.description || ''
+    });
+  });
+
+  // ── handbooks → also as pseudo-documents with no inv ──
+  (d.handbooks || []).forEach(hb => {
+    result.document_types.push({
+      id:    hb.id   || '',
+      name:  hb.name || hb.id || '',
+      route: hb.route || '',
+      inv:   null,
+      desc:  hb.desc || hb.description || '',
+      isHandbook: true
+    });
+  });
+
+  // ── functions ──
+  (d.functions || []).forEach(fn => {
+    result.functions.push({
+      id:       fn.id   || fn.name || '',
+      name:     fn.name || fn.id   || '',
+      cat:      fn.cat  || (fn.type === 'event_handler' ? 'Event'
+                         : fn.type === 'socketio_handler' ? 'Engine'
+                         : fn.method === 'GET' ? 'UI' : 'API'),
+      type:     fn.type || fn.method || '',
+      endpoint: fn.endpoint || fn.path || '',
+      handler:  fn.handler  || '',
+      desc:     fn.desc || fn.description || '',
+      event:    fn.event || '',
+      inputs:   (fn.inputs  || []).map(i => typeof i === 'string'
+                  ? { name: i, type: 'any', req: false }
+                  : { name: i.name||'', type: i.type||'any', req: !!i.req }),
+      outputs:  (fn.outputs || []).map(o => typeof o === 'string'
+                  ? { name: o, type: 'any' }
+                  : { name: o.name||'', type: o.type||'any' })
+    });
+  });
+
+  // ── technical_chains ──
+  (d.technical_chains || d.chains || []).forEach(c => {
+    const steps = (c.tasks || c.steps || []).map(t => ({
+      n:    t.step || t.n || 0,
+      name: t.name || '',
+      desc: t.desc || t.description || '',
+      cond: t.cond || t.condition   || ''
+    }));
+    result.chains.push({
+      id:      c.id   || '',
+      name:    c.name || '',
+      trigger: c.trigger || '',
+      steps
+    });
+  });
+
+  // ── business_rules (flat or grouped) ──
+  const pushRule = r => result.rules.push({
+    id:     r.id     || '',
+    name:   r.name   || '',
+    sev:    r.sev    || r.severity || 'info',
+    cond:   r.cond   || r.condition || '',
+    action: r.action || '',
+    msg:    r.msg    || (Array.isArray(r.error_message)   ? r.error_message[0]
+                       : r.error_message)
+                    || r.warning_message || ''
+  });
+  if (d.business_rules) {
+    d.business_rules.forEach(r => r.rules ? r.rules.forEach(pushRule) : pushRule(r));
+  }
+  if (d.rule_groups) {
+    d.rule_groups.forEach(rg => (rg.rules||[]).forEach(pushRule));
+  }
+
+  // ── external_dependencies ──
+  (d.external_dependencies || []).forEach(dep => {
+    result.dependencies.push({ sys: dep.system || dep.sys || '', desc: dep.desc || dep.description || '' });
+  });
+
+  return result;
+}
+
+// ── TOAST notification ────────────────────────────────────────────────────────
+function showToast(msg, type='success') {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+      padding:10px 20px;border-radius:8px;font-size:12px;font-weight:600;z-index:9999;
+      box-shadow:0 4px 16px rgba(0,0,0,0.15);transition:opacity 0.3s;pointer-events:none;
+      font-family:Inter,system-ui,sans-serif;max-width:420px;text-align:center;`;
+    document.body.appendChild(t);
+  }
+  t.style.background = type === 'error' ? '#fef2f2' : '#f0fdf4';
+  t.style.color      = type === 'error' ? '#be123c'  : '#15803d';
+  t.style.border     = `1px solid ${type === 'error' ? '#fecaca' : '#bbf7d0'}`;
+  t.style.opacity    = '1';
+  t.textContent      = msg;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.opacity = '0'; }, 3500);
+}
+
+// ── REBUILD sidebar module list ───────────────────────────────────────────────
+const LOADED_MODULES = { wms: WMS_DATA };  // registry: key → parsed data
+
+function addModuleToSidebar(key, data) {
+  LOADED_MODULES[key] = data;
+  const list = document.querySelector('.sidebar-section');
+  // check if already present
+  if (document.getElementById('mod-' + key)) {
+    document.getElementById('mod-' + key).click();
+    return;
+  }
+  const colors = ['#0369a1','#15803d','#6d28d9','#be123c','#c2410c','#0891b2'];
+  const color = colors[Object.keys(LOADED_MODULES).length % colors.length];
+  const item = document.createElement('div');
+  item.className = 'module-item';
+  item.id = 'mod-' + key;
+  item.innerHTML = `<div class="mod-dot" style="background:${color}"></div>
+    <div class="mod-name">${data.meta.module}</div>
+    <div class="mod-tag">yml</div>`;
+  item.onclick = () => switchModule(key);
+  list.appendChild(item);
+  switchModule(key);
+}
+
+function switchModule(key) {
+  ACTIVE = LOADED_MODULES[key];
+  // update active class
+  document.querySelectorAll('.module-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('mod-' + key);
+  if (el) el.classList.add('active');
+  // update toolbar
+  document.getElementById('mm-title').textContent = ACTIVE.meta.full + ' — ' + ACTIVE.meta.module;
+  document.getElementById('mm-path').textContent = ACTIVE.meta.key;
+  // update stats
+  updateStats();
+  // rebuild dialogs for new module and redraw
+  buildDialogConfigs();
+  drawMindmapForModule();
+  populateRightPanel();
+}
+
+function updateStats() {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('st-docs',   ACTIVE.document_types.filter(d=>!d.isHandbook).length);
+  set('st-funcs',  ACTIVE.functions.length);
+  set('st-chains', ACTIVE.chains.length);
+  set('st-rules',  ACTIVE.rules.length);
+  set('st-deps',   ACTIVE.dependencies.length);
+}
+
+// ── DYNAMIC DIALOG CONFIGS ────────────────────────────────────────────────────
+// We keep DIALOG_CONFIGS as a live object that references ACTIVE via closures
+function buildDialogConfigs() {
+  // Patch each config's listFn and contentFn to read from ACTIVE
+  DIALOG_CONFIGS.docs.listFn = () => ACTIVE.document_types.map(d=>({
+    label: d.name, badge: d.isHandbook ? 'ref' : (d.inv||'—'),
+    badgeClass: d.isHandbook ? 'chip-engine' : invClass(d.inv)
+  }));
+  DIALOG_CONFIGS.docs.contentFn = (idx) => {
+    const d = ACTIVE.document_types[idx]; if (!d) return '';
+    return `<div class="field-row"><div class="field-label">ID</div><div class="field-val mono">${d.id}</div></div>
+      <div class="field-row"><div class="field-label">Назва</div><div class="field-val">${d.name}</div></div>
+      <div class="field-row"><div class="field-label">Маршрут</div><div class="field-val mono">${d.route||'—'}</div></div>
+      <div class="field-row"><div class="field-label">Рух товару</div><div class="field-val">${d.isHandbook?'<span class="tag-chip chip-engine">довідник</span>':invChip(d.inv)}</div></div>
+      ${d.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${d.desc}</div></div>`:''}`;
+  };
+
+  DIALOG_CONFIGS.api.listFn = () => ACTIVE.functions.filter(f=>f.cat==='API').map(f=>({ label:f.name, badge:f.type||'POST', badgeClass:'chip-api' }));
+  DIALOG_CONFIGS.api.contentFn = (idx, tab) => {
+    const items=ACTIVE.functions.filter(f=>f.cat==='API'); const f=items[idx]; if(!f) return '';
+    if(tab===0) return `<div class="field-row"><div class="field-label">Метод</div><div class="field-val"><span class="tag-chip chip-api">${f.type}</span></div></div>
+      <div class="field-row"><div class="field-label">Endpoint</div><div class="field-val mono">${f.endpoint||'—'}</div></div>
+      <div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler||'—'}</div></div>
+      ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+    const ins=(f.inputs||[]).map(i=>`<div class="io-row"><span class="io-name">${i.name}</span>: <span class="io-type">${i.type}</span>${i.req?'<span class="io-req"> *</span>':''}</div>`).join('')||'<div style="color:var(--text-muted);font-size:10px">—</div>';
+    const outs=(f.outputs||[]).map(o=>`<div class="io-row"><span class="io-name">${o.name}</span>: <span class="io-type">${o.type}</span></div>`).join('')||'<div style="color:var(--text-muted);font-size:10px">—</div>';
+    return `<div class="section-divider">Inputs</div>${ins}<div class="section-divider">Outputs</div>${outs}`;
+  };
+
+  DIALOG_CONFIGS.ui.listFn = () => ACTIVE.functions.filter(f=>f.cat==='UI').map(f=>({ label:f.name, badge:'GET', badgeClass:'chip-ui' }));
+  DIALOG_CONFIGS.ui.contentFn = (idx) => {
+    const items=ACTIVE.functions.filter(f=>f.cat==='UI'); const f=items[idx]; if(!f) return '';
+    return `<div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler||'—'}</div></div>
+      <div class="field-row"><div class="field-label">Endpoint</div><div class="field-val mono" style="font-size:9px">${f.endpoint||'—'}</div></div>
+      ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+  };
+
+  DIALOG_CONFIGS.hooks.listFn = () => ACTIVE.functions.filter(f=>f.cat==='Hook').map(f=>({ label:f.name, badge:'hook', badgeClass:'chip-hook' }));
+  DIALOG_CONFIGS.hooks.contentFn = (idx) => {
+    const items=ACTIVE.functions.filter(f=>f.cat==='Hook'); const f=items[idx]; if(!f) return '';
+    return `<div class="field-row"><div class="field-label">Подія</div><div class="field-val mono">${f.event||f.type||'—'}</div></div>
+      <div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler||'—'}</div></div>
+      ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+  };
+
+  DIALOG_CONFIGS.events.listFn = () => ACTIVE.functions.filter(f=>f.cat==='Event').map(f=>({ label:f.name, badge:'ev', badgeClass:'chip-event' }));
+  DIALOG_CONFIGS.events.contentFn = (idx) => {
+    const items=ACTIVE.functions.filter(f=>f.cat==='Event'); const f=items[idx]; if(!f) return '';
+    return `<div class="field-row"><div class="field-label">Подія</div><div class="field-val mono">${f.event||f.type||'—'}</div></div>
+      <div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler||'—'}</div></div>
+      ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+  };
+
+  DIALOG_CONFIGS.engine.listFn = () => ACTIVE.functions.filter(f=>f.cat==='Engine').map(f=>({ label:f.name, badge:'eng', badgeClass:'chip-engine' }));
+  DIALOG_CONFIGS.engine.contentFn = (idx) => {
+    const items=ACTIVE.functions.filter(f=>f.cat==='Engine'); const f=items[idx]; if(!f) return '';
+    return `<div class="field-row"><div class="field-label">Handler</div><div class="field-val mono" style="font-size:9px">${f.handler||'—'}</div></div>
+      ${f.desc?`<div class="field-row"><div class="field-label">Опис</div><div class="field-val">${f.desc}</div></div>`:''}`;
+  };
+
+  DIALOG_CONFIGS.chains.listFn = () => ACTIVE.chains.map(c=>({ label:c.name, badge:`${c.steps.length}кр`, badgeClass:'chip-api' }));
+  DIALOG_CONFIGS.chains.contentFn = (idx, tab) => {
+    const c=ACTIVE.chains[idx]; if(!c) return '';
+    if(tab===0) return c.steps.map(s=>`
+      <div class="step-card">
+        <div class="step-num">КРОК ${s.n}</div>
+        <div class="step-name">${s.name}</div>
+        ${s.desc?`<div class="step-desc">${s.desc}</div>`:''}
+        ${s.cond?`<div class="step-cond">if: ${s.cond}</div>`:''}
+      </div>`).join('');
+    return `<div class="field-row"><div class="field-label">Тригер</div><div class="field-val mono">${c.trigger||'—'}</div></div>
+      <div class="field-row"><div class="field-label">Кроків</div><div class="field-val">${c.steps.length}</div></div>
+      <div class="field-row"><div class="field-label">При помилці</div><div class="field-val info">rollback_transaction</div></div>`;
+  };
+
+  DIALOG_CONFIGS.rules.listFn = () => ACTIVE.rules.map(r=>({ label:r.name, badge:r.sev==='blocking'?'!':'i', badgeClass:r.sev==='blocking'?'chip-minus':'chip-plus' }));
+  DIALOG_CONFIGS.rules.contentFn = (idx, tab) => {
+    if(tab===1) return ACTIVE.rules.filter(r=>r.sev==='blocking').map(r=>`
+      <div class="step-card">
+        <div class="step-name">${r.name}</div>
+        <div class="step-cond">${r.cond}</div>
+        ${r.msg?`<div class="field-val warn" style="margin-top:5px">⚠ ${r.msg}</div>`:''}
+      </div>`).join('') || '<div style="color:var(--text-muted);font-size:11px;padding:8px 0">Немає блокуючих правил.</div>';
+    const r=ACTIVE.rules[idx]; if(!r) return '';
+    const sevCls = (r.sev==='blocking'||r.sev==='error') ? 'sev-blocking' : 'sev-info';
+    const sevLbl = (r.sev==='blocking'||r.sev==='error') ? '🔒 BLOCKING' : `ℹ ${r.sev||'INFO'}`;
+    return `<div class="field-row"><div class="field-label">Серйозність</div><div class="field-val"><span class="severity-badge ${sevCls}">${sevLbl}</span></div></div>
+      <div class="field-row"><div class="field-label">Умова</div><div class="field-val mono">${r.cond||'—'}</div></div>
+      <div class="field-row"><div class="field-label">Дія</div><div class="field-val">${r.action||'—'}</div></div>
+      ${r.msg?`<div class="field-row"><div class="field-label">Повідомлення</div><div class="field-val warn">${r.msg}</div></div>`:''}`;
+  };
+}
+
+// ── DYNAMIC MINDMAP for any module ────────────────────────────────────────────
+function buildNodesForModule(data) {
+  const uiCnt    = data.functions.filter(f=>f.cat==='UI').length;
+  const apiCnt   = data.functions.filter(f=>f.cat==='API').length;
+  const hookCnt  = data.functions.filter(f=>f.cat==='Hook').length;
+  const evCnt    = data.functions.filter(f=>f.cat==='Event').length;
+  const engCnt   = data.functions.filter(f=>f.cat==='Engine').length;
+  const docCnt   = data.document_types.filter(d=>!d.isHandbook).length;
+  const hbCnt    = data.document_types.filter(d=>d.isHandbook).length;
+  const allDocCnt= data.document_types.length;
+
+  const nodes = [
+    { id:'center', isCenter:true },
+    { id:'docs',   label:`Документи\n${docCnt} типів`,    icon:'📄', cat:'Документи', angle:0,   r:175 },
+    { id:'api',    label:`API\n${apiCnt} ендпоінтів`,     icon:'⚡', cat:'API',       angle:42,  r:175 },
+    { id:'ui',     label:`UI\n${uiCnt} сторінок`,         icon:'🖥️', cat:'UI',        angle:83,  r:175 },
+  ];
+
+  // Add hooks node only if module has hooks
+  if (hookCnt > 0) {
+    nodes.push({ id:'hooks', label:`Хуки\n${hookCnt} хуків`, icon:'🔗', cat:'Хуки', angle:131, r:175 });
+  }
+
+  nodes.push({ id:'events', label:`Події\n${evCnt} подій`,          icon:'📡', cat:'Події',   angle: hookCnt>0 ? 180 : 155, r:175 });
+  nodes.push({ id:'engine', label:`Рушій\n${engCnt} функцій`,       icon:'⚙️', cat:'Рушій',   angle: hookCnt>0 ? 228 : 210, r:175 });
+  nodes.push({ id:'chains', label:`Процеси\n${data.chains.length} ланцюгів`, icon:'🔄', cat:'Процеси', angle: hookCnt>0 ? 276 : 265, r:175 });
+  nodes.push({ id:'rules',  label:`Правила\n${data.rules.length} правил`,    icon:'📋', cat:'Правила',  angle: hookCnt>0 ? 320 : 315, r:175 });
+
+  if (hbCnt > 0) {
+    nodes.push({ id:'docs', label:`Документи\n${allDocCnt} (${hbCnt} довід.)`, icon:'📄', cat:'Документи', angle:0, r:175 });
+    // override the first docs node
+    nodes.splice(nodes.findIndex(n=>n.id==='docs'&&!n.isCenter), 1,
+      { id:'docs', label:`Документи\n${docCnt} + ${hbCnt} довід.`, icon:'📄', cat:'Документи', angle:0, r:175 });
+  }
+
+  return nodes;
+}
+
+let _currentNodes = NODES; // track nodes for current module
+
+function drawMindmapForModule() {
+  _currentNodes = buildNodesForModule(ACTIVE);
+  drawMindmapWithNodes(_currentNodes);
+}
+
+// Refactor drawMindmap to accept nodes param
+function drawMindmapWithNodes(nodes) {
+  const svg = document.getElementById('mindmap-svg');
+  const W = svg.parentElement.clientWidth || 900;
+  const H = svg.parentElement.clientHeight || 700;
+  const cx = W/2, cy = H/2;
+
+  svg.innerHTML = '';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+
+  const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+  defs.innerHTML = `
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.12)"/>
+    </filter>
+    <filter id="center-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="rgba(217,119,6,0.25)"/>
+    </filter>`;
+  svg.appendChild(defs);
+
+  const edgeGroup = document.createElementNS('http://www.w3.org/2000/svg','g');
+  const nodeGroup = document.createElementNS('http://www.w3.org/2000/svg','g');
+  svg.appendChild(edgeGroup); svg.appendChild(nodeGroup);
+
+  const W_CARD=108, H_CARD=68, RX=10;
+
+  nodes.filter(n=>!n.isCenter).forEach(n => {
+    const rad = toRad(n.angle);
+    const nx = cx + n.r*Math.cos(rad);
+    const ny = cy + n.r*Math.sin(rad);
+    n._x=nx; n._y=ny;
+    const color  = CAT_COLORS[n.cat]||'#64748b';
+    const bgFill = CAT_BG[n.cat]||'#f8fafc';
+
+    const pathEl = document.createElementNS('http://www.w3.org/2000/svg','path');
+    pathEl.setAttribute('d',`M ${cx} ${cy} Q ${(cx+nx)/2} ${(cy+ny)/2-25} ${nx} ${ny}`);
+    pathEl.setAttribute('stroke',color); pathEl.setAttribute('stroke-width','1.8');
+    pathEl.setAttribute('fill','none'); pathEl.setAttribute('opacity','0.35');
+    edgeGroup.appendChild(pathEl);
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform',`translate(${nx},${ny})`); g.style.cursor='pointer';
+
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x',-W_CARD/2); rect.setAttribute('y',-H_CARD/2);
+    rect.setAttribute('width',W_CARD); rect.setAttribute('height',H_CARD);
+    rect.setAttribute('rx',RX); rect.setAttribute('fill',bgFill);
+    rect.setAttribute('stroke',color); rect.setAttribute('stroke-width','1.5');
+    rect.setAttribute('filter','url(#card-shadow)');
+
+    const bar = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    bar.setAttribute('x',-W_CARD/2); bar.setAttribute('y',-H_CARD/2);
+    bar.setAttribute('width',W_CARD); bar.setAttribute('height',5);
+    bar.setAttribute('rx',RX); bar.setAttribute('fill',color);
+    const barFix = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    barFix.setAttribute('x',-W_CARD/2); barFix.setAttribute('y',-H_CARD/2+2);
+    barFix.setAttribute('width',W_CARD); barFix.setAttribute('height',3); barFix.setAttribute('fill',color);
+
+    const contentMid = 3;
+    const iconEl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    iconEl.setAttribute('text-anchor','middle'); iconEl.setAttribute('dominant-baseline','middle');
+    iconEl.setAttribute('y',String(contentMid-18)); iconEl.setAttribute('font-size','18');
+    iconEl.setAttribute('font-family','Apple Color Emoji, Segoe UI Emoji, sans-serif');
+    iconEl.textContent = n.icon;
+
+    const lines = (n.label||'').split('\n');
+    const lbl1 = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl1.setAttribute('text-anchor','middle'); lbl1.setAttribute('dominant-baseline','middle');
+    lbl1.setAttribute('y',String(contentMid+5)); lbl1.setAttribute('fill','#0f172a');
+    lbl1.setAttribute('font-size','10.5'); lbl1.setAttribute('font-weight','700');
+    lbl1.setAttribute('font-family','Inter, system-ui, sans-serif');
+    lbl1.textContent = lines[0]||'';
+
+    const lbl2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl2.setAttribute('text-anchor','middle'); lbl2.setAttribute('dominant-baseline','middle');
+    lbl2.setAttribute('y',String(contentMid+19)); lbl2.setAttribute('fill',color);
+    lbl2.setAttribute('font-size','9.5'); lbl2.setAttribute('font-weight','600');
+    lbl2.setAttribute('font-family','Inter, system-ui, sans-serif');
+    lbl2.textContent = lines[1]||'';
+
+    g.appendChild(rect); g.appendChild(bar); g.appendChild(barFix);
+    g.appendChild(iconEl); g.appendChild(lbl1); g.appendChild(lbl2);
+
+    g.addEventListener('mouseenter',()=>{ rect.setAttribute('fill','#ffffff'); rect.setAttribute('stroke-width','2'); });
+    g.addEventListener('mouseleave',()=>{ rect.setAttribute('fill',bgFill); rect.setAttribute('stroke-width','1.5'); });
+    g.addEventListener('dblclick',()=>openDialog(n.id));
+    nodeGroup.appendChild(g);
+  });
+
+  // center node — use module icon/name
+  const cg = document.createElementNS('http://www.w3.org/2000/svg','g');
+  cg.setAttribute('transform',`translate(${cx},${cy})`);
+  const halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  halo.setAttribute('r','52'); halo.setAttribute('fill','#fffbeb');
+  halo.setAttribute('stroke','#d97706'); halo.setAttribute('stroke-width','2');
+  halo.setAttribute('filter','url(#center-shadow)');
+  const ring2 = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  ring2.setAttribute('r','42'); ring2.setAttribute('fill','none');
+  ring2.setAttribute('stroke','#fcd34d'); ring2.setAttribute('stroke-width','1'); ring2.setAttribute('stroke-dasharray','3 3');
+
+  // Pick center icon by module key
+  const centerIcons = { wms:'🏭', k2wms:'🏭', mes:'🏗️', k2manufacturing:'🏗️', finance:'💰', k2finance:'💰' };
+  const moduleKey = (ACTIVE.meta.key||'').toLowerCase();
+  const cIcon = centerIcons[moduleKey] || centerIcons[ACTIVE.meta.module?.toLowerCase()] || '📦';
+
+  const ci = document.createElementNS('http://www.w3.org/2000/svg','text');
+  ci.setAttribute('text-anchor','middle'); ci.setAttribute('dominant-baseline','middle');
+  ci.setAttribute('y','-10'); ci.setAttribute('font-size','22');
+  ci.setAttribute('font-family','Apple Color Emoji, Segoe UI Emoji, sans-serif');
+  ci.textContent = cIcon;
+
+  const ct1 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  ct1.setAttribute('text-anchor','middle'); ct1.setAttribute('dominant-baseline','middle');
+  ct1.setAttribute('y','14'); ct1.setAttribute('fill','#92400e');
+  ct1.setAttribute('font-size','12'); ct1.setAttribute('font-weight','800');
+  ct1.setAttribute('font-family','Inter, system-ui, sans-serif'); ct1.setAttribute('letter-spacing','0.05em');
+  ct1.textContent = ACTIVE.meta.module;
+
+  const ct2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  ct2.setAttribute('text-anchor','middle'); ct2.setAttribute('dominant-baseline','middle');
+  ct2.setAttribute('y','29'); ct2.setAttribute('fill','#92400e');
+  ct2.setAttribute('font-size','8.5'); ct2.setAttribute('font-family','JetBrains Mono,Courier New,monospace');
+  ct2.setAttribute('opacity','0.7');
+  ct2.textContent = ACTIVE.meta.key;
+
+  cg.appendChild(halo); cg.appendChild(ring2); cg.appendChild(ci); cg.appendChild(ct1); cg.appendChild(ct2);
+  nodeGroup.appendChild(cg);
+}
+
+// ── FILE UPLOAD ───────────────────────────────────────────────────────────────
+document.getElementById('file-input').addEventListener('change', function(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const text = ev.target.result;
+    const parsed = parseUnifiedYaml(text);
+    if (!parsed) { return; }
+    const key = parsed.meta.key || parsed.meta.module || file.name;
+    addModuleToSidebar(key, parsed);
+    showToast(`✅ Модуль «${parsed.meta.module}» завантажено: ${parsed.functions.length} функцій, ${parsed.chains.length} процесів, ${parsed.rules.length} правил.`);
+  };
+  reader.readAsText(file);
+  this.value = '';
+});
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+function loadModule(id) {
+  ACTIVE = WMS_DATA;
+  buildDialogConfigs();
+  drawMindmapWithNodes(NODES);
+  populateRightPanel();
+  updateStats();
+}
+window.addEventListener('resize', () => {
+  const nodes = ACTIVE === WMS_DATA ? NODES : buildNodesForModule(ACTIVE);
+  drawMindmapWithNodes(nodes);
+});
+loadModule('wms');
+</script>
+</body>
+</html>

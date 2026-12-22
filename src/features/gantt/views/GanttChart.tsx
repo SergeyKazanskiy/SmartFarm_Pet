@@ -80,6 +80,7 @@ export function GanttChart({
                 segmentsByTrack={segmentsByTrack}
                 stagesById={stagesById}
                 totalWeeks={totalWeeks}
+                weekWidth={weekWidth}
                 tickEvery={TICK_EVERY}
                 selectedStageId={selectedStageId}
                 labels={labels}

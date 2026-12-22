@@ -28,12 +28,7 @@ const sizes: Record<ModalSize, string> = {
 	xl: "max-w-[1200px]",
 };
 
-export default function ModalContainer({
-	children,
-	size,
-	title,
-	closable = true,
-}: Props) {
+export default function ModalContainer({ children, size, title, closable = true }: Props) {
 	const closeOverlay = useOverlayStore((s) => s.closeOverlay);
 
 	const closeButton = closable ? (

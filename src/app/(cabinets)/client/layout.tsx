@@ -43,30 +43,30 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   const duration = useSettingsStore((s) => s.drawerDuration);
 
 	// Side-панели — локальное UI-состояние
-	const [leftOpen, setLeftOpen] = useState(true);
-	const [rightOpen, setRightOpen] = useState(true);
-	const left = useAnimationLock(duration);
-	const right = useAnimationLock(duration);
+	const [leftOpen, setLeftOpen] = useState(true); // Левая панель (навигатор файлов) открыта по умолчанию
+	const [rightOpen, setRightOpen] = useState(true) // Правая панель (свойства и действия) открыта по умолчанию;
+	const left = useAnimationLock(duration); // Левая панель — блокировка анимации при открытии/закрытии
+	const right = useAnimationLock(duration); // Правая панель — блокировка анимации при открытии/закрытии
 
 	// Сторы
-	const state = useClientState(useShallow((s) => s));
-	const data = useClientData(useShallow((d) => d));
+	const state = useClientState(useShallow((s) => s)); // Получаем все состояние клиента (проект, категория, дисциплина, дерево файлов, менеджер)
+	const data = useClientData(useShallow((d) => d)); // Получаем все данные клиента (список проектов, категорий, дисциплин, дерево файлов, этапы, представления)
 
 	// Flow / View
-	const flows = useFlowItems();
-	const views = useViewItems();
-	const flow_setActive = useClientViews((s) => s.flow_setActive);
-	const view_setActive = useClientViews((s) => s.view_setActive);
+	const flows = useFlowItems(); // Получаем список этапов проекта (flows) и текущий выбранный этап
+	const views = useViewItems(); // Получаем список представлений (views) для текущего выбранного этапа и текущий выбранный view
+	const flow_setActive = useClientViews((s) => s.flow_setActive); // Устанавливаем активный этап проекта (flow)
+	const view_setActive = useClientViews((s) => s.view_setActive); // Устанавливаем активное представление (view) для текущего выбранного этапа
 
   // Свойства
-  const propertiesGroups = usePropertiesStore((s) => s.groups);
-  const canUndo = usePropertiesStore((s) => s.past.length > 0);
-  const updateProperty = usePropertiesStore((s) => s.updateProperty);
-  const undoProperty = usePropertiesStore((s) => s.undo);
+  const propertiesGroups = usePropertiesStore((s) => s.groups); // Получаем группы свойств для текущего выбранного элемента
+  const canUndo = usePropertiesStore((s) => s.past.length > 0); // Проверяем, есть ли действия для отмены
+  const updateProperty = usePropertiesStore((s) => s.updateProperty); // Обновляем свойство элемента
+  const undoProperty = usePropertiesStore((s) => s.undo); // Отменяем последнее действие изменения свойства
   
   // Действия
-  const actions_items = useActionsStore((s) => s.items);
-  const action_perform = useActionsStore((s) => s.perform);
+  const actions_items = useActionsStore((s) => s.items); // Получаем список действий для текущего выбранного элемента
+  const action_perform = useActionsStore((s) => s.perform); // Выполняем действие для текущего выбранного элемента
 
   // Загрузка данных проекта при монтировании компонента
   useEffect(() => { void actions.projects_load(); }, []);

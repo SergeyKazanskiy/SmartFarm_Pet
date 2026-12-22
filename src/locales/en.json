@@ -5,7 +5,8 @@
 		"home": "Home",
 		"about": "About",
 		"services": "Services",
-		"contacts": "Contact"
+		"contacts": "Contact",
+		"library": "Library"
 	},
 	"materials": {
 		"families": { "metal": "Metal", "stone": "Stone", "wood": "Wood", "glass": "Glass" },

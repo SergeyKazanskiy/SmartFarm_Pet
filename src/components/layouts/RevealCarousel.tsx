@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 /**
@@ -11,32 +11,82 @@ import Image from 'next/image';
 interface RevealCarouselProps {
   images: string[];
   alt?: string;
-  index: number;
-  onNext: () => void;
-  onPrev: () => void;
-  onSet: (i: number) => void;
+  index?: number;
+  auto?: boolean;
+  interval?: number;
+  onNext?: () => void; // Следующая картинка
+  onPrev?: () => void; // Предыдущая картинка
+  onSet?: (i: number) => void; // Установить картинку по индексу (для точек-индикаторов)
   className?: string;
   sizes?: string;
 }
 
 export function RevealCarousel({
   images,
-  alt="Loading image",
-  index,
+  alt = 'Loading image',
+  index = 0,
+  auto = false,
+  interval = 3000,
   onNext,
   onPrev,
   onSet,
   className = '',
   sizes = '(max-width: 768px) 100vw, 50vw',
 }: RevealCarouselProps) {
+  const [autoIndex, setAutoIndex] = useState(0);
+  const [resetTick, setResetTick] = useState(0);
+
+  const count = images.length;
+  const activeIndex = count === 0
+    ? 0
+    : ((auto ? autoIndex : index) % count + count) % count;
+
+  // ── Автопереключение ──
+  useEffect(() => {
+    if (!auto || count <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setAutoIndex((prev) => (prev + 1) % count);
+    }, Math.max(interval, 100));
+
+    return () => window.clearInterval(timer);
+  }, [auto, count, interval, resetTick]);
+
+  const goNext = () => {
+    if (auto) {
+      if (count > 0) setAutoIndex((prev) => (prev + 1) % count);
+      setResetTick((t) => t + 1);
+      return;
+    }
+    onNext?.();
+  };
+
+  const goPrev = () => {
+    if (auto) {
+      if (count > 0) setAutoIndex((prev) => (prev - 1 + count) % count);
+      setResetTick((t) => t + 1);
+      return;
+    }
+    onPrev?.();
+  };
+
+  const goSet = (i: number) => {
+    if (auto) {
+      if (count > 0) setAutoIndex(((i % count) + count) % count);
+      setResetTick((t) => t + 1);
+      return;
+    }
+    onSet?.(i);
+  };
+
   // Мутируем ref во время рендера: prevIndex должен быть доступен
-  // в ТОМ ЖЕ рендере, что и новый index. Иначе старая картинка не получит
+  // в ТОМ ЖЕ рендере, что и новый activeIndex. Иначе старая картинка не получит
   // transition-класс в момент смены — и затухание не сработает.
   const prevIndexRef = useRef<number | null>(null);
-  const lastIndexRef = useRef(index);
-  if (lastIndexRef.current !== index) {
+  const lastIndexRef = useRef(activeIndex);
+  if (lastIndexRef.current !== activeIndex) {
     prevIndexRef.current = lastIndexRef.current;
-    lastIndexRef.current = index;
+    lastIndexRef.current = activeIndex;
   }
   const prevIndex = prevIndexRef.current;
 
@@ -49,8 +99,8 @@ export function RevealCarousel({
     if (touchStartX.current === null) return;
     const delta = e.changedTouches[0].clientX - touchStartX.current;
     if (Math.abs(delta) > 50) {
-      if (delta < 0) onNext();
-      else onPrev();
+      if (delta < 0) goNext();
+      else goPrev();
     }
     touchStartX.current = null;
   };
@@ -64,8 +114,8 @@ export function RevealCarousel({
     if (mouseStartX.current === null) return;
     const delta = e.clientX - mouseStartX.current;
     if (Math.abs(delta) > 50) {
-      if (delta < 0) onNext();
-      else onPrev();
+      if (delta < 0) goNext();
+      else goPrev();
     }
     mouseStartX.current = null;
   };
@@ -79,8 +129,8 @@ export function RevealCarousel({
       onMouseUp={handleMouseUp}
     >
       {images.map((src, i) => {
-        const isCurrent = i === index;
-        const isFadingOut = i === prevIndex && i !== index;
+        const isCurrent = i === activeIndex;
+        const isFadingOut = i === prevIndex && i !== activeIndex;
 
         // z-20 + transition: старая картинка ПОВЕРХ, плавно уходит в 0,
         // открывая новую (z-10, уже opacity-100) под собой.
@@ -98,7 +148,7 @@ export function RevealCarousel({
           <Image
             key={src}
             src={src}
-            alt={`${alt} — изображение ${i + 1}`}
+            alt={alt}
             fill
             draggable={false}
             sizes={sizes}
@@ -113,13 +163,12 @@ export function RevealCarousel({
           <button
             key={i}
             type="button"
-            aria-label={`Показать изображение ${i + 1}`}
             onClick={(e) => {
               e.stopPropagation();
-              onSet(i);
+              goSet(i);
             }}
             className={`h-2 rounded-full transition-all ${
-              i === index ? 'w-6 bg-white' : 'w-2 bg-white/60 hover:bg-white/80'
+              i === activeIndex ? 'w-6 bg-white' : 'w-2 bg-white/60 hover:bg-white/80'
             }`}
           />
         ))}

@@ -1,0 +1,42 @@
+{
+  "shelf": {
+    "titles": {
+      "manuals": "Методички",
+      "textbooks": "Учебники",
+      "references": "Справочники",
+      "templates": "Шаблоны",
+      "catalogs": "Каталоги"
+    },
+    "collapse": "Свернуть полку",
+    "expand": "Развернуть полку",
+    "chooseTitle": "Название полки"
+  },
+  "book": {
+    "menu": {
+      "open": "Открыть",
+      "edit": "Редактировать",
+      "move": "Переместить",
+      "delete": "Удалить"
+    },
+    "constructor": {
+      "titleCreate": "Новая книга",
+      "titleView": "Просмотр книги",
+      "titleEdit": "Редактирование книги",
+      "stub": "Конструктор книги появится на следующем шаге",
+      "create": "Создать"
+    },
+    "ariaAdd": "Добавить книгу",
+    "ariaMenu": "Меню книги",
+    "ariaMoving": "Перемещение книги. Кликните для отмены"
+  },
+  "confirm": {
+    "deleteTitle": "Удалить книгу?",
+    "deleteDescription": "Книга будет удалена без возможности восстановления.",
+    "confirm": "Удалить",
+    "cancel": "Отмена"
+  },
+  "bookshelf": {
+    "defaultTitle": "Шкаф",
+    "newShelfTitle": "Новая полка"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "shelf": {
+    "titles": {
+      "manuals": "Manuals",
+      "textbooks": "Textbooks",
+      "references": "References",
+      "templates": "Templates",
+      "catalogs": "Catalogs"
+    },
+    "collapse": "Collapse shelf",
+    "expand": "Expand shelf",
+    "chooseTitle": "Shelf title"
+  },
+  "book": {
+    "menu": {
+      "open": "Open",
+      "edit": "Edit",
+      "move": "Move",
+      "delete": "Delete"
+    },
+    "constructor": {
+      "titleCreate": "New book",
+      "titleView": "View book",
+      "titleEdit": "Edit book",
+      "stub": "Book constructor will appear in the next step",
+      "create": "Create"
+    },
+    "ariaAdd": "Add book",
+    "ariaMenu": "Book menu",
+    "ariaMoving": "Moving book. Click to cancel"
+  },
+  "confirm": {
+    "deleteTitle": "Delete book?",
+    "deleteDescription": "The book will be deleted permanently.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "bookshelf": {
+    "defaultTitle": "Bookshelf",
+    "newShelfTitle": "New shelf"
+  }
+}

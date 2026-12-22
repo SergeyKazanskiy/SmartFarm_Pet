@@ -5,7 +5,8 @@
 		"home": "Главная",
 		"about": "О нас",
 		"services": "Услуги",
-		"contacts": "Контакты"
+		"contacts": "Контакты",
+		"library": "Библиотека"
 	},
 	"materials": {
 	  "families": { "metal": "Металл", "stone": "Камень", "wood": "Дерево", "glass": "Стекло" },
