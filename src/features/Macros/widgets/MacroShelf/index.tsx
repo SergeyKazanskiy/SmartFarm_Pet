@@ -9,13 +9,14 @@ import { MacroHeader } from "./components/MacroHeader";
 import { MacroBody } from "./components/MacroBody";
 import { TypePanel } from "./components/TypePanel";
 import { cn } from "@/utils/cn";
+import { Surface } from "@/components/panels/Surface";
 
 /**
  * Виджет шага-макроса:
- * - отступ вложенности (0 или 60px);
+ * - плавный сдвиг вложенности (0 или 60px);
  * - шапка с «Выполнить»;
- * - колонка 60px с двумя иконками + тело полки;
- * - опциональная панель type: высотой 60px.
+ * - колонка 60px + тело полки с горизонтальным скроллом;
+ * - плавная выдвижная панель type:.
  */
 
 export function MacroShelf({
@@ -37,21 +38,25 @@ export function MacroShelf({
   return (
     <section
       onClick={onSelect}
-      style={{ marginLeft: macro.indent * MACRO_INDENT_WIDTH_PX }}
+      style={{
+        marginLeft: macro.indent * MACRO_INDENT_WIDTH_PX,
+        transition: "margin-left var(--duration-normal) var(--ease-in-out-soft)",
+      }}
       className={cn(
         "flex flex-col border border-border rounded-[var(--radius-md)]",
-        "bg-surface text-foreground shadow-[var(--shadow-sm)] overflow-visible",
+        "bg-surface text-foreground shadow-[var(--shadow-sm)] overflow-hidden",
         isSelected && "ring-1 ring-primary",
       )}
     >
       {/* Шапка */}
-      <MacroHeader
-        title={title}
-        collapsed={macro.collapsed}
-        onToggleCollapse={onToggleCollapse}
-        onRun={onRun}
-      />
-
+      <Surface material="wood">
+        <MacroHeader
+          title={title}
+          collapsed={macro.collapsed}
+          onToggleCollapse={onToggleCollapse}
+          onRun={onRun}
+        />
+      </Surface>
       {/* Основная строка: колонка 60px + тело полки */}
       <div
         style={{
@@ -80,14 +85,22 @@ export function MacroShelf({
         </div>
       </div>
 
-      {/* Панель type: высотой 60px */}
-      {macro.typePanelOpen && (
-        <TypePanel
-          books={macro.books}
-          selectedBookId={selectedBookId}
-          onTypeSlotClick={onTypeSlotClick}
-        />
-      )}
+      {/* Плавная панель type: */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateRows: macro.typePanelOpen && !macro.collapsed ? "1fr" : "0fr",
+          transition: "grid-template-rows var(--duration-normal) var(--ease-in-out-soft)",
+        }}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <TypePanel
+            books={macro.books}
+            selectedBookId={selectedBookId}
+            onTypeSlotClick={onTypeSlotClick}
+          />
+        </div>
+      </div>
     </section>
   );
 }

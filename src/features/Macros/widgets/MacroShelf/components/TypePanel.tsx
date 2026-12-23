@@ -7,7 +7,7 @@ import { MACRO_TYPE_PANEL_HEIGHT_PX } from "../../../types";
 import { cn } from "@/utils/cn";
 
 /**
- * Дополнительная панель высотой 60px под полкой макроса.
+ * Компактная выдвижная панель type: под полкой макроса.
  * Слева мелким шрифтом «type:», под каждой книгой — TypePlaceholder шириной 96px.
  */
 
@@ -24,17 +24,17 @@ export function TypePanel({ books, selectedBookId, onTypeSlotClick }: Props) {
     <div
       style={{ minHeight: MACRO_TYPE_PANEL_HEIGHT_PX }}
       className={cn(
-        "flex items-center gap-2 px-4 py-2",
+        "flex items-center gap-2 px-3 py-1 overflow-x-auto",
         "border-t border-border bg-muted text-foreground",
       )}
     >
       {/* Локализованное слово «type:» */}
-      <span className="text-xs lowercase text-muted-foreground w-[64px] shrink-0">
+      <span className="text-xs lowercase text-muted-foreground w-[52px] shrink-0">
         {labels.typeLabel}
       </span>
 
-      {/* Слоты под каждой книгой */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Слоты под каждой книгой (в один ряд, синхронно с полкой) */}
+      <div className="flex flex-nowrap items-center gap-2 shrink-0">
         {books.map((book) => (
           <TypePlaceholder
             key={book.id}

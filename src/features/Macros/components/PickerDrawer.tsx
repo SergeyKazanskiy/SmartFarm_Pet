@@ -4,6 +4,7 @@ import type { MacroBookData, PickerCatalogData } from "../types";
 import { useMacrosState } from "../stores/useMacrosState";
 import { useMacrosLabels } from "../hooks/useMacrosLabels";
 import { commitPickerBook } from "../stores/actions/macros.actions";
+import { PICKER_HEADER_BG_IMAGE, MACRO_SHELF_BG_IMAGE } from "../types";
 import { BookCard } from "./BookCard";
 import { CloseIcon } from "./icons";
 import { cn } from "@/utils/cn";
@@ -35,12 +36,15 @@ export function PickerDrawer({ catalog, onAddBook, onReplaceBook }: Props) {
     <aside
       data-material="glass-frosted"
       className={cn(
-        "overlay-modal-in flex flex-col h-full min-h-0",
+        "flex flex-col h-full min-h-0 w-full",
         "border-l border-border bg-surface text-foreground",
       )}
     >
       {/* Шапка шкафа-пикера */}
-      <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-border shrink-0">
+      <div
+        className="flex items-center justify-between gap-2 px-3 py-2 border-b border-border shrink-0"
+        //style={{ backgroundImage: PICKER_HEADER_BG_IMAGE, backgroundSize: "cover" }}
+      >
         <span className="text-sm font-[var(--font-weight-semibold)] truncate">
           {catalog.shelfTitle}
         </span>
@@ -78,11 +82,14 @@ export function PickerDrawer({ catalog, onAddBook, onReplaceBook }: Props) {
       </div>
 
       {/* Тело: одна полка с книгами (сжимается при открытии панели свойств) */}
-      <div className="flex-1 min-h-0 overflow-y-auto p-3">
+      <div className="flex-1 min-h-0 overflow-y-auto p-1">
         {catalog.books.length === 0 ? (
           <div className="text-xs text-muted-foreground">{labels.emptyPicker}</div>
         ) : (
-          <div className="flex flex-wrap gap-2">
+          <div
+            className="flex flex-wrap gap-2"
+            //style={{ backgroundImage: MACRO_SHELF_BG_IMAGE, backgroundSize: "cover" }}
+          >
             {catalog.books.map((book) => (
               <BookCard
                 key={book.id}
@@ -97,27 +104,38 @@ export function PickerDrawer({ catalog, onAddBook, onReplaceBook }: Props) {
       </div>
 
       {/* Панель свойств выбранного учебника (выезжает снизу после выбора книги) */}
-      {selectedBook && (
-        <div className="border-t border-border bg-popover text-popover-foreground p-3 shrink-0 max-h-[45%] overflow-y-auto">
-          <div className="text-xs font-[var(--font-weight-semibold)] mb-2">
-            {labels.pickerPropertiesTitle}: {selectedBook.title}
-          </div>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateRows: selectedBook ? "1fr" : "0fr",
+          transition: "grid-template-rows var(--duration-normal) var(--ease-in-out-soft)",
+        }}
+        className="shrink-0"
+      >
+        <div className="min-h-0 overflow-hidden">
+          {selectedBook && (
+            <div className="border-t border-border bg-popover text-popover-foreground px-3 py-2 max-h-[220px] overflow-y-auto">
+              <div className="text-xs font-[var(--font-weight-semibold)] mb-1.5">
+                {labels.pickerPropertiesTitle}: {selectedBook.title}
+              </div>
 
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-            <dt className="text-muted-foreground">{labels.pickerCode}:</dt>
-            <dd className="truncate">{selectedBook.code ?? labels.typeEmpty}</dd>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
+                <dt className="text-muted-foreground">{labels.pickerCode}:</dt>
+                <dd className="truncate">{selectedBook.code ?? labels.typeEmpty}</dd>
 
-            <dt className="text-muted-foreground">{labels.pickerCreatedAt}:</dt>
-            <dd className="truncate">{selectedBook.createdAt}</dd>
+                <dt className="text-muted-foreground">{labels.pickerCreatedAt}:</dt>
+                <dd className="truncate">{selectedBook.createdAt}</dd>
 
-            <dt className="text-muted-foreground">{labels.pickerTypeDependency}:</dt>
-            <dd className="truncate">{selectedBook.typeDependency || labels.pickerTypeAny}</dd>
+                <dt className="text-muted-foreground">{labels.pickerTypeDependency}:</dt>
+                <dd className="truncate">{selectedBook.typeDependency || labels.pickerTypeAny}</dd>
 
-            <dt className="text-muted-foreground">{labels.pickerDescription}:</dt>
-            <dd className="break-words">{selectedBook.description ?? labels.typeEmpty}</dd>
-          </dl>
+                <dt className="text-muted-foreground">{labels.pickerDescription}:</dt>
+                <dd className="break-words">{selectedBook.description ?? labels.typeEmpty}</dd>
+              </dl>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </aside>
   );
 }

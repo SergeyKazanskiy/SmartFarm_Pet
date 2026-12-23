@@ -7,6 +7,7 @@ import { useMacrosState } from "../stores/useMacrosState";
 import { useMacrosLabels } from "../hooks/useMacrosLabels";
 import { canIndentMacro } from "../utils";
 import { toggleMacroIndent } from "../stores/actions/macros.actions";
+import { PAGE_HEADER_HEIGHT_PX, PICKER_DRAWER_WIDTH_PX } from "../types";
 import { MacroShelf } from "../widgets/MacroShelf";
 import { MacroMenu } from "../components/MacroMenu";
 import { PickerDrawer } from "../components/PickerDrawer";
@@ -14,8 +15,8 @@ import { cn } from "@/utils/cn";
 
 /**
  * Композиция «Макросы»:
- * - левая часть (~2/3): список макросов;
- * - правая часть (~1/3): выезжающий шкаф-пикер при открытом picker.
+ * - высота уменьшена на PAGE_HEADER_HEIGHT_PX (64px);
+ * - левая часть изначально на 100% ширины, сжимается при плавном выезде PickerDrawer.
  */
 
 interface Props extends MacrosProps {
@@ -55,6 +56,7 @@ export function MacrosView({
   const removeBookStore = useMacrosData((s) => s.book_remove);
 
   const macros = externalMacros ?? storeMacros;
+  const isPickerOpen = Boolean(picker);
 
   useEffect(() => {
     if (!menuTarget) return;
@@ -66,16 +68,17 @@ export function MacrosView({
   return (
     <div
       data-active={isActive ? "true" : "false"}
+      style={{ height: `calc(100dvh - ${PAGE_HEADER_HEIGHT_PX}px)` }}
       className={cn(
-        "relative flex h-full w-full min-h-0 overflow-hidden",
+        "relative flex w-full min-h-0 overflow-hidden",
         "bg-background text-foreground",
         className,
       )}
     >
-      {/* Левая часть (в 2 раза шире правой): список макросов */}
-      <div className="flex-[2] min-w-0 h-full overflow-y-auto p-4 flex flex-col gap-3">
+      {/* Левая часть: растянута на всю ширину, сжимается при появлении PickerDrawer */}
+      <div className="flex-1 min-w-0 h-full overflow-y-auto p-3 flex flex-col gap-2.5">
         {label && (
-          <div className="text-sm font-[var(--font-weight-semibold)] text-foreground">
+          <div className="text-sm font-[var(--font-weight-semibold)] text-foreground my-1">
             {label}
           </div>
         )}
@@ -108,20 +111,24 @@ export function MacrosView({
         )}
       </div>
 
-      {/* Правая часть (1/2 от левой): выезжающий шкаф-пикер */}
-      <div className="flex-[1] min-w-0 h-full border-l border-border bg-surface">
-        {picker ? (
+      {/* Правая часть: плавно выезжает справа */}
+      <div
+        style={{
+          width: isPickerOpen ? PICKER_DRAWER_WIDTH_PX : 0,
+          transition: "width var(--duration-normal) var(--ease-in-out-soft)",
+        }}
+        className="shrink-0 h-full overflow-hidden"
+      >
+        <div style={{ width: PICKER_DRAWER_WIDTH_PX }} className="h-full">
           <PickerDrawer
             catalog={catalog}
             onAddBook={onAddBook}
             onReplaceBook={onReplaceBook}
           />
-        ) : (
-          <div className="h-full" />
-        )}
+        </div>
       </div>
 
-      {/* Контекстное меню книги */}
+      {/* Контекстное меню книги (портал в body) */}
       <MacroMenu onBookOpen={onBookSelect} />
 
       {/* Подтверждение удаления книги */}

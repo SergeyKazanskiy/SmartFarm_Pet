@@ -2,7 +2,7 @@
 
 import { useMacrosLabels } from "../../../hooks/useMacrosLabels";
 import { ChevronDownIcon, ChevronRightIcon, PlayIcon } from "../../../components/icons";
-import { macroHeaderClasses } from "../../../types";
+import { MACRO_HEADER_BG_IMAGE, macroHeaderClasses } from "../../../types";
 import { cn } from "@/utils/cn";
 
 /**
@@ -22,6 +22,7 @@ export function MacroHeader({ title, collapsed, onToggleCollapse, onRun }: Props
   return (
     <div
       className={cn(macroHeaderClasses, "cursor-pointer select-none")}
+    //  style={{ backgroundImage: MACRO_HEADER_BG_IMAGE, backgroundSize: "cover" }}
       onClick={onToggleCollapse}
       aria-label={collapsed ? labels.expand : labels.collapse}
     >

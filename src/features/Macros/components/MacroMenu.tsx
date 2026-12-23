@@ -1,13 +1,15 @@
 "use client";
 
+import { useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useMacrosState } from "../stores/useMacrosState";
 import { useMacrosLabels } from "../hooks/useMacrosLabels";
 import type { MacroBookTarget } from "../types";
 import { cn } from "@/utils/cn";
 
 /**
- * Контекстное меню книги макроса:
- * Открыть, Редактировать, Переместить, Заменить, Удалить (без «Дублировать»).
+ * Контекстное меню книги макроса: рендерится в document.body через portal,
+ * чтобы внешние transform/scale/динамика страницы не ломали координаты.
  */
 
 interface Props {
@@ -23,17 +25,37 @@ export function MacroMenu({ onBookOpen }: Props) {
   const openPickerReplace = useMacrosState((s) => s.openPickerReplace);
   const openConfirm = useMacrosState((s) => s.openConfirm);
 
-  if (!target || !anchor) return null;
+  const [pos, setPos] = useState<{ left: number; top: number }>({ left: 0, top: 0 });
 
-  return (
+  useLayoutEffect(() => {
+    if (!target || !anchor) return;
+    const menuWidth = 176;
+    const menuHeight = 200;
+    const pad = 8;
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    const left = Math.min(Math.max(pad, anchor.x), Math.max(pad, vw - menuWidth - pad));
+    const top =
+      anchor.y + menuHeight > vh - pad
+        ? Math.max(pad, anchor.y - menuHeight - 32)
+        : anchor.y;
+
+    setPos({ left, top });
+  }, [target, anchor]);
+
+  if (!target || !anchor || typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       role="menu"
       className={cn(
-        "fixed z-40 min-w-[160px] flex flex-col",
+        "fixed z-[9999] min-w-[176px] flex flex-col",
         "rounded-[var(--radius-md)] border border-border bg-popover text-popover-foreground",
         "shadow-[var(--shadow-lg)] p-1",
       )}
-      style={{ top: anchor.y, left: anchor.x }}
+      style={{ top: pos.top, left: pos.left }}
       onMouseDown={(e) => e.stopPropagation()}
     >
       {/* Открыть */}
@@ -93,6 +115,7 @@ export function MacroMenu({ onBookOpen }: Props) {
       >
         {labels.menuDelete}
       </button>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -5,11 +5,11 @@ import { BookCard } from "../../../components/BookCard";
 import { BookPlaceholder } from "../../../components/BookPlaceholder";
 import { useMacrosState } from "../../../stores/useMacrosState";
 import { moveMacroBook } from "../../../stores/actions/macros.actions";
-import { macroBodyClasses } from "../../../types";
+import { MACRO_SHELF_BG_IMAGE, macroBodyClasses } from "../../../types";
 import { cn } from "@/utils/cn";
 
 /**
- * Тело макроса: книги + BookPlaceholder «Добавить» / drop-target при перемещении.
+ * Тело макроса: книги в один ряд с горизонтальным скроллом + BookPlaceholder.
  */
 
 interface Props {
@@ -43,7 +43,10 @@ export function MacroBody({
   };
 
   return (
-    <div className={cn(macroBodyClasses)}>
+    <div
+      className={cn(macroBodyClasses)}
+     // style={{ backgroundImage: MACRO_SHELF_BG_IMAGE, backgroundSize: "cover" }}
+    >
       {books.map((book) => (
         <BookCard
           key={book.id}
