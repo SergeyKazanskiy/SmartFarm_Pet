@@ -1,0 +1,47 @@
+{
+  "macros": {
+    "title": "Macros",
+    "run": "Run",
+    "typeLabel": "type:",
+    "typeEmpty": "—",
+    "loopForEach": "for each",
+    "loopDefaultTarget": "drive",
+    "indentRight": "Nest in loop",
+    "indentLeft": "Unnest from loop",
+    "toggleTypePanelOpen": "Open type panel",
+    "toggleTypePanelClose": "Close type panel",
+    "collapse": "Collapse macro",
+    "expand": "Expand macro",
+    "emptyList": "No macros yet",
+    "emptyPicker": "No textbooks available"
+  },
+  "book": {
+    "menu": {
+      "open": "Open",
+      "edit": "Edit",
+      "move": "Move",
+      "replace": "Replace",
+      "delete": "Delete"
+    },
+    "ariaAdd": "Add textbook",
+    "ariaMenu": "Textbook menu",
+    "ariaMoving": "Moving textbook. Click to cancel"
+  },
+  "picker": {
+    "add": "Add",
+    "replace": "Replace",
+    "close": "Close",
+    "propertiesTitle": "Textbook properties",
+    "code": "Code",
+    "createdAt": "Date",
+    "typeDependency": "Type dependency",
+    "typeAny": "Unrestricted (any type)",
+    "description": "Description"
+  },
+  "confirm": {
+    "deleteTitle": "Delete textbook?",
+    "deleteDescription": "The textbook will be removed from the macro.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  }
+}

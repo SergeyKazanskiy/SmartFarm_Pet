@@ -1,0 +1,47 @@
+{
+  "macros": {
+    "title": "Макроси",
+    "run": "Виконати",
+    "typeLabel": "type:",
+    "typeEmpty": "—",
+    "loopForEach": "для кожного",
+    "loopDefaultTarget": "привода",
+    "indentRight": "Вкласти в цикл",
+    "indentLeft": "Винести з циклу",
+    "toggleTypePanelOpen": "Відкрити панель type",
+    "toggleTypePanelClose": "Сховати панель type",
+    "collapse": "Згорнути макрос",
+    "expand": "Розгорнути макрос",
+    "emptyList": "Список макросів порожній",
+    "emptyPicker": "Немає доступних підручників"
+  },
+  "book": {
+    "menu": {
+      "open": "Відкрити",
+      "edit": "Редагувати",
+      "move": "Перемістити",
+      "replace": "Замінити",
+      "delete": "Видалити"
+    },
+    "ariaAdd": "Додати підручник",
+    "ariaMenu": "Меню підручника",
+    "ariaMoving": "Переміщення підручника. Натисніть для скасування"
+  },
+  "picker": {
+    "add": "Додати",
+    "replace": "Замінити",
+    "close": "Закрити",
+    "propertiesTitle": "Властивості підручника",
+    "code": "Код",
+    "createdAt": "Дата",
+    "typeDependency": "Залежність type",
+    "typeAny": "Без обмежень (будь-який type)",
+    "description": "Опис"
+  },
+  "confirm": {
+    "deleteTitle": "Видалити підручник?",
+    "deleteDescription": "Підручник буде видалено з макросу.",
+    "confirm": "Видалити",
+    "cancel": "Скасувати"
+  }
+}

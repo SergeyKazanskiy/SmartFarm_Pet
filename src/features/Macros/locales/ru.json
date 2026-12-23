@@ -1,0 +1,47 @@
+{
+  "macros": {
+    "title": "Макросы",
+    "run": "Выполнить",
+    "typeLabel": "type:",
+    "typeEmpty": "—",
+    "loopForEach": "для каждого",
+    "loopDefaultTarget": "привода",
+    "indentRight": "Вложить в цикл",
+    "indentLeft": "Вынести из цикла",
+    "toggleTypePanelOpen": "Открыть панель type",
+    "toggleTypePanelClose": "Скрыть панель type",
+    "collapse": "Свернуть макрос",
+    "expand": "Развернуть макрос",
+    "emptyList": "Список макросов пуст",
+    "emptyPicker": "Нет доступных учебников"
+  },
+  "book": {
+    "menu": {
+      "open": "Открыть",
+      "edit": "Редактировать",
+      "move": "Переместить",
+      "replace": "Заменить",
+      "delete": "Удалить"
+    },
+    "ariaAdd": "Добавить учебник",
+    "ariaMenu": "Меню учебника",
+    "ariaMoving": "Перемещение учебника. Нажмите для отмены"
+  },
+  "picker": {
+    "add": "Добавить",
+    "replace": "Заменить",
+    "close": "Закрыть",
+    "propertiesTitle": "Свойства учебника",
+    "code": "Код",
+    "createdAt": "Дата",
+    "typeDependency": "Зависимость type",
+    "typeAny": "Без ограничений (любой type)",
+    "description": "Описание"
+  },
+  "confirm": {
+    "deleteTitle": "Удалить учебник?",
+    "deleteDescription": "Учебник будет удалён из макроса.",
+    "confirm": "Удалить",
+    "cancel": "Отмена"
+  }
+}

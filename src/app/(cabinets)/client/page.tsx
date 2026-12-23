@@ -15,7 +15,7 @@ const VIEW_COMPONENTS = {
     bpmn:    dynamic(() => import("@/features/flow-tabs/DesignBpmnView")),
   },
   production:   {
-    kanban: dynamic(() => import("@/features/flow-tabs/ProductionKanbanView")),
+    kanban: dynamic(() => import("@/features/Macros/tests/TestMacros")),
     gantt:  dynamic(() => import("@/features/gantt/test/TestGantt")),
   },
   delivery:     { list: dynamic(() => import("@/features/dashboard/tests/TestIndicator")) },
