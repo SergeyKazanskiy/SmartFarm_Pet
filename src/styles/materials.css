@@ -115,7 +115,14 @@
     --surface-backdrop: none;
   }
 
-  
+  [data-material="wood-dark-brown"] {
+    --surface-bg: linear-gradient(135deg, #7a3c03a0, #a36f4597, #70452097);
+    --surface-fg: oklch(0.98 0.01 60);
+    --surface-border: oklch(from #704520 calc(l - 0.05) c h);
+    --surface-shadow: var(--shadow-md);
+    --surface-backdrop: none;
+  }
+
   /* [data-material="wood-brown"] {
     --surface-bg:
       linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.18) 100%),

@@ -1,11 +1,11 @@
 "use client";
 
-// Составные действия библиотеки: добавление/удаление/перемещение книги
-// с авто-расширением и авто-обрезкой полок/шкафов.
+// Составные действия библиотеки: добавление/дублирование/удаление/перемещение книги,
+// переименование шкафа/полки с авто-расширением и авто-обрезкой полок/шкафов.
 
 import { useLibraryData } from "../useLibraryData";
 import { useLibraryState, type BookTarget, type ShelfTarget } from "../useLibraryState";
-import type { BookData, ShelfTitleKey } from "../../types";
+import type { BookData, ShelfTitleKey, DisciplineKey } from "../../types";
 
 /** Добавить книгу и авто-расширить полку/шкаф. */
 export const addBook = (bookshelfId: string, shelfId: string, book: Omit<BookData, "id">) => {
@@ -29,6 +29,35 @@ export const addBook = (bookshelfId: string, shelfId: string, book: Omit<BookDat
   ) {
     data.bookshelf_add();
   }
+};
+
+/** Дублировать книгу (копия встаёт сразу после оригинала) + закрыть меню. */
+export const duplicateBook = (bookshelfId: string, shelfId: string, bookId: string) => {
+  if (!bookId) return;
+
+  const data = useLibraryData.getState();
+  data.book_duplicate(bookshelfId, shelfId, bookId);
+
+  // Защитные проверки авто-расширения — идентичны addBook.
+  // По инварианту копия не может попасть на последнюю (пустую) полку,
+  // но если инвариант нарушен — самовосстановимся.
+  const bookshelves = useLibraryData.getState().bookshelves;
+  const shelves = bookshelves.find((b) => b.id === bookshelfId)?.shelves ?? [];
+  const lastShelf = shelves[shelves.length - 1];
+  if (lastShelf && lastShelf.id === shelfId && lastShelf.books.length > 0) {
+    data.shelf_add(bookshelfId);
+  }
+  const lastBookshelf = bookshelves[bookshelves.length - 1];
+  if (
+    lastBookshelf &&
+    lastBookshelf.id === bookshelfId &&
+    lastBookshelf.shelves.some((sh) => sh.books.length > 0)
+  ) {
+    data.bookshelf_add();
+  }
+
+  // Закрыть popup-меню
+  useLibraryState.getState().closeMenu();
 };
 
 /** Удалить книгу и подчистить хвостовые пустые полки/шкафы (мин. 3). */
@@ -82,7 +111,7 @@ export const moveBook = (from: BookTarget, to: ShelfTarget) => {
     data.bookshelf_add();
   }
 
-  // Подчистка хвостов в источнике (и в цели — на случай, если она была последней)
+  // Подчистка хвостов
   data.shelves_trimTrailing(from.bookshelfId);
   if (to.bookshelfId !== from.bookshelfId) {
     data.shelves_trimTrailing(to.bookshelfId);
@@ -97,4 +126,10 @@ export const moveBook = (from: BookTarget, to: ShelfTarget) => {
 export const renameShelf = (bookshelfId: string, shelfId: string, titleKey: ShelfTitleKey) => {
   useLibraryData.getState().shelf_rename(bookshelfId, shelfId, titleKey);
   useLibraryState.getState().closeShelfTitle();
+};
+
+/** Сменить название шкафа (дисциплину) и закрыть dropdown. */
+export const renameBookshelf = (bookshelfId: string, titleKey: DisciplineKey) => {
+  useLibraryData.getState().bookshelf_rename(bookshelfId, titleKey);
+  useLibraryState.getState().closeBookshelfTitle();
 };

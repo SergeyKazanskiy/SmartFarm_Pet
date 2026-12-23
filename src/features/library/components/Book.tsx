@@ -30,8 +30,7 @@ export function Book({ book, isMoving = false, onOpen, onMenuOpen, onCancelMove 
 
   const handleMenuClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    // Якорь меню — под кнопкой с точками
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect(); // Якорь меню — под кнопкой с точками
     onMenuOpen({ x: rect.left, y: rect.bottom + 4 });
   };
 
@@ -53,14 +52,16 @@ export function Book({ book, isMoving = false, onOpen, onMenuOpen, onCancelMove 
       onMouseLeave={() => setHover(false)}
       style={{
         backgroundColor: book.color,
-        color: book.textColor ?? "var(--color-foreground)",
+        color: " #222",
+        //color: book.textColor ?? "var(--color-foreground)",
         // Локально переопределяем цвет «поверхности» для bevel'а .raised-button
         ["--color-surface" as string]: book.color,
       }}
       className={cn(
         "raised-button relative flex shrink-0 select-none cursor-pointer",
-        "w-[100px] h-[120px] rounded-[var(--radius-md)]",
-        "flex-col items-center justify-between p-2 text-center",
+        "w-[96px] h-[120px] rounded-[var(--radius-sm)]",
+        "flex-col items-center justify-between p-1.5 text-center",
+        "border-2 border-double border-black shadow-[0_0_8px_var(--color-shadow)]",
         // Подсветка режима перемещения
         isMoving && "ring-2 ring-primary shadow-[0_0_16px_var(--color-primary)]",
       )}
@@ -74,7 +75,9 @@ export function Book({ book, isMoving = false, onOpen, onMenuOpen, onCancelMove 
       </div>
 
       {/* Дата мелким шрифтом */}
-      <div className="text-[10px] opacity-70 shrink-0">{book.createdAt}</div>
+      <div className="text-[11px] opacity-60 shrink-0">
+        {book.createdAt}
+      </div>
 
       {/* Иконка меню (по hover, скрываем в режиме перемещения) */}
       {hover && !isMoving && (

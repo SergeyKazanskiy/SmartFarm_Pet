@@ -1,5 +1,6 @@
 "use client";
 
+import { BOOKSHELF_HEADER_BG_IMAGE } from "./types";
 import type { BookshelfProps } from "./types";
 import { Shelf } from "./components/Shelf";
 import { BookshelfBadge } from "./components/BookshelfBadge";
@@ -12,17 +13,20 @@ import { cn } from "@/utils/cn";
 
 export function Bookshelf({ bookshelf, className }: BookshelfProps) {
   return (
-    <div
+    <div data-material="wood-dark-brown"
       className={cn(
         "flex flex-col h-full min-h-0",
-        "rounded-[var(--radius-lg)] border border-border bg-surface",
+        "border border-border bg-surface",
         "shadow-[var(--shadow-md)]",
         className,
       )}
     >
       {/* Шапка шкафа: бейджик по центру */}
-      <div className="flex justify-center py-2 shrink-0">
-        <BookshelfBadge title={bookshelf.title} />
+      <div
+        className="flex justify-center py-2 shrink-0"
+        style={{ backgroundImage: BOOKSHELF_HEADER_BG_IMAGE, backgroundSize: "cover" }}
+      >
+        <BookshelfBadge bookshelfId={bookshelf.id} titleKey={bookshelf.titleKey} />
       </div>
 
       {/* Полки (скролл при переполнении) */}

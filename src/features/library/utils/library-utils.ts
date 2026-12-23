@@ -1,6 +1,6 @@
 // Чистые утилиты для работы с данными библиотеки.
 
-import type { BookshelfData, ShelfData, ShelfTitleKey } from "../types";
+import type { BookshelfData, ShelfData, ShelfTitleKey, DisciplineKey } from "../types";
 
 /** Генерация уникального ID (упрощённо, для прототипа). */
 export const generateId = (prefix: string): string =>
@@ -15,9 +15,9 @@ export const createEmptyShelf = (titleKey: ShelfTitleKey = "manuals"): ShelfData
 });
 
 /** Создать пустой шкаф с 3 полками по умолчанию. */
-export const createEmptyBookshelf = (title: string): BookshelfData => ({
+export const createEmptyBookshelf = (titleKey: DisciplineKey = "electric"): BookshelfData => ({
   id: generateId("bookshelf"),
-  title,
+  titleKey,
   shelves: [
     createEmptyShelf("manuals"),
     createEmptyShelf("textbooks"),

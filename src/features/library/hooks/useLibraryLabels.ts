@@ -3,7 +3,12 @@
 // Обёртка над useTranslations: возвращает только нужные строкам фичи.
 
 import { useTranslations } from "./useTranslations";
-import { SHELF_TITLE_ORDER, type ShelfTitleKey } from "../types";
+import {
+  SHELF_TITLE_ORDER,
+  DISCIPLINE_ORDER,
+  type ShelfTitleKey,
+  type DisciplineKey,
+} from "../types";
 
 export const useLibraryLabels = () => {
   const { str } = useTranslations();
@@ -16,14 +21,24 @@ export const useLibraryLabels = () => {
     {} as Record<ShelfTitleKey, string>,
   );
 
+  const disciplineTitles = DISCIPLINE_ORDER.reduce<Record<DisciplineKey, string>>(
+    (acc, key) => {
+      acc[key] = str(`bookshelf.titles.${key}`) ?? key;
+      return acc;
+    },
+    {} as Record<DisciplineKey, string>,
+  );
+
   return {
     shelfTitles,
+    disciplineTitles,
     shelfCollapse: str("shelf.collapse") ?? "Свернуть",
     shelfExpand: str("shelf.expand") ?? "Развернуть",
     shelfChooseTitle: str("shelf.chooseTitle") ?? "Название полки",
 
     bookMenuOpen: str("book.menu.open") ?? "Открыть",
     bookMenuEdit: str("book.menu.edit") ?? "Редактировать",
+    bookMenuDuplicate: str("book.menu.duplicate") ?? "Дублировать",
     bookMenuMove: str("book.menu.move") ?? "Переместить",
     bookMenuDelete: str("book.menu.delete") ?? "Удалить",
     bookConstructorCreate: str("book.constructor.titleCreate") ?? "Новая книга",
@@ -40,7 +55,6 @@ export const useLibraryLabels = () => {
     confirmConfirm: str("confirm.confirm") ?? "Удалить",
     confirmCancel: str("confirm.cancel") ?? "Отмена",
 
-    bookshelfDefaultTitle: str("bookshelf.defaultTitle") ?? "Шкаф",
     bookshelfNewShelfTitle: str("bookshelf.newShelfTitle") ?? "Новая полка",
   };
 };

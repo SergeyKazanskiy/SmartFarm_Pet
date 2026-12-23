@@ -33,19 +33,13 @@ export function LibraryView({ className }: Props) {
   return (
     <div
       className={cn(
-        "relative h-dvh w-full overflow-hidden pt-[60px] px-4 pb-4",
+        "relative h-dvh w-full overflow-hidden pt-[65px] px-4 pb-4",
         "bg-background text-foreground",
         className,
       )}
-      style={{
-        backgroundImage:
-          "var(--library-wallpaper, url('/images/library/wallpaper.jpg'))",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
     >
       {/* Горизонтальный ряд шкафов */}
-      <div className="flex gap-sm h-full overflow-x-auto">
+      <div className="flex h-full gap-0.1 overflow-x-auto">
         {bookshelves.map((b) => (
           <Bookshelf
             key={b.id}

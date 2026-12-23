@@ -2,10 +2,11 @@
 
 import { useLibraryState } from "../stores/useLibraryState";
 import { useLibraryLabels } from "../hooks/useLibraryLabels";
+import { duplicateBook } from "../stores/actions/library.actions";
 import { cn } from "@/utils/cn";
 
 /**
- * Popup-меню книги: «Открыть», «Редактировать», «Переместить», «Удалить».
+ * Popup-меню книги: «Открыть», «Редактировать», «Дублировать», «Переместить», «Удалить».
  * Позиционируется по координатам из menuAnchor (fixed поверх всего, z-40).
  */
 
@@ -22,6 +23,12 @@ export function BookMenu({ className }: Props) {
   const startMove = useLibraryState((s) => s.startMove);
 
   if (!target || !anchor) return null;
+
+  const handleDuplicate = () => {
+    if (target.bookId) {
+      duplicateBook(target.bookshelfId, target.shelfId, target.bookId);
+    }
+  };
 
   return (
     <div
@@ -53,6 +60,16 @@ export function BookMenu({ className }: Props) {
         onClick={() => openConstructor("edit", target)}
       >
         {labels.bookMenuEdit}
+      </button>
+
+      {/* Команда «Дублировать» */}
+      <button
+        type="button"
+        role="menuitem"
+        className="text-left text-xs px-2 py-1.5 rounded-[var(--radius-sm)] text-foreground hover:bg-accent hover:text-accent-foreground"
+        onClick={handleDuplicate}
+      >
+        {labels.bookMenuDuplicate}
       </button>
 
       {/* Команда «Переместить» */}

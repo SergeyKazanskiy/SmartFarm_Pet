@@ -1,7 +1,7 @@
 // Тестовые данные для библиотеки (пока нет API).
 // Грузятся один раз в index.tsx через useLibraryData._loadInitial.
 
-import type { BookshelfData, BookData, ShelfData, ShelfTitleKey } from "../types";
+import type { BookshelfData, BookData, ShelfData, ShelfTitleKey, DisciplineKey } from "../types";
 
 // Палитра обложек (те же цвета, что и в конструкторе книги)
 const COLORS = [
@@ -35,11 +35,11 @@ const mkShelf = (
 // Хелпер: шкаф с 3 полками
 const mkBookshelf = (
   id: string,
-  title: string,
+  titleKey: DisciplineKey,
   booksPerShelf: Array<Array<Omit<BookData, "id">>>,
 ): BookshelfData => ({
   id,
-  title,
+  titleKey,
   shelves: [
     mkShelf(`${id}_shelf_1`, "manuals", booksPerShelf[0] ?? []),
     mkShelf(`${id}_shelf_2`, "textbooks", booksPerShelf[1] ?? []),
@@ -49,7 +49,7 @@ const mkBookshelf = (
 
 // Исходные данные: 3 шкафа, часть полок заполнена
 export const mockLibraryData: BookshelfData[] = [
-  mkBookshelf("bs_1", "Электрика", [
+  mkBookshelf("bs_1", "electric", [
     [
       mkBook("ПУЭ 7", 0, "12.03.2024"),
       mkBook("Электротехника", 1, "05.06.2024"),
@@ -60,7 +60,7 @@ export const mockLibraryData: BookshelfData[] = [
     ],
     [],
   ]),
-  mkBookshelf("bs_2", "Сантехника", [
+  mkBookshelf("bs_2", "plumbing", [
     [
       mkBook("СП 30.13330", 4, "01.04.2024"),
     ],
@@ -69,7 +69,7 @@ export const mockLibraryData: BookshelfData[] = [
       mkBook("Водопровод и канализаци", 5, "14.05.2024"),
     ],
   ]),
-  mkBookshelf("bs_3", "Вентиляция", [
+  mkBookshelf("bs_3", "ventilation", [
     [],
     [],
     [mkBook("Тест переноса", 0, "22.12.2024")],   // ← книга на последней полке

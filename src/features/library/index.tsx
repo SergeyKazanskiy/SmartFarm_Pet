@@ -12,14 +12,15 @@ import { mockLibraryData } from "./tests/mockData";
 // Реэкспорт публичных сущностей
 export { useLibraryData } from "./stores/useLibraryData";
 export { useLibraryState } from "./stores/useLibraryState";
-export type { BookshelfData, ShelfData, BookData, ShelfTitleKey } from "./types";
-export { SHELF_TITLE_ORDER } from "./types";
+export type { BookshelfData, ShelfData, BookData, ShelfTitleKey, DisciplineKey } from "./types";
+export { SHELF_TITLE_ORDER, DISCIPLINE_ORDER } from "./types";
 
 /**
  * Главный компонент фичи: загружает mockData при первом монтировании
- * (флаг _initialized защищает от перезагрузки при повторных монтированиях,
- * например при навигации между страницами) и рендерит LibraryView.
+ * (флаг _initialized защищает от перезагрузки при повторных монтированиях)
+ * и рендерит LibraryView.
  */
+
 export function Library() {
   useEffect(() => {
     // TODO: заменить на загрузку с сервера (fetch / server action)

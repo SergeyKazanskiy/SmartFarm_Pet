@@ -29,8 +29,8 @@ export function BookPlaceholder({ hasPlus = true, isDropTarget = false, onClick 
       onClick={onClick}
       className={cn(
         "relative flex shrink-0 items-center justify-center",
-        "w-[100px] h-[120px] rounded-[var(--radius-md)]",
-        "border border-dashed border-border bg-muted/40",
+        "w-[96px] h-[120px] rounded-[var(--radius-md)]",
+        "bg-muted/20",
         "text-muted-foreground transition-all duration-fast",
         clickable && "cursor-pointer hover:bg-muted/70 hover:text-foreground",
         isDropTarget && "border-primary bg-primary/20 text-primary",

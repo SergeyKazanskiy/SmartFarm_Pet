@@ -15,6 +15,7 @@
     "menu": {
       "open": "Open",
       "edit": "Edit",
+      "duplicate": "Duplicate",
       "move": "Move",
       "delete": "Delete"
     },
@@ -36,7 +37,20 @@
     "cancel": "Cancel"
   },
   "bookshelf": {
-    "defaultTitle": "Bookshelf",
-    "newShelfTitle": "New shelf"
+    "newShelfTitle": "New shelf",
+    "titles": {
+      "electric": "Electrical",
+      "plumbing": "Plumbing",
+      "ventilation": "Ventilation",
+      "heating": "Heating",
+      "airConditioning": "Air conditioning",
+      "lowVoltage": "Low-voltage systems",
+      "fireSafety": "Fire safety",
+      "structures": "Building structures",
+      "finishing": "Finishing",
+      "roofing": "Roofing",
+      "facades": "Facades",
+      "landscaping": "Landscaping"
+    }
   }
 }

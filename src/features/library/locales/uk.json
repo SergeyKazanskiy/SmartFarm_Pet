@@ -15,6 +15,7 @@
     "menu": {
       "open": "Відкрити",
       "edit": "Редагувати",
+      "duplicate": "Дублювати",
       "move": "Перемістити",
       "delete": "Видалити"
     },
@@ -36,7 +37,20 @@
     "cancel": "Скасувати"
   },
   "bookshelf": {
-    "defaultTitle": "Шафа",
-    "newShelfTitle": "Нова полиця"
+    "newShelfTitle": "Нова полиця",
+    "titles": {
+      "electric": "Електрика",
+      "plumbing": "Сантехніка",
+      "ventilation": "Вентиляція",
+      "heating": "Опалення",
+      "airConditioning": "Кондиціонування",
+      "lowVoltage": "Слаботочні системи",
+      "fireSafety": "Пожежна безпека",
+      "structures": "Будівельні конструкції",
+      "finishing": "Оздоблювальні роботи",
+      "roofing": "Покрівля",
+      "facades": "Фасади",
+      "landscaping": "Благоустрій"
+    }
   }
 }

@@ -33,6 +33,7 @@ interface LibraryState {
   menuAnchor?: MenuAnchor;                    // Позиция popup-меню
   confirmTarget?: BookTarget;                 // Данные для ConfirmDeleteDialog
   shelfTitleTarget?: ShelfTarget;             // Открытый dropdown названия полки
+  bookshelfTitleTarget?: string;              // ID шкафа, у которого открыт dropdown названия
 
   movingBook?: BookTarget;                    // Книга в режиме перемещения
 
@@ -40,8 +41,10 @@ interface LibraryState {
   openMenu: (target: BookTarget, anchor: MenuAnchor) => void; // Открыть меню книги в точке anchor
   closeMenu: () => void;                      // Закрыть меню
   openConfirm: (target: BookTarget) => void;  // Открыть подтверждение удаления
-  openShelfTitle: (target: ShelfTarget) => void; // Открыть dropdown названия
-  closeShelfTitle: () => void;                // Закрыть dropdown
+  openShelfTitle: (target: ShelfTarget) => void; // Открыть dropdown названия полки
+  closeShelfTitle: () => void;                // Закрыть dropdown названия полки
+  openBookshelfTitle: (bookshelfId: string) => void; // Открыть dropdown названия шкафа
+  closeBookshelfTitle: () => void;            // Закрыть dropdown названия шкафа
   startMove: (target: BookTarget) => void;    // Начать перемещение книги
   cancelMove: () => void;                     // Отменить перемещение
 }
@@ -63,6 +66,8 @@ export const useLibraryState = create<LibraryState>((set) => ({
       constructorTarget: target,
       menuTarget: undefined,
       menuAnchor: undefined,
+      shelfTitleTarget: undefined,
+      bookshelfTitleTarget: undefined,
     });
 
     useOverlayStore.getState().openModal(BookConstructorModal, {
@@ -71,21 +76,55 @@ export const useLibraryState = create<LibraryState>((set) => ({
     });
   },
 
-  openMenu: (target, anchor) => set({ menuTarget: target, menuAnchor: anchor }),
+  openMenu: (target, anchor) =>
+    set({
+      menuTarget: target,
+      menuAnchor: anchor,
+      shelfTitleTarget: undefined,
+      bookshelfTitleTarget: undefined,
+    }),
   closeMenu: () => set({ menuTarget: undefined, menuAnchor: undefined }),
 
   openConfirm: (target) => {
     const { str } = getT();
-    set({ confirmTarget: target, menuTarget: undefined, menuAnchor: undefined });
+    set({
+      confirmTarget: target,
+      menuTarget: undefined,
+      menuAnchor: undefined,
+      shelfTitleTarget: undefined,
+      bookshelfTitleTarget: undefined,
+    });
     useOverlayStore.getState().openModal(ConfirmDeleteDialog, {
       size: "sm",
       title: str("confirm.deleteTitle") ?? "Удалить книгу?",
     });
   },
 
-  openShelfTitle: (target) => set({ shelfTitleTarget: target }),
+  openShelfTitle: (target) =>
+    set({
+      shelfTitleTarget: target,
+      bookshelfTitleTarget: undefined,
+      menuTarget: undefined,
+      menuAnchor: undefined,
+    }),
   closeShelfTitle: () => set({ shelfTitleTarget: undefined }),
 
-  startMove: (target) => set({ movingBook: target, menuTarget: undefined, menuAnchor: undefined }),
+  openBookshelfTitle: (bookshelfId) =>
+    set({
+      bookshelfTitleTarget: bookshelfId,
+      shelfTitleTarget: undefined,
+      menuTarget: undefined,
+      menuAnchor: undefined,
+    }),
+  closeBookshelfTitle: () => set({ bookshelfTitleTarget: undefined }),
+
+  startMove: (target) =>
+    set({
+      movingBook: target,
+      menuTarget: undefined,
+      menuAnchor: undefined,
+      shelfTitleTarget: undefined,
+      bookshelfTitleTarget: undefined,
+    }),
   cancelMove: () => set({ movingBook: undefined }),
 }));

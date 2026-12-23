@@ -7,13 +7,14 @@ import { cn } from "@/utils/cn";
 
 /**
  * Dropdown выбора предустановленного названия полки.
- * Содержимое зависит от shelfTitleTarget в useLibraryState.
+ * Клик по элементу — renameShelf + закрытие dropdown. Клик не всплывает
+ * наружу (чтобы не сворачивать полку при выборе названия).
  */
 
 interface Props {
   bookshelfId: string;       // ID шкафа
   shelfId: string;           // ID полки
-  className?: string;        // Доп. классы (позиционирование)
+  className?: string;        // Доп. классы
 }
 
 export function ShelfTitleSelect({ bookshelfId, shelfId, className }: Props) {
@@ -24,10 +25,12 @@ export function ShelfTitleSelect({ bookshelfId, shelfId, className }: Props) {
       role="menu"
       className={cn(
         "absolute z-30 min-w-[140px] flex flex-col",
-        "rounded-[var(--radius-md)] border border-border bg-popover shadow-[var(--shadow-lg)] p-1",
+        "rounded-[var(--radius-md)] border border-border bg-popover",
+        "shadow-[var(--shadow-lg)] p-1",
         className,
       )}
       onMouseDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
     >
       {SHELF_TITLE_ORDER.map((key: ShelfTitleKey) => (
         <button

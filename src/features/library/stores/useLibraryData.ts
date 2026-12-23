@@ -6,7 +6,13 @@
 // в конце массива шкафов всегда один пустой шкаф, минимум 3 полки / 3 шкафа.
 
 import { create } from "zustand";
-import type { BookshelfData, BookData, ShelfData, ShelfTitleKey } from "../types";
+import type {
+  BookshelfData,
+  BookData,
+  ShelfData,
+  ShelfTitleKey,
+  DisciplineKey,
+} from "../types";
 import { createEmptyBookshelf, createEmptyShelf } from "../utils";
 
 // ─── Нормализация при загрузке ──────────────────────────────────────────────
@@ -46,7 +52,7 @@ const normalizeBookshelves = (bookshelves: BookshelfData[]): BookshelfData[] => 
   const targetCount = Math.max(3, lastWithBooks + 2);
   if (normalized.length >= targetCount) return normalized;
   const extra = targetCount - normalized.length;
-  const additions = Array.from({ length: extra }, () => createEmptyBookshelf("Шкаф"));
+  const additions = Array.from({ length: extra }, () => createEmptyBookshelf("electric"));
   return [...normalized, ...additions];
 };
 
@@ -58,8 +64,8 @@ interface LibraryDataState {
 
   _loadInitial: (data: BookshelfData[]) => void;                                      // Загрузить исходные данные (нормализует инвариант)
 
-  bookshelf_add: (title?: string) => void;                                            // Добавить шкаф
-  bookshelf_rename: (id: string, title: string) => void;                              // Переименовать шкаф
+  bookshelf_add: (titleKey?: DisciplineKey) => void;                                  // Добавить шкаф
+  bookshelf_rename: (id: string, titleKey: DisciplineKey) => void;                    // Переименовать шкаф
   bookshelves_trimTrailing: () => void;                                               // Убрать хвостовые пустые шкафы (мин. 3)
 
   shelf_add: (bookshelfId: string) => void;                                           // Добавить полку
@@ -68,6 +74,7 @@ interface LibraryDataState {
   shelves_trimTrailing: (bookshelfId: string) => void;                                // Убрать хвостовые пустые полки в шкафу (мин. 3)
 
   book_add: (bookshelfId: string, shelfId: string, book: Omit<BookData, "id"> & { id?: string }) => void; // Добавить книгу
+  book_duplicate: (bookshelfId: string, shelfId: string, bookId: string) => void;     // Дублировать книгу (вставка после оригинала)
   book_update: (bookshelfId: string, shelfId: string, bookId: string, patch: Partial<BookData>) => void; // Обновить
   book_remove: (bookshelfId: string, shelfId: string, bookId: string) => void;        // Удалить
 }
@@ -83,12 +90,12 @@ export const useLibraryData = create<LibraryDataState>((set) => ({
       _initialized: true,
     }),
 
-  bookshelf_add: (title = "Шкаф") =>
-    set((s) => ({ bookshelves: [...s.bookshelves, createEmptyBookshelf(title)] })),
+  bookshelf_add: (titleKey = "electric") =>
+    set((s) => ({ bookshelves: [...s.bookshelves, createEmptyBookshelf(titleKey)] })),
 
-  bookshelf_rename: (id, title) =>
+  bookshelf_rename: (id, titleKey) =>
     set((s) => ({
-      bookshelves: s.bookshelves.map((b) => (b.id === id ? { ...b, title } : b)),
+      bookshelves: s.bookshelves.map((b) => (b.id === id ? { ...b, titleKey } : b)),
     })),
 
   bookshelves_trimTrailing: () =>
@@ -183,6 +190,33 @@ export const useLibraryData = create<LibraryDataState>((set) => ({
                     }
                   : sh,
               ),
+            }
+          : b,
+      ),
+    })),
+
+  book_duplicate: (bookshelfId, shelfId, bookId) =>
+    set((s) => ({
+      bookshelves: s.bookshelves.map((b) =>
+        b.id === bookshelfId
+          ? {
+              ...b,
+              shelves: b.shelves.map((sh) => {
+                if (sh.id !== shelfId) return sh;
+                const idx = sh.books.findIndex((bk) => bk.id === bookId);
+                if (idx === -1) return sh;
+
+                const original = sh.books[idx];
+                const copy: BookData = {
+                  ...original,
+                  id: `book_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+                  title: `${original.title} -v2`,
+                };
+                // Вставляем копию сразу после оригинала
+                const next = [...sh.books];
+                next.splice(idx + 1, 0, copy);
+                return { ...sh, books: next };
+              }),
             }
           : b,
       ),

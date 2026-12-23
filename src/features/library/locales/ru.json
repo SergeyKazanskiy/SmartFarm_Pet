@@ -15,6 +15,7 @@
     "menu": {
       "open": "Открыть",
       "edit": "Редактировать",
+      "duplicate": "Дублировать",
       "move": "Переместить",
       "delete": "Удалить"
     },
@@ -36,7 +37,20 @@
     "cancel": "Отмена"
   },
   "bookshelf": {
-    "defaultTitle": "Шкаф",
-    "newShelfTitle": "Новая полка"
+    "newShelfTitle": "Новая полка",
+    "titles": {
+      "electric": "Электрика",
+      "plumbing": "Сантехника",
+      "ventilation": "Вентиляция",
+      "heating": "Отопление",
+      "airConditioning": "Кондиционирование",
+      "lowVoltage": "Слаботочные системы",
+      "fireSafety": "Пожарная безопасность",
+      "structures": "Строительные конструкции",
+      "finishing": "Отделочные работы",
+      "roofing": "Кровля",
+      "facades": "Фасады",
+      "landscaping": "Благоустройство"
+    }
   }
 }
