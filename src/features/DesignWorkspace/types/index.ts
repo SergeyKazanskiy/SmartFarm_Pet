@@ -1,0 +1,52 @@
+// Реэкспорт типов и констант фичи «DesignWorkspace».
+
+export type {
+    WorkspaceMode,
+    RoleKey,
+    StatusKey,
+    DesignFile,
+    DesignAsset,
+    RoleTask,
+    DesignTask,
+    TaskData,
+    TraceTaskData,
+    EmptyTaskData,
+    Trace,
+    PlanLayer,
+    PlanElement,
+    DesignWorkspaceProps,
+    TraySectionDef,
+  } from "./feature";
+  
+  export {
+    WORLD_DEFAULT_W,
+    WORLD_DEFAULT_H,
+    WORLD_MIN_SIZE_M,
+    WORLD_FIT_PADDING,
+    GRID_STEPS_CM,
+    GRID_STEPS_M,
+    MIN_GRID_STEP_M,
+    JOYSTICK_REPEAT_DELAY_MS,
+    JOYSTICK_REPEAT_INTERVAL_MS,
+    POINT_SIZE_PX,
+    LABEL_FONT_SIZE_PX,
+    LABEL_PADDING_PX,
+    LABEL_HANDLE_SIZE_PX,
+    TRACE_STROKE_PX,
+    TRACE_SELECTED_GLOW_PX,
+    TRACE_COLOR_VARS,
+    TRACE_COLOR_BG_CLASSES,
+    TRAY_SECTIONS,
+    DEFAULT_SECTION_KEY,
+    TRACE_LETTERS,
+    ROLE_DEFS,
+    DEFAULT_ROLE_COLOR,
+    STATUS_DEFS,
+    NEW_TRACE_DEFAULTS,
+    LEFT_COLUMN_WIDTH_PX,
+    ROLES_STRIP_HEIGHT_PX,
+    PHONE_EDIT_PANEL_ANIM_MS,
+    WORLD_MAX_VIEW_W,
+  } from "./constants";
+  
+  export type { RoleDef } from "./constants";

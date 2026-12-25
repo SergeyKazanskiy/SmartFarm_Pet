@@ -10,7 +10,7 @@ import type { FlowId } from "@/settings/flows";
 const VIEW_COMPONENTS = {
   initial:      { schema: dynamic(() => import("@/features/flow-tabs/InitialSchemaView")) },
   design:       {
-    schema:  dynamic(() => import("@/features/flow-tabs/DesignSchemaView")),
+    schema:  dynamic(() => import("@/features/DesignWorkspace/tests/TestDesignWorkspace")),
     model3d: dynamic(() => import("@/features/flow-tabs/DesignModel3DView")),
     bpmn:    dynamic(() => import("@/features/flow-tabs/DesignBpmnView")),
   },

@@ -1,0 +1,60 @@
+{
+    "common": {
+      "addRole": "Додати роль",
+      "assign": "Призначити",
+      "moveLeft": "Перемістити вліво",
+      "moveRight": "Перемістити вправо",
+      "delete": "Видалити",
+      "edit": "Редагувати",
+      "save": "Зберегти",
+      "done": "Робота виконана",
+      "emptyRole": "Роль не вибрана",
+      "emptyTask": "Задача ще не налаштована",
+      "taskEmpty": "Немає даних задачі",
+      "roleMenu": "Меню ролі"
+    },
+    "roles": {
+      "traces": "Траси",
+      "lighting": "Освітлення",
+      "signaling": "Сигналізація"
+    },
+    "statuses": {
+      "not_started": "Не розпочата",
+      "in_progress": "В роботі",
+      "on_review": "На перевірці",
+      "done": "Готово",
+      "blocked": "Заблокована",
+      "paused": "Призупинена"
+    },
+    "viewer": {
+      "grid": "Сітка",
+      "gridNone": "—",
+      "file": "Файл",
+      "path": "Шлях",
+      "stub": "План не завантажено"
+    },
+    "traces": {
+      "title": "Траси",
+      "add": "Додати трасу",
+      "empty": "Трас поки немає",
+      "start": "Початок",
+      "end": "Кінець",
+      "color": "Колір",
+      "section": "Перетин",
+      "startLetter": "Літера початку",
+      "endLetter": "Літера кінця",
+      "pointStart": "Початок",
+      "pointEnd": "Кінець",
+      "duplicate": "Дублікат траси",
+      "emptyHint": "Натисніть «+», щоб додати трасу"
+    },
+    "task": {
+      "toggleDescription": "Показати опис"
+    },
+    "phone": {
+        "editPanelStub": "Налаштування форми та інструментів — скоро",
+        "selectRole": "Виберіть роль",
+        "selectTrace": "Виберіть трасу",
+        "description": "Опис"
+      }
+  }

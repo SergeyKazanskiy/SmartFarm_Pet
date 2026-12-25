@@ -1,0 +1,60 @@
+{
+    "common": {
+      "addRole": "Add role",
+      "assign": "Assign",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "delete": "Delete",
+      "edit": "Edit",
+      "save": "Save",
+      "done": "Work done",
+      "emptyRole": "No role selected",
+      "emptyTask": "Task not configured yet",
+      "taskEmpty": "No task data",
+      "roleMenu": "Role menu"
+    },
+    "roles": {
+      "traces": "Traces",
+      "lighting": "Lighting",
+      "signaling": "Signaling"
+    },
+    "statuses": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "on_review": "On review",
+      "done": "Done",
+      "blocked": "Blocked",
+      "paused": "Paused"
+    },
+    "viewer": {
+      "grid": "Grid",
+      "gridNone": "—",
+      "file": "File",
+      "path": "Path",
+      "stub": "Plan not loaded"
+    },
+    "traces": {
+      "title": "Traces",
+      "add": "Add trace",
+      "empty": "No traces yet",
+      "start": "Start",
+      "end": "End",
+      "color": "Color",
+      "section": "Section",
+      "startLetter": "Start letter",
+      "endLetter": "End letter",
+      "pointStart": "Start",
+      "pointEnd": "End",
+      "duplicate": "Duplicate trace",
+      "emptyHint": "Click «+» to add a trace" 
+    },
+    "task": {
+      "toggleDescription": "Show description"
+    },
+    "phone": {
+        "editPanelStub": "Form and tools configuration — coming soon",
+        "selectRole": "Select a role",
+        "selectTrace": "Select a trace",
+        "description": "Description"
+      }
+  }

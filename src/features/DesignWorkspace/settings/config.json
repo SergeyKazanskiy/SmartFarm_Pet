@@ -1,0 +1,42 @@
+{
+    "world": {
+      "defaultWidthM": 50,
+      "defaultHeightM": 40,
+      "minSizeM": 10,
+      "maxViewWidthM": 200,
+      "fitPadding": 0.1
+    },
+    "grid": {
+      "stepsCm": [10, 25, 50, 100],
+      "defaultStepCm": 10
+    },
+    "trace": {
+      "letters": ["A", "B", "C", "D", "E", "F", "G", "H"],
+      "sections": [
+        { "key": "s50x50", "label": "50×50", "width": 50, "height": 50 },
+        { "key": "s100x50", "label": "100×50", "width": 100, "height": 50 },
+        { "key": "s100x100", "label": "100×100", "width": 100, "height": 100 },
+        { "key": "s150x50", "label": "150×50", "width": 150, "height": 50 },
+        { "key": "s200x100", "label": "200×100", "width": 200, "height": 100 }
+      ],
+      "colors": 6
+    },
+    "roles": ["traces", "lighting", "signaling"],
+    "statuses": [
+      "not_started",
+      "in_progress",
+      "on_review",
+      "done",
+      "blocked",
+      "paused"
+    ],
+    "joy": {
+      "repeatDelayMs": 400,
+      "repeatIntervalMs": 80
+    },
+    "layout": {
+      "leftColumnWidthPx": 320,
+      "rolesStripHeightPx": 120,
+      "editPanelAnimMs": 300
+    }
+  }
