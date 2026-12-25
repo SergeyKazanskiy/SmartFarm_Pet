@@ -25,6 +25,7 @@ export function Viewer({ asset }: Props) {
   const gridStepCm = useDesignerState((s) => s.gridStepCm);
   const selectedRoleId = useDesignerState((s) => s.selectedRoleId);
   const selectedTraceId = useDesignerState((s) => s.selectedTraceId);
+  const selectedPoint = useDesignerState((s) => s.selectedPoint); // ← добавить в селекторы
 
   const selectedRole = asset.roles.find((r) => r.id === selectedRoleId);
   const traces =
@@ -66,6 +67,7 @@ export function Viewer({ asset }: Props) {
                 trace={t}
                 isSelected={t.id === selectedTraceId}
                 isDuplicate={dupIds.has(t.id)}
+                selectedPoint={t.id === selectedTraceId ? selectedPoint : undefined} // ← вот это важно
               />
             ))}
         </PlanViewer>

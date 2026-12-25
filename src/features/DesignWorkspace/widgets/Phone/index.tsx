@@ -1,6 +1,8 @@
 "use client";
 
-// Виджет «Телефон»: шапка, описание, контент, панель инструментов (всегда в work).
+// Виджет «Телефон»: корпус-смартфон фиксированной высоты (заполняет пространство
+// от панели ролей до низа). Внутри: спикер, шапка, описание, скролл-контент,
+// панель инструментов (прижата к низу), нижний индикатор.
 
 import type { RoleTask, DesignAsset } from "../../types";
 import { useDesignerState } from "../../stores/useDesignerState";
@@ -10,10 +12,6 @@ import { TaskDescription } from "./components/TaskDescription";
 import { TaskContent } from "./components/TaskContent";
 import { EditPanel } from "./components/EditPanel";
 import { cn } from "@/utils/cn";
-
-/**
- * «Телефон»: шапка + описание + скролл-контент + панель инструментов внизу.
- */
 
 interface Props {
   role?: RoleTask;
@@ -42,25 +40,37 @@ export function Phone({ role, onSave, className }: Props) {
   return (
     <div
       className={cn(
+        // Корпус: фикс. высота (flex-1), скруглённые углы, двойной бордер
         "flex-1 flex flex-col min-h-0 overflow-hidden",
-        "rounded-[var(--radius-lg)] border border-border",
-        "bg-surface shadow-[var(--shadow-md)]",
+        "rounded-[28px] border-2 border-border",
+        "bg-surface shadow-[var(--shadow-lg)]",
+        "mx-2 my-2",
         className,
       )}
     >
+      {/* Спикер (декоративный) */}
+      <div className="flex items-center justify-center pt-2 pb-1 shrink-0">
+        <div className="w-14 h-1 rounded-full bg-border" />
+      </div>
+
       {/* Шапка */}
       <PhoneHeader role={role} onSave={onSave} />
 
       {/* Описание */}
       <TaskDescription roleId={role.id} description={role.task.description} />
 
-      {/* Контент (скролл) */}
+      {/* Контент — скролл (занимает всё до панели) */}
       <div className="flex-1 min-h-0 overflow-y-auto">
         <TaskContent role={role} />
       </div>
 
-      {/* Панель инструментов (всегда открыта в work) */}
+      {/* Панель инструментов — прижата к низу, всегда открыта в work */}
       {mode === "work" && <EditPanel trace={trace} />}
+
+      {/* Нижний индикатор (декоративный) */}
+      <div className="flex items-center justify-center pt-1 pb-2 shrink-0">
+        <div className="w-24 h-1 rounded-full bg-border" />
+      </div>
     </div>
   );
 }

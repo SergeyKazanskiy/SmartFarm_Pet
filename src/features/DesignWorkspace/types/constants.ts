@@ -117,6 +117,6 @@ export const NEW_TRACE_DEFAULTS = {
 // ─── Размеры зон (desktop) ───
 
 export const LEFT_COLUMN_WIDTH_PX = 320; // ширина левой колонки (роли + телефон)
-export const ROLES_STRIP_HEIGHT_PX = 120; // высота зоны ролей
+export const ROLES_STRIP_HEIGHT_PX = 96; // высота зоны ролей
 export const PHONE_EDIT_PANEL_ANIM_MS = 300; // длительность выезда панели «Редактировать»
 export const WORLD_MAX_VIEW_W = 200; // Макс. ширина viewBox (макс. zoom out), м

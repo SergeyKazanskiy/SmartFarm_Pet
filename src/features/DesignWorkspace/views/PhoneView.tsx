@@ -4,20 +4,15 @@
 
 import type { RoleTask, DesignAsset } from "../types";
 import { Phone } from "../widgets/Phone";
-import { cn } from "@/utils/cn";
-
-/**
- * Обёртка Phone в левой колонке (под рядом ролей).
- */
 
 interface Props {
-  role?: RoleTask;                        // Роль-задача
-  onSave?: (asset: DesignAsset) => void;  // Колбэк сохранения
+  role?: RoleTask;
+  onSave?: (asset: DesignAsset) => void;
 }
 
 export function PhoneView({ role, onSave }: Props) {
   return (
-    <div className={cn("flex-1 min-h-0 p-2 flex")}>
+    <div className="flex-1 min-h-0 flex">
       <Phone role={role} onSave={onSave} />
     </div>
   );
