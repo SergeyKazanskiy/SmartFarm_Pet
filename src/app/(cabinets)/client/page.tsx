@@ -11,7 +11,7 @@ const VIEW_COMPONENTS = {
   initial:      { schema: dynamic(() => import("@/features/flow-tabs/InitialSchemaView")) },
   design:       {
     schema:  dynamic(() => import("@/features/DesignWorkspace/tests/TestDesignWorkspace")),
-    model3d: dynamic(() => import("@/features/flow-tabs/DesignModel3DView")),
+    model3d: dynamic(() => import("@/features/InstallWorkspace/tests/TestInstallWorkspace")),
     bpmn:    dynamic(() => import("@/features/flow-tabs/DesignBpmnView")),
   },
   production:   {

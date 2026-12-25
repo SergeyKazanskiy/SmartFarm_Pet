@@ -1,0 +1,33 @@
+{
+    "common": {
+        "done": "Done",
+        "emptyRole": "Role not selected",
+        "emptyTask": "No task data"
+    },
+    "roles": {
+        "traces": "Traces",
+        "lighting": "Lighting",
+        "signaling": "Signaling"
+    },
+    "statuses": {
+        "not_started": "Not started",
+        "in_progress": "In progress",
+        "on_review": "On review",
+        "done": "Done",
+        "blocked": "Blocked",
+        "paused": "Paused"
+    },
+    "viewer": {
+        "file": "File",
+        "stub": "Plan not loaded"
+    },
+    "traces": {
+        "empty": "No traces"
+    },
+    "task": {
+        "toggleDescription": "Show description"
+    },
+    "phone": {
+        "selectRole": "Select a role"
+    }
+  }

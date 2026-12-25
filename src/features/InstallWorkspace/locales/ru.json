@@ -1,0 +1,33 @@
+{
+  "common": {
+    "done": "Выполнено",
+    "emptyRole": "Роль не выбрана",
+    "emptyTask": "Нет данных задачи"
+  },
+  "roles": {
+    "traces": "Трассы",
+    "lighting": "Освещение",
+    "signaling": "Сигнализация"
+  },
+  "statuses": {
+    "not_started": "Не начата",
+    "in_progress": "В работе",
+    "on_review": "На проверке",
+    "done": "Готово",
+    "blocked": "Заблокирована",
+    "paused": "Приостановлена"
+  },
+  "viewer": {
+    "file": "Файл",
+    "stub": "План не загружен"
+  },
+  "traces": {
+    "empty": "Трасс нет"
+  },
+  "task": {
+    "toggleDescription": "Показать описание"
+  },
+  "phone": {
+    "selectRole": "Выберите роль"
+  }
+}

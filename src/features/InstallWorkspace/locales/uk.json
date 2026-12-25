@@ -1,0 +1,33 @@
+{
+    "common": {
+        "done": "Виконано",
+        "emptyRole": "Роль не вибрана",
+        "emptyTask": "Немає даних задачі"
+    },
+    "roles": {
+        "traces": "Траси",
+        "lighting": "Освітлення",
+        "signaling": "Сигналізація"
+    },
+    "statuses": {
+        "not_started": "Не розпочата",
+        "in_progress": "В роботі",
+        "on_review": "На перевірці",
+        "done": "Готово",
+        "blocked": "Заблокована",
+        "paused": "Призупинена"
+    },
+    "viewer": {
+        "file": "Файл",
+        "stub": "План не завантажено"
+    },
+    "traces": {
+        "empty": "Трас поки немає"
+    },
+    "task": {
+        "toggleDescription": "Показати опис"
+    },
+    "phone": {
+        "selectRole": "Виберіть роль"
+    }
+  }
