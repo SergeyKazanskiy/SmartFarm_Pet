@@ -1,0 +1,10 @@
+{
+    "actions": {
+      "back": "Back"
+    },
+    "labels": {
+      "catalogAria": "Smart Farm solutions catalog",
+      "categoriesAria": "Workpiece categories",
+      "typesAria": "Product types"
+    }
+  }

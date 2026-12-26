@@ -1,0 +1,10 @@
+{
+    "actions": {
+      "back": "Назад"
+    },
+    "labels": {
+      "catalogAria": "Каталог технічних рішень Smart Farm",
+      "categoriesAria": "Категорії заготовок",
+      "typesAria": "Типи продукту"
+    }
+  }

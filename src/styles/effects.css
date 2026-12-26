@@ -63,3 +63,16 @@
     0%, 100% { filter: brightness(1); }
     50%      { filter: brightness(calc(1 + 0.12 * var(--intensity-scale))); }
   }
+
+  /* @keyframes wing-enter {
+    from {
+      opacity: 0;
+      transform: translateX(var(--wing-enter-x, 0px)) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0px) scale(1);
+    }
+  }
+  [data-wing-side="left"] { --wing-enter-x: 220px; }
+  [data-wing-side="right"] { --wing-enter-x: -220px; } */
