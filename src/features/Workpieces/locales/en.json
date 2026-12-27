@@ -2,9 +2,28 @@
     "actions": {
       "back": "Back"
     },
+    "categories": {
+      "rabbits": "Rabbit Hutches",
+      "greenhouses": "Greenhouses",
+      "poultry": "Poultry Houses",
+      "elevators": "Elevators",
+      "gazebos": "Bazebos",
+      "playgrounds": "Playgrounds"
+    },
     "labels": {
-      "catalogAria": "Smart Farm solutions catalog",
+      "catalogAria": "Workpieces catalog",
       "categoriesAria": "Workpiece categories",
-      "typesAria": "Product types"
+      "typesAria": "Workpiece types",
+      "back": "Back",
+      "addToProject": "Add to project",
+      "view2d": "2D",
+      "view3d": "3D",
+      "properties": "Properties",
+      "property": "Property",
+      "value": "Value",
+      "productsListAria": "Products list",
+      "ifcPlaceholderTitle": "3D IFC Viewer (placeholder)",
+      "ifcPlaceholderHint": "Mock IFC model rendering will be connected later",
+      "ifcSource": "IFC source"
     }
   }

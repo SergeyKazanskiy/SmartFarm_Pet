@@ -18,7 +18,7 @@ export function StageViewport({ children, ariaLabel, backdropStyle, className }:
       aria-label={ariaLabel}
       style={backdropStyle}
       className={cn(
-        "relative w-full h-full min-h-[720px] overflow-hidden",
+        "relative w-full h-full min-h-dvh overflow-hidden overscroll-none",
         "bg-background text-foreground",
         className,
       )}

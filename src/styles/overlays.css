@@ -73,3 +73,30 @@
     animation: none;
   }
 }
+
+/* Градиенты каталога Workpieces: в светлой теме от светлого к тёмному, в .dark — наоборот */
+:root {
+  --wp-stage-gradient: radial-gradient(
+    circle at center,
+    color-mix(in oklch, var(--color-primary), black 20%) 0%,
+    color-mix(in oklch, var(--color-primary), white 35%) 100%
+  );
+  --wp-card-gradient: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-primary), white 22%) 0%,
+    color-mix(in oklch, var(--color-primary), black 28%) 100%
+  );
+}
+
+.dark {
+  --wp-stage-gradient: radial-gradient(
+    circle at center,
+    color-mix(in oklch, var(--color-primary), white 30%) 0%,
+    color-mix(in oklch, var(--color-primary), black 35%) 100%
+  );
+  --wp-card-gradient: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-primary), black 28%) 0%,
+    color-mix(in oklch, var(--color-primary), white 22%) 100%
+  );
+}

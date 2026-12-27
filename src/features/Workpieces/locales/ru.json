@@ -2,9 +2,28 @@
     "actions": {
       "back": "Назад"
     },
+    "categories": {
+      "rabbits": "Крольчатники",
+      "greenhouses": "Теплицы",
+      "poultry": "Птичники",
+      "elevators": "Элеваторы",
+      "gazebos": "Беседки",
+      "playgrounds": "Игровые площадки"
+    },
     "labels": {
-      "catalogAria": "Каталог технических решений Smart Farm",
+      "catalogAria": "Каталог заготовок",
       "categoriesAria": "Категории заготовок",
-      "typesAria": "Типы продукта"
+      "typesAria": "Типы заготовок",
+      "back": "Назад",
+      "addToProject": "Добавить в проект",
+      "view2d": "2D",
+      "view3d": "3D",
+      "properties": "Характеристики",
+      "property": "Свойство",
+      "value": "Значение",
+      "productsListAria": "Список продуктов",
+      "ifcPlaceholderTitle": "3D IFC Viewer (заглушка)",
+      "ifcPlaceholderHint": "Отображение мок-модели IFC будет подключено позже",
+      "ifcSource": "Источник IFC"
     }
   }

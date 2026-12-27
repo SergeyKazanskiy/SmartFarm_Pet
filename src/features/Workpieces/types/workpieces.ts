@@ -1,47 +1,59 @@
-/* Типы доменной модели и машины состояний фичи Workpieces */
+/* Модели данных и типы состояний фичи Workpieces */
 
-export type WorkpiecesLevel = 1 | 2 | 3; // Текущий уровень каталога
+export type WorkpiecesLevel = 1 | 2 | 3; // Уровень вложенности каталога
 
 export type TransitionPhase =
-  | "idle" // Спокойное состояние без анимаций
-  | "exiting" // Анимация выхода текущего слоя (следующий слой готовится снизу с opacity: 0)
-  | "crossfading" // Кроссфейд opacity между текущим и новым слоями
-  | "entering"; // Анимация входа нового слоя
+  | "idle"
+  | "exiting"
+  | "crossfading"
+  | "entering"; // Фаза анимации перехода
 
-export type TransitionDirection = "forward" | "backward"; // Направление перехода
+export type TransitionDirection = "forward" | "backward"; // Направление навигации
+
+export type DetailViewMode = "2d" | "3d"; // Режим просмотра на 3-м уровне
 
 export interface OriginRect {
-  left: number; // Левая граница выбранной ячейки относительно сцены
-  top: number; // Верхняя граница выбранной ячейки относительно сцены
-  width: number; // Ширина выбранной ячейки
-  height: number; // Высота выбранной ячейки
+  left: number; // Координата X левого края
+  top: number; // Координата Y верхнего края
+  width: number; // Ширина элемента
+  height: number; // Высота элемента
+}
+
+export interface ProductProperty {
+  label: string; // Название свойства
+  value: string; // Значение свойства
+}
+
+export interface ProductItem {
+  id: string; // Идентификатор продукта внутри типа
+  title: string; // Краткое название для списка в aside
+  fullTitle: string; // Развёрнутое название для верхней панели
+  imageSrc: string; // Путь к изображению для 2D-режима
+  description?: string; // Опциональное описание
+  properties: ProductProperty[]; // Неизменяемые свойства (свойство / значение)
+  ifcUrl: string; // Mock-путь к IFC-файлу на сервере
 }
 
 export interface ProductTypeItem {
-  id: string; // Уникальный идентификатор типа продукта
-  title: string; // Название типа (например: «Арочная», «Двускатная»)
-  imageSrc: string; // Путь к изображению в папке public
-  description?: string; // Краткая подпись (опционально)
+  id: string; // Идентификатор типа продукта
+  title: string; // Название типа для «бабочки» и заголовка aside
+  imageSrc: string; // Изображение карточки на 2-м уровне
+  description?: string; // Краткое описание типа
+  products: ProductItem[]; // Список продуктов для 3-го уровня
 }
 
 export interface WorkpieceCategory {
-  id: string; // Уникальный идентификатор категории
-  title: string; // Одно слово для сетки первого уровня
-  note?: string; // Небольшой второстепенный текст над кнопкой («голова» бабочки)
-  types: ProductTypeItem[]; // Типы продуктов (по умолчанию 4–6 шт., раскладываются на 2 крыла)
+  id: string; // Название категории на английском (совпадает с locales categories.<id>)
+  title?: string; // Фолбэк, если перевод не найден
+  note?: string; // Текст над кнопкой («голова» бабочки)
+  emblemSrc?: string; // Изображение без фона под кнопкой
+  emblemAlt?: string; // Подпись эмблемы
+  types: ProductTypeItem[]; // Типы продуктов
 }
 
 export interface WorkpiecesProps {
-  className?: string; // Дополнительные классы для корневого контейнера
-  categories?: WorkpieceCategory[]; // Внешние данные (если не переданы — берутся моки)
-  onSelectType?: (categoryId: string, typeId: string) => void; // Колбэк клика по карточке 2-го уровня (задел под 3-й уровень)
+  className?: string; // Дополнительные классы контейнера
+  categories?: WorkpieceCategory[]; // Внешний список категорий (если не передан — mock)
+  onSelectType?: (categoryId: string, typeId: string) => void; // Колбэк выбора типа
+  onAddToProject?: (categoryId: string, typeId: string, productId: string) => void; // Добавление в проект
 }
-
-export interface WorkpieceCategory {
-    id: string; // Уникальный идентификатор категории
-    title: string; // Одно слово для сетки первого уровня
-    note?: string; // Текст над кнопкой («голова» бабочки)
-    emblemSrc?: string; // Изображение без фона под кнопкой (например, кролик)
-    emblemAlt?: string; // Подпись эмблемы
-    types: ProductTypeItem[]; // Типы продуктов
-  }

@@ -1,23 +1,23 @@
-/* Хранилище состояния машины переходов уровней (без персиста) */
-
 import { create } from "zustand";
-import type {
-  OriginRect,
-  TransitionDirection,
-  TransitionPhase,
-  WorkpiecesLevel,
-} from "../types";
+import type { DetailViewMode, OriginRect, TransitionDirection, TransitionPhase, WorkpiecesLevel } from "../types";
 
-interface WorkpiecesUIState {
-  currentLevel: WorkpiecesLevel; // Активный уровень на верхнем слое
-  incomingLevel: WorkpiecesLevel | null; // Готовящийся уровень под текущим слоем
-  selectedCategoryId: string | null; // Выбранная категория для 2-го уровня
-  selectedTypeId: string | null; // Выбранный тип продукта (задел под 3-й уровень)
-  phase: TransitionPhase; // Текущая фаза машины состояний
-  direction: TransitionDirection; // Направление перехода (вперёд / назад)
-  originRect: OriginRect | null; // Геометрия выбранной ячейки для морфинга
-  setPatch: (patch: Partial<WorkpiecesUIState>) => void; // Атомарное обновление среза состояния
-  reset: () => void; // Сброс к начальному состоянию 1-го уровня
+/**
+ * Хранилище состояний
+ */ 
+
+export interface WorkpiecesStateStore {
+  currentLevel: WorkpiecesLevel; // Текущий уровень
+  incomingLevel: WorkpiecesLevel | null; // Следующий уровень
+  selectedCategoryId: string | null; // Id выбранной категории
+  selectedTypeId: string | null; // Id выбранного типа
+  selectedProductId: string | null; // Id выбранного продукта
+  detailViewMode: DetailViewMode; // 2d/3d режим просмотра продукта
+  originRect: OriginRect | null;
+  phase: TransitionPhase; // Текущая фаза анимации
+  direction: TransitionDirection; // Текущее направление для анимации
+
+  setPatch: (patch: Partial<Omit<WorkpiecesStateStore, "setPatch" | "reset">>) => void;
+  reset: () => void;
 }
 
 const initialState = {
@@ -25,13 +25,16 @@ const initialState = {
   incomingLevel: null as WorkpiecesLevel | null,
   selectedCategoryId: null as string | null,
   selectedTypeId: null as string | null,
+  selectedProductId: null as string | null,
+  detailViewMode: "2d" as DetailViewMode,
+  originRect: null as OriginRect | null,
   phase: "idle" as TransitionPhase,
   direction: "forward" as TransitionDirection,
-  originRect: null as OriginRect | null,
 };
 
-export const useWorkpiecesState = create<WorkpiecesUIState>((set) => ({
+export const useWorkpiecesState = create<WorkpiecesStateStore>((set) => ({
   ...initialState,
+  
   setPatch: (patch) => set((state) => ({ ...state, ...patch })),
   reset: () => set(initialState),
 }));

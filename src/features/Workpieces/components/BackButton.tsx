@@ -26,8 +26,8 @@ export function BackButton({ disabled = false, onClick, className }: Props) {
         "raised-button inline-flex items-center gap-xs px-4 py-2",
         "rounded-[var(--radius-md)] border border-border",
         "bg-surface text-foreground text-sm font-[var(--font-weight-medium)]",
-        "duration-fast ease-[var(--ease-out-expo)]",
-        disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
+        "duration-slow ease-[var(--ease-in-out-soft)]",
+        disabled ? "opacity-2 cursor-not-allowed" : "opacity-80 cursor-pointer hover:bg-surface-hover",
         className,
       )}
     >

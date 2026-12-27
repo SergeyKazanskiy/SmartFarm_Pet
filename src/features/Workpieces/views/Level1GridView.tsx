@@ -2,11 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { cn } from "@/utils/cn";
-import {
-  CATEGORY_GRADIENT_LIGHT,
-  EXIT_DURATION_MS,
-  GRID_COLUMNS,
-} from "../types";
+import { EXIT_DURATION_MS, GRID_COLUMNS } from "../types";
 import type { OriginRect, WorkpieceCategory } from "../types";
 import { CategoryCell } from "../components/CategoryCell";
 import { useTranslations } from "../hooks/useTranslations";
@@ -25,14 +21,7 @@ interface Props {
   onSelectCategory: (categoryId: string, rect: OriginRect) => void; // Колбэк клика по ячейке
 }
 
-export function Level1GridView({
-  categories,
-  selectedCategoryId,
-  isExiting,
-  isEntering = false,
-  originRect,
-  onSelectCategory,
-}: Props) {
+export function Level1GridView({ categories, selectedCategoryId, isExiting, isEntering = false, originRect, onSelectCategory }: Props) {
   const t = useTranslations();
   const [revealed, setRevealed] = useState(!isEntering); // Для плавного fade-in при возврате
 
@@ -61,7 +50,7 @@ export function Level1GridView({
   const targetOpacity = isExiting ? 0 : isEntering ? (revealed ? 1 : 0) : 1;
 
   const wrapperStyle: CSSProperties = {
-    background: CATEGORY_GRADIENT_LIGHT, // Весь фон 1-й страницы под карточками — градиент
+    background: "var(--wp-stage-gradient)",
     opacity: targetOpacity,
     transitionProperty: "opacity",
     transitionDuration: `${EXIT_DURATION_MS}ms`,

@@ -1,30 +1,54 @@
-/* Локальный словарь фичи Workpieces (ru / en / uk) */
+"use client";
 
+import { useEffect, useState } from "react";
+import { useLanguageStore } from "@/stores/useLanguageStore";
+import type { WorkpieceCategory } from "../types";
 import ru from "../locales/ru.json";
 import en from "../locales/en.json";
 import uk from "../locales/uk.json";
 
-type Locale = "ru" | "en" | "uk";
-type Dict = Record<string, unknown>;
+export type LocaleCode = "ru" | "en" | "uk";
 
-const dicts: Record<Locale, Dict> = { ru, en, uk };
+const DEFAULT_LOCALE: LocaleCode = "ru";
+const translations: Record<LocaleCode, Record<string, unknown>> = { ru, en, uk };
 
-function getByPath(obj: Dict, path: string): string | undefined {
-  const parts = path.split(".");
-  let current: unknown = obj;
+function resolveLanguage(raw?: string | null): LocaleCode {
+  const code = raw?.slice(0, 2).toLowerCase();
+  if (code === "en" || code === "uk" || code === "ru") return code;
+  return DEFAULT_LOCALE;
+}
 
-  for (const part of parts) {
-    if (!current || typeof current !== "object") return undefined;
-    current = (current as Record<string, unknown>)[part];
-  }
+function strFrom(dict: Record<string, unknown>, path: string): string | undefined {
+  const current = path.split(".").reduce<unknown>((acc, key) => {
+    if (acc && typeof acc === "object" && key in (acc as Record<string, unknown>)) {
+      return (acc as Record<string, unknown>)[key];
+    }
+    return undefined;
+  }, dict);
 
   return typeof current === "string" ? current : undefined;
 }
 
-export function useTranslations(locale: Locale = "ru") {
-  const dict = dicts[locale] ?? ru;
+export const useTranslations = () => {
+  const storeLanguage = useLanguageStore((s) => s.language);
+  const [hydrated, setHydrated] = useState(false);
 
-  return {
-    str: (key: string, fallback = key): string => getByPath(dict, key) ?? fallback,
-  };
-}
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  const activeLocale = hydrated ? resolveLanguage(storeLanguage) : DEFAULT_LOCALE;
+  const dict = translations[activeLocale];
+  const fallbackDict = translations[DEFAULT_LOCALE];
+
+  const str = (path: string): string =>
+    strFrom(dict, path) ?? strFrom(fallbackDict, path) ?? path;
+
+  const categoryTitle = (category: WorkpieceCategory): string =>
+    strFrom(dict, `categories.${category.id}`) ??
+    strFrom(fallbackDict, `categories.${category.id}`) ??
+    category.title ??
+    category.id;
+
+  return { str, categoryTitle, locale: activeLocale };
+};

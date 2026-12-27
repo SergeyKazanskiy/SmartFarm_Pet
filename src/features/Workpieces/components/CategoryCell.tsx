@@ -51,7 +51,7 @@ export function CategoryCell({ category, isSelected, isExiting, originRect, onSe
       onClick={handleClick}
       style={{
         aspectRatio: `${GOLDEN_RATIO} / 1`,
-        background: `var(--wp-cell-gradient, ${CATEGORY_GRADIENT_LIGHT})`,
+        background: `var(--wp-cell-gradient, var(--wp-stage-gradient)`,
         transitionDuration: `${EXIT_DURATION_MS}ms`,
         transitionTimingFunction: "var(--ease-in-out-soft)",
         ...(shouldMorph
