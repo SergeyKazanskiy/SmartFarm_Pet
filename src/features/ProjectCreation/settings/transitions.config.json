@@ -1,0 +1,22 @@
+{
+    "defaultKind": "slide",
+    "defaultDurationMs": 360,
+    "defaultAutoplayIntervalMs": 4500,
+    "presets": {
+      "fade": {
+        "kind": "fade",
+        "durationMs": 320,
+        "easing": "var(--ease-in-out-soft)"
+      },
+      "slide": {
+        "kind": "slide",
+        "durationMs": 360,
+        "easing": "var(--ease-out-expo)"
+      },
+      "zoom": {
+        "kind": "zoom",
+        "durationMs": 420,
+        "easing": "var(--ease-out-expo)"
+      }
+    }
+  }

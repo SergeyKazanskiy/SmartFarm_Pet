@@ -1,0 +1,68 @@
+{
+    "labels": {
+      "sceneAria": "Project creation platform concept",
+      "stageAria": "Project creation workflow stage",
+      "backToLevel1": "Level 1",
+      "prevStep": "Back",
+      "nextStep": "Next",
+      "autoplayOn": "Autoplay",
+      "autoplayOff": "Pause",
+      "modalStubTitle": "Section placeholder",
+      "modalStubBody": "This modal will display the selected node details and related project parameters.",
+      "closeModal": "Close"
+    },
+    "hero": {
+      "title": "The client creates a project based on ready-made parametric solutions."
+    },
+    "nodes": {
+      "client": "Client",
+      "solutionsPrefix": "Ready",
+      "solutionsTitle": "Solutions",
+      "knowledge": "Technical knowledge",
+      "project": "Project",
+      "digitalModel": "Digital model"
+    },
+    "roles": {
+      "heading": "External organizations that can join project delivery.",
+      "director": "Director",
+      "directorNote": "Accepts orders",
+      "manager": "Manager",
+      "managerNote": "Assigns tasks",
+      "executor": "Executor",
+      "executorNote": "Performs work",
+      "curator": "Curator",
+      "curatorNote": "Monitors construction progress"
+    },
+    "lifecycle": {
+      "aria": "Project lifecycle",
+      "connected": "Directly connected"
+    },
+    "stages": {
+      "design": "Design",
+      "production": "Production",
+      "logistics": "Logistics",
+      "assembly": "Assembly",
+      "launch": "Launch"
+    },
+    "docs": {
+      "heading": "Documentation generated during the process",
+      "schemes": "Schemes",
+      "tables": "Tables",
+      "drawings": "Drawings",
+      "dashboards": "Dashboards",
+      "reports": "Reports"
+    },
+    "ops": {
+      "heading": "Operations after project delivery:",
+      "monitoring": "Monitoring & control",
+      "archive": "Event archive",
+      "statistics": "Statistics & recommendations"
+    },
+    "transitions": {
+      "kind": "Transition",
+      "fade": "Fade",
+      "slide": "Slide",
+      "zoom": "Zoom",
+      "duration": "Duration (ms)"
+    }
+  }
