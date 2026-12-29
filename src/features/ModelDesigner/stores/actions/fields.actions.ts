@@ -1,28 +1,41 @@
 import { useModelDesignerData } from "../useModelDesignerData";
 import { useModelDesignerState } from "../useModelDesignerState";
 import type { ConstantItem, FieldType, TableField } from "../../types/models";
-import { uid } from "./schema.helpers";
+import { fitGroupToTables, uid } from "./schema.helpers";
+import { FIELD_ROW_HEIGHT, TABLE_WIDTH } from "../../types/constants";
 
-/** Добавить новое поле в конец таблицы. */
+/** Добавить новое поле в конец таблицы, сдвинув таблицы ниже и обновив высоту группы. */
 export const addFieldToTable = (tableId: string) => {
-  const { tables, setTables } = useModelDesignerData.getState();
-  const newField: TableField = {
-    id: uid("fld"), // ID нового поля
-    name: "field", // Имя по умолчанию
-    type: "string", // Тип по умолчанию
-    nullable: true, // Разрешить null
-    visible: true, // Показывать на схеме
+    const { groups, tables, setGroups, setTables } = useModelDesignerData.getState();
+    const target = tables.find((t) => t.id === tableId);
+    if (!target) return;
+  
+    const newField: TableField = {
+      id: uid("fld"), // ID нового поля
+      name: "field", // Имя по умолчанию
+      type: "string", // Тип по умолчанию
+      nullable: true, // Разрешить null
+      visible: true, // Показывать на схеме
+    };
+  
+    const nextTables = tables.map((t) => {
+      if (t.id === tableId) {
+        return { ...t, data: { ...t.data, fields: [...t.data.fields, newField] } };
+      }
+      const sameGroup = t.parentId === target.parentId;
+      const overlapsX = Math.abs(t.position.x - target.position.x) < TABLE_WIDTH;
+      const isBelow = t.position.y > target.position.y;
+      if (sameGroup && overlapsX && isBelow) {
+        return { ...t, position: { ...t.position, y: t.position.y + FIELD_ROW_HEIGHT } };
+      }
+      return t;
+    });
+  
+    setTables(nextTables);
+    const groupTables = nextTables.filter((t) => t.parentId === target.parentId);
+    setGroups(groups.map((g) => (g.id === target.parentId ? fitGroupToTables(g, groupTables) : g)));
+    useModelDesignerState.getState().setSelection({ kind: "field", tableId, fieldId: newField.id });
   };
-
-  setTables(
-    tables.map((t) =>
-      t.id === tableId
-        ? { ...t, data: { ...t.data, fields: [...t.data.fields, newField] } }
-        : t,
-    ),
-  );
-  useModelDesignerState.getState().setSelection({ kind: "field", tableId, fieldId: newField.id });
-};
 
 /** Обновить свойства поля (кроме удаления/переименования системного поля id). */
 export const updateField = (tableId: string, fieldId: string, patch: Partial<TableField>) => {

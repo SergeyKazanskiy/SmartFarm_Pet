@@ -8,7 +8,7 @@ import type { FlowId } from "@/settings/flows";
 // React.lazy + Next.js dynamic() для ленивой загрузки компонентов view.
 
 const VIEW_COMPONENTS = {
-  initial:      { schema: dynamic(() => import("@/features/flow-tabs/InitialSchemaView")) },
+  initial:      { schema: dynamic(() => import("@/features/ModelDesigner")) },
   design:       {
     schema:  dynamic(() => import("@/features/DesignWorkspace/tests/TestDesignWorkspace")),
     model3d: dynamic(() => import("@/features/InstallWorkspace/tests/TestInstallWorkspace")),

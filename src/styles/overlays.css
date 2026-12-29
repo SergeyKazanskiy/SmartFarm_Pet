@@ -100,3 +100,23 @@
     color-mix(in oklch, var(--color-primary), white 22%) 100%
   );
 }
+
+/* Для плавного открытия группы в конструктор модели */
+.group-collapse-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--duration-normal) var(--ease-out-expo),
+    opacity var(--duration-normal) var(--ease-in-out-soft);
+  opacity: 1;
+}
+
+.group-collapse-body[data-collapsed="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.group-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}

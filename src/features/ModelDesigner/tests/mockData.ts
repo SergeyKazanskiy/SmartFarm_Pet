@@ -7,10 +7,11 @@ import type { SchemaEdge, SchemaGroup, SchemaTable } from "../types/models";
 export const MOCK_GROUPS: SchemaGroup[] = [
   {
     id: "grp_core",
-    data: { id: "grp_core", title: "Основная группа" },
-    position: { x: 40, y: 40 },
-    width: 680,
-    height: 360,
+    title: "Основная группа",
+    collapsed: false,
+    position: { x: 0, y: 0 },
+    width: 720,
+    height: 320,
   },
 ];
 
@@ -18,7 +19,7 @@ export const MOCK_TABLES: SchemaTable[] = [
   {
     id: "tbl_users",
     parentId: "grp_core",
-    position: { x: 32, y: 64 },
+    position: { x: 32, y: 40 },
     data: {
       id: "tbl_users",
       title: "users",
@@ -42,13 +43,13 @@ export const MOCK_TABLES: SchemaTable[] = [
   {
     id: "tbl_orders",
     parentId: "grp_core",
-    position: { x: 340, y: 64 },
+    position: { x: 272, y: 40 },
     data: {
       id: "tbl_orders",
       title: "orders",
       fields: [
         { id: "fld_orders_id", name: "id", type: "int", nullable: false, visible: true, isSystem: true },
-        { id: "fld_orders_user_id", name: "user_id", type: "number", nullable: false, visible: true },
+        { id: "fld_orders_user_id", name: "users_id", type: "number", nullable: false, visible: true, isForeignKey: true },
       ],
     },
   },

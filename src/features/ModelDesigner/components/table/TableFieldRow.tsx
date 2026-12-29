@@ -8,7 +8,8 @@ import type { TableField } from "../../types/models";
 import { cn } from "@/utils/cn";
 
 /**
- * Строка поля внутри таблицы: handles связей, выбор поля и удаление по hover.
+ * Строка поля внутри таблицы.
+ * Handles есть только у PK (справа) и FK (слева) — у обычных полей точек нет.
  */
 
 interface Props {
@@ -23,6 +24,9 @@ interface Props {
 export function TableFieldRow({ field, isSelected, canDelete, deleteAriaLabel, onSelect, onDelete }: Props) {
   const [hovered, setHovered] = useState(false); // Наведение на строку поля
 
+  const showSourceHandle = Boolean(field.isSystem); // Правый handle у первичного ключа (родитель)
+  const showTargetHandle = Boolean(field.isForeignKey); // Левый handle у внешнего ключа (потомок)
+
   return (
     <div
       onClick={(e) => {
@@ -32,17 +36,19 @@ export function TableFieldRow({ field, isSelected, canDelete, deleteAriaLabel, o
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={cn(
-        "relative flex items-center justify-between gap-sm px-3 py-1.5 text-xs cursor-pointer",
+        "relative flex items-center justify-between gap-sm px-3 py-1.5 text-xs cursor-pointer h-[28px]",
         isSelected ? "bg-accent text-accent-foreground" : "hover:bg-muted",
       )}
     >
-      {/* Левый handle */}
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${HANDLE_TARGET_PREFIX}${field.id}`}
-        className="!w-2 !h-2 !bg-primary !border-border"
-      />
+      {/* Левый handle (только FK) */}
+      {showTargetHandle && (
+        <Handle
+          type="target"
+          position={Position.Left}
+          id={`${HANDLE_TARGET_PREFIX}${field.id}`}
+          className="!w-2 !h-2 !bg-primary !border-border"
+        />
+      )}
 
       {/* Название и тип */}
       <span className="truncate font-[var(--font-weight-medium)]">{field.name}</span>
@@ -63,13 +69,15 @@ export function TableFieldRow({ field, isSelected, canDelete, deleteAriaLabel, o
         )}
       </div>
 
-      {/* Правый handle */}
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${HANDLE_SOURCE_PREFIX}${field.id}`}
-        className="!w-2 !h-2 !bg-primary !border-border"
-      />
+      {/* Правый handle (только PK) */}
+      {showSourceHandle && (
+        <Handle
+          type="source"
+          position={Position.Right}
+          id={`${HANDLE_SOURCE_PREFIX}${field.id}`}
+          className="!w-2 !h-2 !bg-primary !border-border"
+        />
+      )}
     </div>
   );
 }

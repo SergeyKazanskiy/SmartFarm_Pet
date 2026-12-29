@@ -10,7 +10,9 @@
       "rename": "Rename",
       "create": "Create",
       "delete": "Delete"
-    }
+    },
+    "collapse":"collapse",
+    "expand": "expand"
   },
   "table": {
     "defaultTitle": "New table",

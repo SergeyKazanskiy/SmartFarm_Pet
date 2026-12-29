@@ -11,7 +11,7 @@ import type { FlowTableNode } from "../types/models";
 import { cn } from "@/utils/cn";
 
 /**
- * Нода таблицы ReactFlow: композиция шапки, списка полей и кнопки добавления.
+ * Нода таблицы ReactFlow (ширина 165px — на четверть уже прежних 220px).
  */
 
 interface Props extends NodeProps<FlowTableNode> {
@@ -36,7 +36,7 @@ export function TableNode({ id, data }: Props) {
     <div
       data-material="none"
       className={cn(
-        "min-w-[220px] rounded-[var(--radius-md)] border bg-surface text-foreground",
+        "w-[165px] min-w-[165px] rounded-[var(--radius-md)] border bg-surface text-foreground",
         "shadow-[var(--shadow-md)] overflow-visible",
         isTableSelected ? "border-primary" : "border-border",
       )}

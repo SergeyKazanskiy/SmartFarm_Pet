@@ -25,7 +25,7 @@ interface Props {
   className?: string; // Дополнительные классы корневого контейнера
 }
 
-export function ModelDesigner({
+export default function ModelDesigner({
   initialGroups,
   initialTables,
   initialEdges,
