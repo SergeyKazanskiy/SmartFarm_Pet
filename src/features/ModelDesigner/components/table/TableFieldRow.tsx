@@ -37,7 +37,9 @@ export function TableFieldRow({ field, isSelected, canDelete, deleteAriaLabel, o
       onMouseLeave={() => setHovered(false)}
       className={cn(
         "relative flex items-center justify-between gap-sm px-3 py-1.5 text-xs cursor-pointer h-[28px]",
-        isSelected ? "bg-accent text-accent-foreground" : "hover:bg-muted",
+        isSelected
+          ? "bg-primary text-primary-foreground [&_.text-muted-foreground]:text-primary-foreground/80"
+          : "hover:bg-muted",
       )}
     >
       {/* Левый handle (только FK) */}
