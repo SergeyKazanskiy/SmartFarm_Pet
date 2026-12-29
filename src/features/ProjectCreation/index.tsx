@@ -109,7 +109,7 @@ export function ProjectCreation({ className, clientImageSrc, initialLevel, slide
   const isLevel1Returning = currentLevel === 1 && phase === "entering" && direction === "backward";
 
   return (
-    <section className={cn("relative w-full min-h-dvh overflow-hidden bg-background text-foreground", className)}>
+    <section className={cn("relative w-full min-h-dvh-[64px] mt-16 overflow-hidden bg-background text-foreground", className)}>
       {/* Уровень 1 */}
       {currentLevel === 1 && (
         <Level1SpriteSelectView

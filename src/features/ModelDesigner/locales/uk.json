@@ -1,0 +1,68 @@
+{
+  "modes": {
+    "edit": "Редагування",
+    "view": "Перегляд"
+  },
+  "group": {
+    "defaultTitle": "Нова група",
+    "ariaMenu": "Меню групи",
+    "menu": {
+      "rename": "Перейменувати",
+      "create": "Створити",
+      "delete": "Видалити"
+    }
+  },
+  "table": {
+    "defaultTitle": "Нова таблиця",
+    "ariaMenu": "Меню таблиці",
+    "addField": "Додати поле",
+    "deleteField": "Видалити поле",
+    "pasteHint": "Натисніть на таблицю, щоб вставити вирізану як дочірню",
+    "menu": {
+      "add": "Додати",
+      "rename": "Перейменувати",
+      "duplicate": "Дублювати",
+      "cut": "Вирізати",
+      "delete": "Видалити"
+    }
+  },
+  "properties": {
+    "title": "Властивості",
+    "empty": "Виберіть таблицю або поле на схемі",
+    "table": {
+      "heading": "Таблиця",
+      "fieldsList": "Поля таблиці",
+      "visibleAria": "Показувати поле на схемі"
+    },
+    "field": {
+      "heading": "Поле",
+      "name": "Назва",
+      "type": "Тип",
+      "nullable": "Nullable",
+      "systemHint": "Системне поле (не можна перейменувати або видалити)",
+      "constants": {
+        "title": "Значення",
+        "add": "Додати значення",
+        "placeholder": "Значення",
+        "delete": "Видалити значення"
+      },
+      "request": {
+        "title": "Зовнішнє джерело",
+        "stub": "Налаштування запиту до зовнішнього джерела з'явиться на наступному етапі."
+      }
+    }
+  },
+  "fieldTypes": {
+    "int": "int",
+    "string": "string",
+    "number": "number",
+    "boolean": "boolean",
+    "constants": "constants",
+    "request": "request"
+  },
+  "common": {
+    "cancel": "Скасувати",
+    "save": "Зберегти",
+    "cutBanner": "Режим вставки: виберіть цільову таблицю"
+  }
+}

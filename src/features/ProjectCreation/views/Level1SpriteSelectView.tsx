@@ -65,7 +65,7 @@ export function Level1SpriteSelectView({ isZoomingOut, isReturning, isBusy, orig
             </h1>
             <ClientSprite label={t.str("nodes.client", "Клиент")} imageSrc={clientImageSrc} disabled={isBusy} onOpen={onOpenModal} className="absolute left-0 top-[61px] w-[194px] h-[290px]" />
             <SolutionsSprite prefix={t.str("nodes.solutionsPrefix", "Готовые")} title={t.str("nodes.solutionsTitle", "Решения")} disabled={isBusy} onOpen={onOpenModal} className="absolute left-[225px] top-[61px] w-[146px] h-[114px]" />
-            <KnowledgeSprite label={t.str("nodes.knowledge", "Технические знания")} disabled={isBusy} onOpen={onOpenModal} className="relative left-[402px] top-[61px] w-[97px] h-[130px]" />
+            <KnowledgeSprite label={t.str("nodes.knowledge", "Технические знания")} disabled={isBusy} onOpen={onOpenModal} className="absolute left-[402px] top-[61px] w-[97px] h-[130px]" />
             <DigitalModelSprite title={t.str("nodes.project", "Проект")} subtitle={t.str("nodes.digitalModel", "Цифровая модель")} disabled={isBusy} onOpen={onOpenModal} className="absolute left-[225px] top-[206px] w-[274px] h-[130px]" />
           </section>
 

@@ -1,0 +1,68 @@
+{
+  "modes": {
+    "edit": "Редактирование",
+    "view": "Просмотр"
+  },
+  "group": {
+    "defaultTitle": "Новая группа",
+    "ariaMenu": "Меню группы",
+    "menu": {
+      "rename": "Переименовать",
+      "create": "Создать",
+      "delete": "Удалить"
+    }
+  },
+  "table": {
+    "defaultTitle": "Новая таблица",
+    "ariaMenu": "Меню таблицы",
+    "addField": "Добавить поле",
+    "deleteField": "Удалить поле",
+    "pasteHint": "Кликните по таблице, чтобы вставить вырезанную как дочернюю",
+    "menu": {
+      "add": "Добавить",
+      "rename": "Переименовать",
+      "duplicate": "Дублировать",
+      "cut": "Вырезать",
+      "delete": "Удалить"
+    }
+  },
+  "properties": {
+    "title": "Свойства",
+    "empty": "Выберите таблицу или поле на схеме",
+    "table": {
+      "heading": "Таблица",
+      "fieldsList": "Поля таблицы",
+      "visibleAria": "Показывать поле на схеме"
+    },
+    "field": {
+      "heading": "Поле",
+      "name": "Название",
+      "type": "Тип",
+      "nullable": "Nullable",
+      "systemHint": "Системное поле (нельзя переименовать или удалить)",
+      "constants": {
+        "title": "Значения",
+        "add": "Добавить значение",
+        "placeholder": "Значение",
+        "delete": "Удалить значение"
+      },
+      "request": {
+        "title": "Внешний источник",
+        "stub": "Настройка запроса к внешнему источнику появится на следующем этапе."
+      }
+    }
+  },
+  "fieldTypes": {
+    "int": "int",
+    "string": "string",
+    "number": "number",
+    "boolean": "boolean",
+    "constants": "constants",
+    "request": "request"
+  },
+  "common": {
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "cutBanner": "Режим вставки: выберите целевую таблицу"
+  }
+}

@@ -18,7 +18,7 @@ export function TestProjectCreation() {
   return (
     <div className="relative min-h-dvh bg-background text-foreground">
       {/* Панель проверки */}
-      <div className="fixed top-4 right-4 z-50 flex items-center gap-xs rounded-[var(--radius-md)] border border-border bg-popover/90 backdrop-blur-md p-1.5 shadow-[var(--shadow-md)]">
+      {/* <div className="fixed top-4 right-4 z-50 flex items-center gap-xs rounded-[var(--radius-md)] border border-border bg-popover/90 backdrop-blur-md p-1.5 shadow-[var(--shadow-md)]">
         {(["ru", "en", "uk"] as const).map((lang) => (
           <button
             key={lang}
@@ -38,7 +38,7 @@ export function TestProjectCreation() {
         {lastRole && (
           <span className="px-2 text-xs text-muted-foreground">{lastRole}</span>
         )}
-      </div>
+      </div> */}
 
       {/* Сцена фичи */}
       <ProjectCreation onRoleSelect={setLastRole} />

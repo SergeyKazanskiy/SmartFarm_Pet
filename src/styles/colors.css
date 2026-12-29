@@ -105,3 +105,38 @@
     --color-chart-6: oklch(0.72 0.14 290);
   }
   
+
+  
+  @layer components {
+    .studio-scene {
+      /* Наследуем базовую светлоту и насыщенность от вашего акцента (--p-l, --p-c),
+         чтобы в светлой теме студия не превратилась в белый лист (--bg-l: 0.98) */
+      --studio-l: var(--p-l);
+      --studio-c: calc(var(--p-c) * 0.8);
+  
+      --studio-base: oklch(var(--studio-l) var(--studio-c) var(--p-h));
+      --studio-light: oklch(clamp(0.15, calc(var(--studio-l) + 0.16), 0.96) calc(var(--studio-c) * 0.7) var(--p-h));
+      --studio-glow: oklch(clamp(0.2, calc(var(--studio-l) + 0.24), 0.98) calc(var(--studio-c) * 0.4) var(--p-h));
+      --studio-dark: oklch(clamp(0.08, calc(var(--studio-l) - 0.18), 0.9) calc(var(--studio-c) * 1.1) var(--p-h));
+  
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background-color: var(--studio-base);
+      background-image:
+        /* 1. Мягкий источник света слева сверху */
+        radial-gradient(circle at 22% 18%, var(--studio-light) 0%, transparent 55%),
+        /* 2. Блик на полу под объектом */
+        radial-gradient(ellipse 65% 22% at 52% 72%, var(--studio-glow) 0%, transparent 65%),
+        /* 3. Виньетка по краям */
+        radial-gradient(circle at 35% 45%, transparent 45%, var(--studio-dark) 100%),
+        /* 4. Переход от стены к полу */
+        linear-gradient(180deg, var(--studio-base) 0%, var(--studio-light) 64%, var(--studio-dark) 100%);
+    }
+  
+    /* Адаптация студии под вашу темную тему (.dark) */
+    .dark .studio-scene {
+      --studio-l: calc(var(--p-l) * 0.65);
+      --studio-c: calc(var(--p-c) * 0.9);
+    }
+  }

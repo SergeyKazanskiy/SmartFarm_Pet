@@ -1,0 +1,68 @@
+{
+  "modes": {
+    "edit": "Edit",
+    "view": "View"
+  },
+  "group": {
+    "defaultTitle": "New group",
+    "ariaMenu": "Group menu",
+    "menu": {
+      "rename": "Rename",
+      "create": "Create",
+      "delete": "Delete"
+    }
+  },
+  "table": {
+    "defaultTitle": "New table",
+    "ariaMenu": "Table menu",
+    "addField": "Add field",
+    "deleteField": "Delete field",
+    "pasteHint": "Click a table to paste the cut table as a child",
+    "menu": {
+      "add": "Add",
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "cut": "Cut",
+      "delete": "Delete"
+    }
+  },
+  "properties": {
+    "title": "Properties",
+    "empty": "Select a table or field on the canvas",
+    "table": {
+      "heading": "Table",
+      "fieldsList": "Table fields",
+      "visibleAria": "Show field on schema"
+    },
+    "field": {
+      "heading": "Field",
+      "name": "Name",
+      "type": "Type",
+      "nullable": "Nullable",
+      "systemHint": "System field (cannot be renamed or deleted)",
+      "constants": {
+        "title": "Values",
+        "add": "Add value",
+        "placeholder": "Value",
+        "delete": "Delete value"
+      },
+      "request": {
+        "title": "External source",
+        "stub": "External request configuration will be available in the next step."
+      }
+    }
+  },
+  "fieldTypes": {
+    "int": "int",
+    "string": "string",
+    "number": "number",
+    "boolean": "boolean",
+    "constants": "constants",
+    "request": "request"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "cutBanner": "Paste mode: select a target table"
+  }
+}
