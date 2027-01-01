@@ -1,0 +1,136 @@
+{
+    "status": {
+      "pending": "Ожидает",
+      "in_progress": "В работе",
+      "completed": "Завершено",
+      "rework": "Доработка",
+      "blocked": "Заблокировано"
+    },
+    "header": {
+      "version": "v.",
+      "extraRequirements": "Доп. требования"
+    },
+    "taskHeader": {
+      "params": "Параметры",
+      "standards": "Стандарты",
+      "participants": "Участники",
+      "materials": "Материалы",
+      "tools": "Инструменты",
+      "dependencies": "Зависимости"
+    },
+    "phone": {
+      "participants": "Участники",
+      "documents": "Документы",
+      "equipment": "Оборудование",
+      "kits": "Инструменты",
+      "dependsOn": "Зависит от",
+      "steps": "Шагов",
+      "time": "Время",
+      "notAssigned": "не назначен",
+      "minutesShort": "мин",
+      "empty": "—"
+    },
+    "stub": {
+      "title": "Раздел в разработке",
+      "close": "Закрыть"
+    },
+    "formModal": {
+      "close": "Закрыть",
+      "checked": "выполнено",
+      "notChecked": "не выполнено",
+      "empty": "—"
+    },
+    "nav": {
+      "prev": "Предыдущая задача",
+      "next": "Следующая задача"
+    },
+    "editor": {
+      "header": {
+        "save": "Сохранить",
+        "saving": "Сохранение...",
+        "saved": "Сохранено",
+        "error": "Ошибка",
+        "addTask": "+ Задача",
+        "untitled": "Новый процесс",
+        "version": "v."
+      },
+      "panel": {
+        "close": "Закрыть",
+        "title": {
+          "process": "Процесс",
+          "task": "Задача",
+          "operation": "Операция"
+        },
+        "move": {
+          "label": "Переместить",
+          "up": "Вверх",
+          "down": "Вниз"
+        }
+      },
+      "process": {
+        "name": "Название",
+        "version": "Версия",
+        "templateId": "ID шаблона",
+        "standards": "Стандарты",
+        "standardCode": "Код",
+        "standardScope": "Область",
+        "addStandard": "+ Стандарт"
+      },
+      "task": {
+        "code": "Код",
+        "title": "Название",
+        "subtitle": "Подзаголовок",
+        "operationsCount": "Операций",
+        "addOperation": "+ Операция",
+        "delete": "Удалить задачу",
+        "deleteConfirm": "Удалить задачу и все её операции?"
+      },
+      "operation": {
+        "opId": "ID операции",
+        "name": "Название",
+        "description": "Описание",
+        "infographic": "Инфографика",
+        "uploadImage": "Загрузить изображение",
+        "dependsOn": "Зависит от",
+        "dependsOnAdd": "+ Зависимость",
+        "dependsOnEmpty": "Нет зависимостей",
+        "participants": "Участники",
+        "participantsAdd": "+ Участник",
+        "requiredDocs": "Документы",
+        "equipment": "Оборудование",
+        "kit": "Инструменты",
+        "normTimeMin": "Норма, мин",
+        "qtyPlanned": "Кол-во",
+        "delete": "Удалить операцию",
+        "deleteConfirm": "Удалить операцию?",
+        "none": "—"
+      },
+      "confirm": {
+        "cancel": "Отмена",
+        "confirm": "Удалить"
+      },
+      "validation": {
+        "title": "Ошибки валидации",
+        "duplicateTaskId": "Дублирующийся taskId",
+        "duplicateOpId": "Дублирующийся opId",
+        "unknownDependency": "Зависимость не найдена",
+        "unknownRole": "Роль не найдена",
+        "unknownDoc": "Документ не найден",
+        "unknownEquipment": "Оборудование не найдено",
+        "unknownKit": "Комплект не найден",
+        "emptyKey": "Пустой ключ в форме",
+        "duplicateKey": "Дублирующийся ключ в форме"
+      },
+      "save": {
+        "success": "Шаблон сохранён",
+        "error": "Ошибка сохранения",
+        "stub": "Сохранение (заглушка)"
+      },
+      "node": {
+        "process": "Процесс",
+        "tasksCount": "задач",
+        "opCount": "оп.",
+        "emptyTasks": "Нет задач"
+      }
+    }
+  }

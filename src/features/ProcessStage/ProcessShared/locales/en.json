@@ -1,0 +1,93 @@
+{
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "rework": "Rework",
+      "blocked": "Blocked"
+    },
+    "header": {
+      "version": "v.",
+      "extraRequirements": "Extra requirements"
+    },
+    "taskHeader": {
+      "params": "Parameters",
+      "standards": "Standards",
+      "participants": "Participants",
+      "materials": "Materials",
+      "tools": "Tools",
+      "dependencies": "Dependencies"
+    },
+    "phone": {
+      "participants": "Participants",
+      "documents": "Documents",
+      "equipment": "Equipment",
+      "kits": "Tools",
+      "dependsOn": "Depends on",
+      "steps": "Steps",
+      "time": "Time",
+      "notAssigned": "not assigned",
+      "minutesShort": "min",
+      "empty": "—"
+    },
+    "stub": {
+      "title": "Section under construction",
+      "close": "Close"
+    },
+    "formModal": {
+      "close": "Close",
+      "checked": "done",
+      "notChecked": "not done",
+      "empty": "—"
+    },
+    "nav": {
+      "prev": "Previous task",
+      "next": "Next task"
+    },
+    "editor": {
+      "header": {
+        "save": "Save",
+        "saving": "Saving...",
+        "saved": "Saved",
+        "error": "Error",
+        "addTask": "+ Task",
+        "untitled": "New process",
+        "version": "v."
+      },
+      "panel": {
+        "close": "Close",
+        "title": { "process": "Process", "task": "Task", "operation": "Operation" },
+        "move": { "label": "Move", "up": "Up", "down": "Down" }
+      },
+      "process": {
+        "name": "Name", "version": "Version", "templateId": "Template ID",
+        "standards": "Standards", "standardCode": "Code", "standardScope": "Scope",
+        "addStandard": "+ Standard"
+      },
+      "task": {
+        "code": "Code", "title": "Title", "subtitle": "Subtitle",
+        "operationsCount": "Operations", "addOperation": "+ Operation",
+        "delete": "Delete task", "deleteConfirm": "Delete task and all its operations?"
+      },
+      "operation": {
+        "opId": "Operation ID", "name": "Name", "description": "Description",
+        "infographic": "Infographic", "uploadImage": "Upload image",
+        "dependsOn": "Depends on", "dependsOnAdd": "+ Dependency", "dependsOnEmpty": "No dependencies",
+        "participants": "Participants", "participantsAdd": "+ Participant",
+        "requiredDocs": "Documents", "equipment": "Equipment", "kit": "Tool kit",
+        "normTimeMin": "Norm, min", "qtyPlanned": "Qty",
+        "delete": "Delete operation", "deleteConfirm": "Delete operation?", "none": "—"
+      },
+      "confirm": { "cancel": "Cancel", "confirm": "Delete" },
+      "validation": {
+        "title": "Validation errors",
+        "duplicateTaskId": "Duplicate taskId", "duplicateOpId": "Duplicate opId",
+        "unknownDependency": "Dependency not found", "unknownRole": "Role not found",
+        "unknownDoc": "Document not found", "unknownEquipment": "Equipment not found",
+        "unknownKit": "Tool kit not found", "emptyKey": "Empty form key",
+        "duplicateKey": "Duplicate form key"
+      },
+      "save": { "success": "Template saved", "error": "Save error", "stub": "Save (stub)" },
+      "node": { "process": "Process", "tasksCount": "tasks", "opCount": "ops", "emptyTasks": "No tasks" }
+    }
+  }

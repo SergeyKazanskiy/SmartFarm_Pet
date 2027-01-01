@@ -1,0 +1,88 @@
+{
+  "status": {
+    "pending": "Очікує",
+    "in_progress": "В роботі",
+    "completed": "Завершено",
+    "rework": "Доопрацювання",
+    "blocked": "Заблоковано"
+  },
+  "header": {
+    "version": "v.",
+    "extraRequirements": "Дод. вимоги"
+  },
+  "taskHeader": {
+    "params": "Параметри",
+    "standards": "Стандарти",
+    "participants": "Учасники",
+    "materials": "Матеріали",
+    "tools": "Інструменти",
+    "dependencies": "Залежності"
+  },
+  "phone": {
+    "participants": "Учасники",
+    "documents": "Документи",
+    "equipment": "Обладнання",
+    "kits": "Інструменти",
+    "dependsOn": "Залежить від",
+    "steps": "Кроків",
+    "time": "Час",
+    "notAssigned": "не призначено",
+    "minutesShort": "хв",
+    "empty": "—"
+  },
+  "stub": {
+    "title": "Розділ у розробці",
+    "close": "Закрити"
+  },
+  "formModal": {
+    "close": "Закрити",
+    "checked": "виконано",
+    "notChecked": "не виконано",
+    "empty": "—"
+  },
+  "nav": {
+    "prev": "Попередня задача",
+    "next": "Наступна задача"
+  },
+  "editor": {
+    "header": {
+      "save": "Зберегти", "saving": "Збереження...", "saved": "Збережено",
+      "error": "Помилка", "addTask": "+ Завдання", "untitled": "Новий процес", "version": "v."
+    },
+    "panel": {
+      "close": "Закрити",
+      "title": { "process": "Процес", "task": "Завдання", "operation": "Операція" },
+      "move": { "label": "Перемістити", "up": "Вгору", "down": "Вниз" }
+    },
+    "process": {
+      "name": "Назва", "version": "Версія", "templateId": "ID шаблону",
+      "standards": "Стандарти", "standardCode": "Код", "standardScope": "Область",
+      "addStandard": "+ Стандарт"
+    },
+    "task": {
+      "code": "Код", "title": "Назва", "subtitle": "Підзаголовок",
+      "operationsCount": "Операцій", "addOperation": "+ Операція",
+      "delete": "Видалити завдання", "deleteConfirm": "Видалити завдання та всі його операції?"
+    },
+    "operation": {
+      "opId": "ID операції", "name": "Назва", "description": "Опис",
+      "infographic": "Інфографіка", "uploadImage": "Завантажити зображення",
+      "dependsOn": "Залежить від", "dependsOnAdd": "+ Залежність", "dependsOnEmpty": "Немає залежностей",
+      "participants": "Учасники", "participantsAdd": "+ Учасник",
+      "requiredDocs": "Документи", "equipment": "Обладнання", "kit": "Інструменти",
+      "normTimeMin": "Норма, хв", "qtyPlanned": "К-сть",
+      "delete": "Видалити операцію", "deleteConfirm": "Видалити операцію?", "none": "—"
+    },
+    "confirm": { "cancel": "Скасувати", "confirm": "Видалити" },
+    "validation": {
+      "title": "Помилки валідації",
+      "duplicateTaskId": "Дубльований taskId", "duplicateOpId": "Дубльований opId",
+      "unknownDependency": "Залежність не знайдена", "unknownRole": "Роль не знайдена",
+      "unknownDoc": "Документ не знайдений", "unknownEquipment": "Обладнання не знайдено",
+      "unknownKit": "Комплект не знайдений", "emptyKey": "Порожній ключ у формі",
+      "duplicateKey": "Дубльований ключ у формі"
+    },
+    "save": { "success": "Шаблон збережено", "error": "Помилка збереження", "stub": "Збереження (заглушка)" },
+    "node": { "process": "Процес", "tasksCount": "завдань", "opCount": "оп.", "emptyTasks": "Немає завдань" }
+  }
+}

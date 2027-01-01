@@ -12,7 +12,7 @@ const VIEW_COMPONENTS = {
   design:       {
     schema:  dynamic(() => import("@/features/DesignWorkspace/tests/TestDesignWorkspace")),
     model3d: dynamic(() => import("@/features/InstallWorkspace/tests/TestInstallWorkspace")),
-    bpmn:    dynamic(() => import("@/features/ProcessStage/tests/TestProcessStage")),
+    bpmn:    dynamic(() => import("@/features/ProcessStage/ProcessViewer/tests/TestProcessStage")),
   },
   production:   {
     kanban: dynamic(() => import("@/features/Macros/tests/TestMacros")),
@@ -20,7 +20,8 @@ const VIEW_COMPONENTS = {
   },
   delivery:     { list: dynamic(() => import("@/features/dashboard/tests/TestIndicator")) },
   installation: { list: dynamic(() => import("@/features/dashboard/tests/TestChart")) },
-  launch:       { list: dynamic(() => import("@/features/dashboard/tests/TestTable")) },
+  //launch:       { list: dynamic(() => import("@/features/dashboard/tests/TestTable")) },
+  launch:       { list: dynamic(() => import("@/features/ProcessStage/ProcessEditor/tests/TestProcessEditor")) },
   management:   { list: dynamic(() => import("@/features/dashboard/tests/TestDashboard")) },
   //management:   { list: dynamic(() => import("@/features/flow-tabs/ManagementListView")) },
 } satisfies Record<FlowId, Record<string, ComponentType>>;
