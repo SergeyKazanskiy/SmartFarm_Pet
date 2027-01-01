@@ -2,29 +2,45 @@
 
 import type { ProcessCatalogs, ProcessOperation, OperationParticipant } from "../types/models";
 import { LAYOUT } from "../types/constants";
-import { OperationCardHeader } from "./OperationCardHeader";
-import { OperationParticipantsSection } from "./OperationParticipantsSection";
-import { OperationDocsSection } from "./OperationDocsSection";
-import { OperationEquipmentSection } from "./OperationEquipmentSection";
-import { OperationKitsSection } from "./OperationKitsSection";
-import { OperationFooterSection } from "./OperationFooterSection";
+import { StatusBadge } from "../components/StatusBadge";
+import { SectionLabel } from "../components/SectionLabel";
+import { ParticipantRow } from "../components/ParticipantRow";
+import { DocRow } from "../components/DocRow";
+import { ProgressBar } from "../components/ProgressBar";
+import { ProgressFooter } from "../components/ProgressFooter";
 import { DependsOnPanel } from "../components/DependsOnPanel";
+import { useTranslations } from "../hooks/useTranslations";
 import { operationProgress } from "../utils/operationProgress";
+import { getFormSteps } from "../utils/formSteps";
 import { cn } from "@/utils/cn";
 
 /**
  * Карточка-«телефон» одной операции.
  * Шапка и футер фиксированы, среднее тело — скроллится.
+ * Внутри — все секции операции (участники, документы, оборудование,
+ * инструменты, зависимости) и футер с прогрессом.
  */
 
 interface Props {
-  operation: ProcessOperation;                            // Операция
-  catalogs: ProcessCatalogs;                              // Каталоги
-  onParticipantClick: (p: OperationParticipant) => void;  // Клик по участнику
+  operation: ProcessOperation;                           // Операция
+  catalogs: ProcessCatalogs;                             // Каталоги (роли, документы, оборудование, инструменты)
+  onParticipantClick: (p: OperationParticipant) => void; // Клик по участнику → модалка формы
 }
 
 export function OperationCardView({ operation, catalogs, onParticipantClick }: Props) {
+  const { str } = useTranslations();
+
+  // Производные значения (чистые вычисления, без useMemo)
   const progress = operationProgress(operation);
+  const steps = getFormSteps(operation);
+  const normTotal = operation.normTimeMin * operation.qtyPlanned;
+  const equipmentName = operation.equipmentId
+    ? catalogs.equipment.find((e) => e.eqId === operation.equipmentId)?.name ?? operation.equipmentId
+    : null;
+  const kitName = operation.kitId
+    ? catalogs.toolKits.find((k) => k.kitId === operation.kitId)?.name ?? operation.kitId
+    : null;
+
   return (
     <article
       className={cn(
@@ -34,15 +50,23 @@ export function OperationCardView({ operation, catalogs, onParticipantClick }: P
         "rounded-[var(--radius-lg)] shadow-[var(--shadow-md)] overflow-hidden",
       )}
     >
-
+      {/* Шапка (фиксирована) */}
+      <div className="shrink-0 p-4 pb-2 flex flex-col gap-1.5">
+        {/* Код операции и бейдж статуса */}
+        <div className="flex items-center gap-sm">
+          <span className="text-xs text-muted-foreground font-[var(--font-weight-medium)]">
+            {operation.opId}
+          </span>
+          <StatusBadge status={operation.status} className="ml-auto" />
+        </div>
+        {/* Название */}
+        <h3 className="text-base font-[var(--font-weight-semibold)]">{operation.name}</h3>
+        {/* Описание */}
+        <p className="text-xs text-muted-foreground leading-snug">{operation.description}</p>
+      </div>
 
       {/* Тело (скроллится) */}
       <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md px-4 py-2">
-              {/* Шапка (фиксирована) */}
-      <div className="shrink-0 p-4 pb-2">
-        <OperationCardHeader operation={operation} />
-      </div>
-      
         {/* Инфографика */}
         <img
           src={operation.infographic}
@@ -51,29 +75,61 @@ export function OperationCardView({ operation, catalogs, onParticipantClick }: P
           style={{ aspectRatio: LAYOUT.infographicAspect }}
         />
 
-        {/* Зависимости */}
+        {/* Зависимости (контрастная панель) */}
         <DependsOnPanel dependsOn={operation.dependsOn} />
 
         {/* Участники */}
-        <OperationParticipantsSection
-          participants={operation.participants}
-          roles={catalogs.roles}
-          onParticipantClick={onParticipantClick}
-        />
+        {operation.participants.length > 0 && (
+          <div className="flex flex-col gap-xs">
+            <SectionLabel>{str("phone.participants")}</SectionLabel>
+            {operation.participants.map((p, idx) => (
+              <ParticipantRow
+                key={`${p.roleId}:${idx}`}
+                participant={p}
+                role={catalogs.roles.find((r) => r.roleId === p.roleId)}
+                onClick={() => onParticipantClick(p)}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Документы */}
-        <OperationDocsSection docIds={operation.requiredDocs} documents={catalogs.documents} />
+        {operation.requiredDocs.length > 0 && (
+          <div className="flex flex-col gap-xs">
+            <SectionLabel>{str("phone.documents")}</SectionLabel>
+            {operation.requiredDocs.map((id) => {
+              const doc = catalogs.documents.find((d) => d.docTypeId === id);
+              return <DocRow key={id} code={doc?.code} name={doc?.name ?? id} />;
+            })}
+          </div>
+        )}
 
         {/* Оборудование */}
-        <OperationEquipmentSection equipmentId={operation.equipmentId} equipment={catalogs.equipment} />
+        {equipmentName && (
+          <div className="flex flex-col gap-xs">
+            <SectionLabel>{str("phone.equipment")}</SectionLabel>
+            <div className="text-xs leading-snug">{equipmentName}</div>
+          </div>
+        )}
 
         {/* Инструменты */}
-        <OperationKitsSection kitId={operation.kitId} kits={catalogs.toolKits} />
+        {kitName && (
+          <div className="flex flex-col gap-xs">
+            <SectionLabel>{str("phone.kits")}</SectionLabel>
+            <div className="text-xs leading-snug">{kitName}</div>
+          </div>
+        )}
       </div>
 
       {/* Футер (фиксирован) */}
-      <div className="shrink-0 p-4 pt-2 border-t border-border">
-        <OperationFooterSection operation={operation} progress={progress} />
+      <div className="shrink-0 p-4 pt-2 border-t border-border flex flex-col gap-xs">
+        <ProgressBar value={progress} />
+        <ProgressFooter
+          stepsDone={steps.done}
+          stepsTotal={steps.total}
+          actualMin={operation.actualMin}
+          normMinTotal={normTotal}
+        />
       </div>
     </article>
   );
