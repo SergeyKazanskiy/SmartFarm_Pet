@@ -1,0 +1,314 @@
+# ==============================================================================
+# 06_postgresql_schema.yml — Физическая схема БД PostgreSQL (DDL / Entities)
+# ==============================================================================
+meta:
+  schema_version: "1.0"
+  target_rdbms: "PostgreSQL 16+"
+  naming_convention: "snake_case with module prefixes (core_, hr_, wms_, maint_, doc_, prod_)"
+  modules:
+    - core: "Инфраструктура здания, помещения и рабочие центры"
+    - hr: "Штатное расписание, сотрудники, допуски и инструкции"
+    - maint: "Реестр станков, измерительных приборов и комплектов инструмента"
+    - doc: "Типы проектной документации и электронный архив заказов"
+    - prod: "Нормирование операций, BOM, маршрутные листы (MES) и ОТК"
+
+entities:
+  # ============================================================================
+  # МОДУЛЬ CORE: Здание, этажи, помещения и рабочие места
+  # ============================================================================
+  - table_name: "core_floor"
+    module: "core"
+    description: "Этажи производственного здания (Цоколь, 1-й, 2-й)"
+    columns:
+      - { name: "floor_id", type: "VARCHAR(16)", pk: true, not_null: true, example: "LVL-01" }
+      - { name: "name", type: "VARCHAR(128)", not_null: true }
+      - { name: "area_m2", type: "NUMERIC(8,2)", not_null: true }
+      - { name: "ceiling_height_m", type: "NUMERIC(4,2)", not_null: true }
+      - { name: "floor_load_kg_m2", type: "INTEGER", nullable: true }
+
+  - table_name: "core_room"
+    module: "core"
+    description: "Помещения и производственные участки"
+    columns:
+      - { name: "room_id", type: "VARCHAR(16)", pk: true, not_null: true, example: "R01-03" }
+      - { name: "floor_id", type: "VARCHAR(16)", fk: "core_floor.floor_id", on_delete: "RESTRICT", not_null: true }
+      - { name: "name", type: "VARCHAR(160)", not_null: true }
+      - { name: "area_m2", type: "NUMERIC(8,2)", not_null: true }
+      - { name: "cleanliness_class", type: "VARCHAR(64)", not_null: true, example: "clean_assembly_positive_pressure" }
+      - { name: "lighting_lux", type: "INTEGER", nullable: true }
+      - { name: "temperature_range_c", type: "VARCHAR(32)", nullable: true }
+      - { name: "isolation_notes", type: "TEXT", nullable: true }
+
+  - table_name: "core_workstation"
+    module: "core"
+    description: "Рабочие посты (РМ-1 .. РМ-5)"
+    columns:
+      - { name: "workstation_id", type: "VARCHAR(16)", pk: true, not_null: true, example: "WS-04-A" }
+      - { name: "room_id", type: "VARCHAR(16)", fk: "core_room.room_id", on_delete: "RESTRICT", not_null: true }
+      - { name: "code", type: "VARCHAR(16)", not_null: true, example: "РМ-4" }
+      - { name: "name", type: "VARCHAR(160)", not_null: true }
+      - { name: "is_active", type: "BOOLEAN", default: true, not_null: true }
+
+  - table_name: "core_room_furniture"
+    module: "core"
+    description: "Оснащение помещений: верстаки, стеллажи, столы, тележки"
+    columns:
+      - { name: "furniture_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+      - { name: "room_id", type: "VARCHAR(16)", fk: "core_room.room_id", on_delete: "CASCADE", not_null: true }
+      - { name: "item_type", type: "VARCHAR(160)", not_null: true }
+      - { name: "qty", type: "INTEGER", not_null: true, check: "qty > 0" }
+      - { name: "dimensions_mm", type: "VARCHAR(64)", nullable: true }
+
+  # ============================================================================
+  # МОДУЛЬ HR: Должности, сотрудники и регламентные инструкции
+  # ============================================================================
+  - table_name: "hr_role"
+    module: "hr"
+    description: "Штатные роли / должности специалистов"
+    columns:
+      - { name: "role_id", type: "VARCHAR(32)", pk: true, not_null: true, example: "ROLE-WIRING-TECH" }
+      - { name: "title", type: "VARCHAR(128)", not_null: true }
+      - { name: "planned_headcount", type: "INTEGER", not_null: true }
+      - { name: "primary_room_id", type: "VARCHAR(16)", fk: "core_room.room_id", not_null: true }
+      - { name: "required_elec_group", type: "VARCHAR(64)", not_null: true, example: "III группа до 1000 В" }
+      - { name: "hourly_rate", type: "NUMERIC(10,2)", not_null: true, description: "Ставка нормо-часа для расчета себестоимости" }
+
+  - table_name: "hr_employee"
+    module: "hr"
+    description: "Реестр сотрудников цеха и склада"
+    columns:
+      - { name: "employee_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+      - { name: "tab_number", type: "VARCHAR(16)", unique: true, not_null: true }
+      - { name: "full_name", type: "VARCHAR(160)", not_null: true }
+      - { name: "role_id", type: "VARCHAR(32)", fk: "hr_role.role_id", on_delete: "RESTRICT", not_null: true }
+      - { name: "default_workstation_id", type: "VARCHAR(16)", fk: "core_workstation.workstation_id", nullable: true }
+      - { name: "elec_group_valid_until", type: "DATE", nullable: true }
+      - { name: "status", type: "VARCHAR(32)", default: "'active'", not_null: true }
+
+  - table_name: "hr_instruction"
+    module: "hr"
+    description: "Справочник инструкций по ОТ, ПБ и технологических инструкций (ИОТ / ТИ)"
+    columns:
+      - { name: "instruction_id", type: "VARCHAR(16)", pk: true, not_null: true, example: "TI-04" }
+      - { name: "category", type: "VARCHAR(32)", not_null: true, example: "safety | technology | qc" }
+      - { name: "title", type: "VARCHAR(255)", not_null: true }
+      - { name: "revision", type: "VARCHAR(16)", default: "'1.0'", not_null: true }
+      - { name: "file_url", type: "TEXT", nullable: true }
+
+  - table_name: "hr_role_instruction"
+    module: "hr"
+    description: "Связь M:N — обязательные инструкции для каждой должности"
+    columns:
+      - { name: "role_id", type: "VARCHAR(32)", pk: true, fk: "hr_role.role_id", on_delete: "CASCADE" }
+      - { name: "instruction_id", type: "VARCHAR(16)", pk: true, fk: "hr_instruction.instruction_id", on_delete: "CASCADE" }
+
+  # ============================================================================
+  # МОДУЛЬ MAINT: Станки, приборы и индивидуальные комплекты инструмента
+  # ============================================================================
+  - table_name: "maint_equipment"
+    module: "maint"
+    description: "Станки, принтеры, электроинструмент и поверенные приборы"
+    columns:
+      - { name: "eq_id", type: "VARCHAR(32)", pk: true, not_null: true, example: "EQ-BUS-120" }
+      - { name: "name", type: "VARCHAR(160)", not_null: true }
+      - { name: "category", type: "VARCHAR(32)", not_null: true, example: "stationary | power_tool | measuring" }
+      - { name: "room_id", type: "VARCHAR(16)", fk: "core_room.room_id", not_null: true }
+      - { name: "workstation_id", type: "VARCHAR(16)", fk: "core_workstation.workstation_id", nullable: true }
+      - { name: "qty", type: "INTEGER", default: 1, not_null: true }
+      - { name: "next_calibration_date", type: "DATE", nullable: true, description: "Дата следующей поверки (для Fluke, динамометрических ключей)" }
+      - { name: "status", type: "VARCHAR(32)", default: "'operational'", not_null: true }
+
+  - table_name: "maint_tool_kit"
+    module: "maint"
+    description: "Стандартизированные комплекты ручного инструмента (слесаря, монтажника, ОТК)"
+    columns:
+      - { name: "kit_id", type: "VARCHAR(32)", pk: true, not_null: true, example: "KIT-ELECTRICIAN-IND" }
+      - { name: "name", type: "VARCHAR(160)", not_null: true }
+      - { name: "assigned_role_id", type: "VARCHAR(32)", fk: "hr_role.role_id", not_null: true }
+      - { name: "items_spec", type: "JSONB", not_null: true, description: "Список позиций инструмента (Knipex, Wera, Ruko и т.д.)" }
+
+  # ============================================================================
+  # МОДУЛЬ WMS: Номенклатура, адресное хранение и комплектация (Kitting)
+  # ============================================================================
+  - table_name: "wms_nomenclature"
+    module: "wms"
+    description: "Справочник комплектующих (Siemens, корпуса, шины, клеммы, кабель, метизы)"
+    columns:
+      - { name: "item_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+      - { name: "vendor_code", type: "VARCHAR(64)", unique: true, not_null: true, example: "6ES7511-1AL03-0AB0" }
+      - { name: "manufacturer", type: "VARCHAR(64)", not_null: true, example: "Siemens" }
+      - { name: "name", type: "VARCHAR(255)", not_null: true }
+      - { name: "item_group", type: "VARCHAR(64)", not_null: true, example: "plc | breaker | enclosure | busbar | wire | fastener" }
+      - { name: "unit", type: "VARCHAR(16)", not_null: true, example: "шт | м | кг" }
+      - { name: "certificate_pdf_url", type: "TEXT", nullable: true, description: "Ссылка на скан сертификата/паспорта поставщика в базе" }
+
+  - table_name: "wms_storage_bin"
+    module: "wms"
+    description: "Ячейки адресного хранения на складах (B1-01, R01-02, R01-06, R02-01)"
+    columns:
+      - { name: "bin_id", type: "VARCHAR(32)", pk: true, not_null: true, example: "R02-01-A03-02" }
+      - { name: "room_id", type: "VARCHAR(16)", fk: "core_room.room_id", not_null: true }
+      - { name: "zone_type", type: "VARCHAR(32)", not_null: true, example: "electronics | metal | cable | finished_goods" }
+
+  - table_name: "wms_inventory"
+    module: "wms"
+    description: "Текущие остатки и резервы комплектующих по ячейкам"
+    columns:
+      - { name: "inventory_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+      - { name: "item_id", type: "UUID", fk: "wms_nomenclature.item_id", not_null: true }
+      - { name: "bin_id", type: "VARCHAR(32)", fk: "wms_storage_bin.bin_id", not_null: true }
+      - { name: "qty_on_hand", type: "NUMERIC(12,3)", default: 0, not_null: true }
+      - { name: "qty_reserved", type: "NUMERIC(12,3)", default: 0, not_null: true }
+
+
+============================================================================
+
+
+МОДУЛЬ DOC: Типы проектных документов и файлы заказов
+
+
+============================================================================
+
+• table_name: "doc_document_type"
+module: "doc"
+description: "Справочник типов проектной и производственной документации (Э3, ВО, СП, ТЭ, ПС...)"
+columns:
+	• { name: "doc_type_id", type: "VARCHAR(16)", pk: true, not_null: true, example: "DOC-TYPE-01" }
+	• { name: "code", type: "VARCHAR(16)", unique: true, not_null: true, example: "Э3" }
+	• { name: "name", type: "VARCHAR(160)", not_null: true }
+	• { name: "category", type: "VARCHAR(32)", not_null: true, example: "incoming_engineering | internal_production | outgoing_delivery" }
+
+============================================================================
+
+
+МОДУЛЬ PROD: Техпроцесс, производственные заказы, маршрутные листы и ОТК
+
+
+============================================================================
+
+• table_name: "prod_stage"
+module: "prod"
+description: "Этапы производственного потока (STG-01 .. STG-06)"
+columns:
+	• { name: "stage_id", type: "VARCHAR(16)", pk: true, not_null: true, example: "STG-03" }
+	• { name: "sequence_num", type: "INTEGER", unique: true, not_null: true }
+	• { name: "name", type: "VARCHAR(160)", not_null: true }
+	• { name: "room_id", type: "VARCHAR(16)", fk: "core_room.room_id", not_null: true }
+• table_name: "prod_operation"
+module: "prod"
+description: "Справочник нормированных технологических операций (OP-0101 .. OP-0601)"
+columns:
+	• { name: "op_id", type: "VARCHAR(16)", pk: true, not_null: true, example: "OP-0301" }
+	• { name: "stage_id", type: "VARCHAR(16)", fk: "prod_stage.stage_id", not_null: true }
+	• { name: "workstation_id", type: "VARCHAR(16)", fk: "core_workstation.workstation_id", not_null: true }
+	• { name: "role_id", type: "VARCHAR(32)", fk: "hr_role.role_id", not_null: true }
+	• { name: "eq_id", type: "VARCHAR(32)", fk: "maint_equipment.eq_id", nullable: true }
+	• { name: "kit_id", type: "VARCHAR(32)", fk: "maint_tool_kit.kit_id", nullable: true }
+	• { name: "name", type: "VARCHAR(255)", not_null: true }
+	• { name: "unit_of_measure", type: "VARCHAR(64)", not_null: true }
+	• { name: "norm_time_min", type: "NUMERIC(8,2)", not_null: true, check: "norm_time_min > 0" }
+• table_name: "prod_operation_doc_type"
+module: "prod"
+description: "Связь M:N — какие проектные документы требуются для выполнения операции"
+columns:
+	• { name: "op_id", type: "VARCHAR(16)", pk: true, fk: "prod_operation.op_id", on_delete: "CASCADE" }
+	• { name: "doc_type_id", type: "VARCHAR(16)", pk: true, fk: "doc_document_type.doc_type_id", on_delete: "CASCADE" }
+• table_name: "prod_work_order"
+module: "prod"
+description: "Производственный заказ на изготовление конкретного электрического шкафа"
+columns:
+	• { name: "work_order_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+	• { name: "order_number", type: "VARCHAR(32)", unique: true, not_null: true, example: "WO-2026-0048" }
+	• { name: "serial_number", type: "VARCHAR(32)", unique: true, not_null: true, description: "Заводской номер на шильде и в паспорте" }
+	• { name: "cabinet_type", type: "VARCHAR(32)", not_null: true, example: "power_busbar | automation_siemens | hybrid" }
+	• { name: "dimensions_mm", type: "VARCHAR(32)", not_null: true, example: "2000x800x600" }
+	• { name: "customer_name", type: "VARCHAR(160)", not_null: true }
+	• { name: "status", type: "VARCHAR(32)", default: "'draft'", not_null: true, example: "draft | kitting | metalworking | assembly | qc | packed | shipped" }
+	• { name: "kit_completeness_pct", type: "NUMERIC(5,2)", default: 0, not_null: true, check: "kit_completeness_pct BETWEEN 0 AND 100" }
+	• { name: "planned_labor_min", type: "NUMERIC(10,2)", default: 0, not_null: true }
+	• { name: "due_date", type: "DATE", not_null: true }
+	• { name: "created_at", type: "TIMESTAMPTZ", default: "now()", not_null: true }
+• table_name: "prod_order_document"
+module: "doc"
+description: "Пакет прикрепленных чертежей, CSV-файлов маркировки и паспортов по заказу"
+columns:
+	• { name: "order_doc_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+	• { name: "work_order_id", type: "UUID", fk: "prod_work_order.work_order_id", on_delete: "CASCADE", not_null: true }
+	• { name: "doc_type_id", type: "VARCHAR(16)", fk: "doc_document_type.doc_type_id", not_null: true }
+	• { name: "file_url", type: "TEXT", not_null: true }
+	• { name: "uploaded_by", type: "UUID", fk: "hr_employee.employee_id", not_null: true }
+• table_name: "prod_order_bom"
+module: "prod"
+description: "Спецификация комплектующих на заказ и статус отбора в кит"
+columns:
+	• { name: "bom_line_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+	• { name: "work_order_id", type: "UUID", fk: "prod_work_order.work_order_id", on_delete: "CASCADE", not_null: true }
+	• { name: "item_id", type: "UUID", fk: "wms_nomenclature.item_id", not_null: true }
+	• { name: "required_qty", type: "NUMERIC(12,3)", not_null: true }
+	• { name: "picked_qty", type: "NUMERIC(12,3)", default: 0, not_null: true }
+	• { name: "is_picked", type: "BOOLEAN", generated: "ALWAYS AS (picked_qty >= required_qty) STORED" }
+• table_name: "prod_routing_log"
+module: "prod"
+description: "Электронный маршрутный лист (МЛ): плановые и фактические операции по заказу"
+columns:
+	• { name: "routing_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+	• { name: "work_order_id", type: "UUID", fk: "prod_work_order.work_order_id", on_delete: "CASCADE", not_null: true }
+	• { name: "op_id", type: "VARCHAR(16)", fk: "prod_operation.op_id", not_null: true }
+	• { name: "assigned_employee_id", type: "UUID", fk: "hr_employee.employee_id", nullable: true }
+	• { name: "workstation_id", type: "VARCHAR(16)", fk: "core_workstation.workstation_id", not_null: true }
+	• { name: "planned_units", type: "NUMERIC(10,2)", not_null: true }
+	• { name: "planned_min", type: "NUMERIC(10,2)", not_null: true }
+	• { name: "actual_min", type: "NUMERIC(10,2)", nullable: true }
+	• { name: "started_at", type: "TIMESTAMPTZ", nullable: true }
+	• { name: "completed_at", type: "TIMESTAMPTZ", nullable: true }
+	• { name: "status", type: "VARCHAR(32)", default: "'pending'", not_null: true, example: "pending | in_progress | completed | rework" }
+• table_name: "prod_qc_inspection"
+module: "prod"
+description: "Протокол приемо-сдаточных испытаний ОТК (WS-05)"
+columns:
+	• { name: "qc_id", type: "UUID", pk: true, default: "gen_random_uuid()", not_null: true }
+	• { name: "work_order_id", type: "UUID", fk: "prod_work_order.work_order_id", unique: true, not_null: true }
+	• { name: "inspector_id", type: "UUID", fk: "hr_employee.employee_id", not_null: true }
+	• { name: "torque_check_passed", type: "BOOLEAN", not_null: true, description: "Затяжка динамометрическим ключом + пломбировка" }
+	• { name: "pe_continuity_passed", type: "BOOLEAN", not_null: true, description: "Проверка цепи заземления (корпус-плата-дверь)" }
+	• { name: "wiring_ringout_passed", type: "BOOLEAN", not_null: true, description: "Сплошная прозвонка цепей по Э3/Э4" }
+	• { name: "docs_and_certs_enclosed", type: "BOOLEAN", not_null: true, description: "Паспорт, схема и сертификаты вложены в карман двери" }
+	• { name: "warning_labels_applied", type: "BOOLEAN", not_null: true, description: "Знак «Напряжение» и шильд наклеены" }
+	• { name: "verdict", type: "VARCHAR(32)", not_null: true, example: "approved | rejected_to_rework" }
+	• { name: "defect_notes", type: "TEXT", nullable: true }
+	• { name: "inspected_at", type: "TIMESTAMPTZ", default: "now()", not_null: true }
+
+==============================================================================
+
+
+БИЗНЕС-ОГРАНИЧЕНИЯ И ТРИГГЕРЫ ЦЕЛОСТНОСТИ (DB CONSTRAINTS / TRIGGERS)
+
+
+==============================================================================
+
+database_rules:
+• rule_id: "DB-RULE-01"
+name: "Блокировка запуска неполного комплекта (Zero Partial Kitting)"
+target_table: "prod_work_order"
+logic: >
+Запрет перевода prod_work_order.status из 'kitting' в 'metalworking' или 'assembly',
+если kit_completeness_pct < 100.00 (хотя бы одна строка prod_order_bom.is_picked = false).
+• rule_id: "DB-RULE-02"
+name: "Блокировка отгрузки без пройденного ОТК"
+target_table: "prod_work_order"
+logic: >
+Запрет перевода статуса в 'shipped', если отсутствует запись в prod_qc_inspection
+со значением verdict = 'approved'.
+• rule_id: "DB-RULE-03"
+name: "Контроль поверки измерительного оборудования ОТК"
+target_table: "prod_qc_inspection"
+logic: >
+При создании записи ОТК проверяется maint_equipment.next_calibration_date >= CURRENT_DATE
+для приборов 'EQ-MULTIMETER' и 'EQ-TORQUE-WRENCH'.
+
+
+### Ключевые особенности архитектуры БД
+1. **Автоматический расчет трудоемкости и зарплатной себестоимости:** таблица `prod_routing_log` связывает каждую операцию (`op_id` с `norm_time_min`) с должностью (`hr_role.hourly_rate`) и конкретным исполнителем (`assigned_employee_id`).
+2. **Автоматическая сборка пачки сертификатов:** поле `wms_nomenclature.certificate_pdf_url` позволяет системе по строкам `prod_order_bom` одним запросом собрать все уникальные PDF-сертификаты поставщиков (Siemens, клемм, кабеля) для конкретного шкафа.
+3. **Защита от человеческого фактора на уровне СУБД:** правила `DB-RULE-01..03` программно запрещают запуск в цех неполного «кита» и отгрузку шкафа без штампа ОТК или с просроченной поверкой мультиметра.
+

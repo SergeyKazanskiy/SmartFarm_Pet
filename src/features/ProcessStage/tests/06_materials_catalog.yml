@@ -1,0 +1,57 @@
+# ============================================================================
+# 06_materials_catalog.yml — Спецификация материалов процесса
+# Операции ссылаются по mat_id (поле materials_ref)
+# ============================================================================
+meta:
+  template_id: "TPL-ELEVATOR-SITE-ELEC-01"
+  purpose: "Сводная спецификация материалов (BOM) на процесс"
+
+materials:
+  # --- Металл и крепёж ---
+  - { mat_id: "MAT-SHVELLER-10",     name: "Швеллер 10П (опорные рамы ШУ)",       unit: "м",   qty_total: 48 }
+  - { mat_id: "MAT-ANCHOR-M12",      name: "Анкер клиновой М12×120",              unit: "шт",  qty_total: 240 }
+  - { mat_id: "MAT-ANCHOR-M10",      name: "Анкер клиновой М10×100",              unit: "шт",  qty_total: 400 }
+  - { mat_id: "MAT-PROFILE-PERF",    name: "Профиль перфорированный 41×41",       unit: "м",   qty_total: 120 }
+  - { mat_id: "MAT-STRIP-GROUND-40x4", name: "Полоса стальная оцинкованная 40×4", unit: "м",  qty_total: 180 }
+  - { mat_id: "MAT-PAINT-GROUND",    name: "Краска-грунт антикоррозийная",        unit: "кг",  qty_total: 12 }
+  - { mat_id: "MAT-CLAMP-POTENTIAL", name: "Зажим для СУП (полоса-конструкция)",  unit: "шт",  qty_total: 60 }
+
+  # --- Кабельные трассы ---
+  - { mat_id: "MAT-CONSOLE-200",     name: "Консоль кабельная 200 мм",            unit: "шт",  qty_total: 280 }
+  - { mat_id: "MAT-TRAY-MESH-200",   name: "Лоток сетчатый 200×50 мм",            unit: "м",   qty_total: 520 }
+  - { mat_id: "MAT-PE-JUMPER",       name: "Перемычка PE (лоток/лоток)",          unit: "шт",  qty_total: 340 }
+  - { mat_id: "MAT-DIVIDER-TRAY",    name: "Разделитель лотка (сила/сигнал)",     unit: "шт",  qty_total: 120 }
+  - { mat_id: "MAT-PIPE-STEEL-100",  name: "Труба стальная Ду100",                unit: "м",   qty_total: 60 }
+  - { mat_id: "MAT-SEAL-ROPE",       name: "Уплотнитель торца трубы",             unit: "шт",  qty_total: 32 }
+  - { mat_id: "MAT-UZK-ROD",         name: "УЗК стеклопруток 80 м",               unit: "шт",  qty_total: 8 }
+
+  # --- Кабели ---
+  - { mat_id: "MAT-CBL-VVGNG-5x10",  name: "Кабель ВВГнг-LS 5×10",                 unit: "м",   qty_total: 1800 }
+  - { mat_id: "MAT-CBL-VVGNG-5x2.5", name: "Кабель ВВГнг-LS 5×2.5",                unit: "м",   qty_total: 2400 }
+  - { mat_id: "MAT-CBL-KVK",         name: "Кабель контрольный КВК 7×1.5",         unit: "м",   qty_total: 1500 }
+  - { mat_id: "MAT-CBL-FRLS",        name: "Кабель ВВГнг(А)-FRLS 2×1.5",           unit: "м",   qty_total: 320 }
+  - { mat_id: "MAT-MLR-PVC-16",      name: "Металлорукав ПВХ Ду16",                unit: "м",   qty_total: 900 }
+  - { mat_id: "MAT-TAG-CABLE",       name: "Бирка кабельная (термоусадка)",        unit: "шт",  qty_total: 840 }
+  - { mat_id: "MAT-TUBE-MARK",       name: "Кембрик маркировочный (термоусадка)",  unit: "шт",  qty_total: 2400 }
+  - { mat_id: "MAT-FIRE-SEAL",       name: "Огнестойкая проходка (кабель-лоток)",  unit: "шт",  qty_total: 60 }
+
+  # --- Сальники и наконечники ---
+  - { mat_id: "MAT-SEAL-PG21",       name: "Сальник кабельный PG21 IP66",          unit: "шт",  qty_total: 240 }
+  - { mat_id: "MAT-SEAL-PG16",       name: "Сальник кабельный PG16 IP66",          unit: "шт",  qty_total: 120 }
+  - { mat_id: "MAT-NShVI-2.5",       name: "Наконечник НШВИ 2.5 мм²",              unit: "шт",  qty_total: 3200 }
+  - { mat_id: "MAT-NShVI-6",         name: "Наконечник НШВИ 6 мм²",                unit: "шт",  qty_total: 1600 }
+
+  # --- Датчики, коробки, посты ---
+  - { mat_id: "MAT-SENSOR-SET",      name: "Комплект датчиков (подпор/сход/скорость/уровень)", unit: "шт", qty_total: 96 }
+  - { mat_id: "MAT-BRACKET-SENSOR",  name: "Кронштейн датчика",                    unit: "шт",  qty_total: 96 }
+  - { mat_id: "MAT-JB-IP66",         name: "Клеммная коробка КК IP66",             unit: "шт",  qty_total: 48 }
+  - { mat_id: "MAT-POST-KU",         name: "Пост управления КУ",                   unit: "шт",  qty_total: 24 }
+  - { mat_id: "MAT-BRACKET-VIBRO",   name: "Кронштейн виброизолированный",         unit: "шт",  qty_total: 72 }
+
+  # --- Оповещатели ---
+  - { mat_id: "MAT-SIREN-S40",       name: "Сирена звуковая С-40 / ВС-24 IP65",    unit: "шт",  qty_total: 8 }
+  - { mat_id: "MAT-BEACON-LED",      name: "Маяк световой проблесковый LED IP65",  unit: "шт",  qty_total: 8 }
+  - { mat_id: "MAT-BRACKET-SIREN",   name: "Кронштейн сирены/маяка",               unit: "шт",  qty_total: 16 }
+
+  # --- Расходники ---
+  - { mat_id: "MAT-STRAP-NYLON",     name: "Стяжка нейлоновая 200 мм",            unit: "шт",  qty_total: 2000 }

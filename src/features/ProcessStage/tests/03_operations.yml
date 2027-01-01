@@ -1,0 +1,1013 @@
+# ============================================================================
+# 03_operations.yml — Операции (шаги) задач
+# Поля: description, qty_planned, depends_on, materials_ref, participants[].form
+# ============================================================================
+operations:
+
+  # ---------------------------------------------------------------- ЭМР-01
+  - op_id: "OP-ELV-0101"
+    task_id: "NODE-ELV-01"
+    name: "Проверка комплектности рабочей документации со штампом «В производство работ»"
+    description: >
+      Проверить наличие и актуальность комплекта ПСД: план трасс, кабельный
+      журнал, схемы Э4/ТЭ. Штамп «В производство работ» обязателен. При
+      отсутствии любого документа операция блокируется.
+    unit_of_measure: "1 комплект ПСД"
+    qty_planned: 1
+    norm_time_min: 60
+    standard_ref: "СП 76.13330.2016 п. 4.2, п. 5.1"
+    required_docs: ["DOC-ELV-01", "DOC-ELV-04", "DOC-ELV-06"]
+    produced_docs: []
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-LEAD"
+        form:
+          kind: "checklist"
+          title: "Проверка комплектности ПСД"
+          items:
+            - { key: "plan_trass", label: "План трасс",       required: true }
+            - { key: "cable_jour", label: "Кабельный журнал", required: true }
+            - { key: "e4_te",      label: "Э4 / ТЭ",          required: true }
+            - { key: "stamp_ok",   label: "Штамп «В производство работ»", required: true }
+
+  - op_id: "OP-ELV-0102"
+    task_id: "NODE-ELV-01"
+    name: "Приёмка по акту строительной части и смонтированных механизмов"
+    description: >
+      Осмотреть закладные, проёмы, контур PE и смонтированные механизмы.
+      Оформить акт готовности стройчасти. При обнаружении дефектов —
+      зафиксировать в ведомости и вернуть подрядчику.
+    unit_of_measure: "1 технологический узел"
+    qty_planned: 1
+    norm_time_min: 90
+    standard_ref: "СП 76.13330.2016 п. 5.2–5.5"
+    required_docs: ["DOC-ELV-02", "DOC-ELV-03"]
+    produced_docs: ["DOC-ELV-08"]
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-LEAD"
+        form:
+          kind: "fields"
+          title: "Акт готовности стройчасти"
+          fields:
+            - { key: "node_id",   label: "Технологический узел", type: "text", required: true }
+            - { key: "has_defects", label: "Обнаружены дефекты", type: "boolean", default: false }
+            - { key: "defect_notes", label: "Описание дефектов", type: "textarea" }
+
+  - op_id: "OP-ELV-0103"
+    task_id: "NODE-ELV-01"
+    name: "Входной контроль ТМЦ: проверка маркировки взрывозащиты (Ex / Zone 22)"
+    description: >
+      Проверить маркировку Ex на датчиках, клеммных коробках и шкафах.
+      Сверить с кабельным журналом и спецификацией. Составить ведомость ВК.
+    unit_of_measure: "1 партия на узел"
+    qty_planned: 1
+    norm_time_min: 75
+    standard_ref: "ПУЭ гл. 7.3 п. 7.3.41, ГОСТ 31610.14"
+    required_docs: ["DOC-ELV-04", "DOC-ELV-03"]
+    produced_docs: ["DOC-ELV-09"]
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-STORE"
+        form:
+          kind: "checklist"
+          title: "Входной контроль партии"
+          items:
+            - { key: "marking_ok", label: "Маркировка Ex читаемая", required: true }
+            - { key: "certs_ok",   label: "Сертификаты в наличии",  required: true }
+            - { key: "qty_ok",     label: "Количество соответствует", required: true }
+
+  # ---------------------------------------------------------------- ЭМР-02
+  - op_id: "OP-ELV-0201"
+    task_id: "NODE-ELV-02"
+    name: "Разметка, монтаж опорных рам и анкеровка шкафов ШУ"
+    description: >
+      Разметить места установки шкафов согласно плану, смонтировать
+      опорные рамы из швеллера, заанкерить шкафы. Проверить вертикальность
+      и жёсткость крепления.
+    unit_of_measure: "1 шкаф ШУ"
+    qty_planned: 6
+    norm_time_min: 90
+    standard_ref: "СП 76.13330.2016 п. 6.8.1–6.8.6"
+    required_docs: ["DOC-ELV-02"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-MOUNT"
+    materials_ref: ["MAT-SHVELLER-10", "MAT-ANCHOR-M12", "MAT-PROFILE-PERF"]
+    depends_on:
+      - { task_code: "ЭМР-01", op_id: "OP-ELV-0102" }
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Установка шкафа"
+          fields:
+            - { key: "cabinet_no",     label: "№ шкафа по проекту", type: "text", required: true }
+            - { key: "vertical_dev_mm", label: "Отклонение по вертикали, мм", type: "number", max: 2 }
+            - { key: "anchor_torque_ok", label: "Анкера затянуты", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0202"
+    task_id: "NODE-ELV-02"
+    name: "Прокладка магистральной полосы заземления (40×4) и присоединение ШУ к PE"
+    description: >
+      Проложить полосу заземления 40×4 по трассе. Выполнить сварные
+      соединения внахлёст (длина шва ≥ 2 ширины полосы). Присоединить
+      корпуса шкафов к контуру PE. Окрасить шов.
+    unit_of_measure: "1 шкаф ШУ"
+    qty_planned: 6
+    norm_time_min: 45
+    standard_ref: "ПУЭ п. 1.7.109, п. 1.7.139"
+    required_docs: ["DOC-ELV-02"]
+    produced_docs: ["DOC-ELV-10"]
+    eq_id: "EQ-ELV-WELD-INV"
+    kit_id: "KIT-ELV-WELD"
+    materials_ref: ["MAT-STRIP-GROUND-40x4", "MAT-PAINT-GROUND"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "checklist"
+          title: "Монтаж PE"
+          items:
+            - { key: "weld_done",   label: "Сварные соединения выполнены", required: true }
+            - { key: "paint_done",  label: "Швы окрашены", required: true }
+            - { key: "pe_screw_ok", label: "Присоединение ШУ к PE затянуто", required: true }
+
+  - op_id: "OP-ELV-0203"
+    task_id: "NODE-ELV-02"
+    name: "Монтаж ГЗШ и системы уравнивания потенциалов (СУП) металлоконструкций"
+    description: >
+      Смонтировать главную заземляющую шину (ГЗШ), подключить к ней
+      металлоконструкции узла. Обеспечить непрерывность СУП.
+    unit_of_measure: "1 узел"
+    qty_planned: 1
+    norm_time_min: 60
+    standard_ref: "ПУЭ п. 1.7.82, п. 7.3.134"
+    required_docs: ["DOC-ELV-02"]
+    produced_docs: ["DOC-ELV-10"]
+    eq_id: null
+    kit_id: "KIT-ELV-MOUNT"
+    materials_ref: ["MAT-STRIP-GROUND-40x4", "MAT-CLAMP-POTENTIAL"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "checklist"
+          title: "СУП металлоконструкций"
+          items:
+            - { key: "gzs_mounted", label: "ГЗШ установлена", required: true }
+            - { key: "all_bonded",  label: "Все металлоконструкции подключены", required: true }
+
+  # ---------------------------------------------------------------- ЭМР-03А
+  - op_id: "OP-ELV-0301"
+    task_id: "NODE-ELV-03A"
+    name: "Установка консолей, стоек и подвесов для кабельных трасс"
+    description: >
+      Разметить и установить консоли/стойки/подвесы по трассе на
+      галереях и в норийной башне. Шаг крепления — согласно проекту.
+    unit_of_measure: "10 м трассы"
+    qty_planned: 45
+    norm_time_min: 65
+    standard_ref: "СП 76.13330.2016 п. 6.3.11–6.3.16"
+    required_docs: ["DOC-ELV-01"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-MOUNT"
+    materials_ref: ["MAT-CONSOLE-200", "MAT-ANCHOR-M10"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Установка консолей"
+          fields:
+            - { key: "tray_section", label: "Участок трассы", type: "text", required: true }
+            - { key: "length_m",     label: "Длина, м",        type: "number" }
+
+  - op_id: "OP-ELV-0302"
+    task_id: "NODE-ELV-03A"
+    name: "Сборка секций сетчатых лотков, установка разделителей и перемычек PE"
+    description: >
+      Собрать секции сетчатых лотков, установить разделители (сила/сигнал),
+      смонтировать перемычки заземления PE. Обеспечить непрерывность цепи.
+    unit_of_measure: "10 м лотка"
+    qty_planned: 45
+    norm_time_min: 80
+    standard_ref: "ПУЭ п. 1.7.76, СП 76.13330 п. 6.3.15"
+    required_docs: ["DOC-ELV-01"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-MOUNT"
+    materials_ref: ["MAT-TRAY-MESH-200", "MAT-PE-JUMPER", "MAT-DIVIDER-TRAY"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "checklist"
+          title: "Сборка лотков"
+          items:
+            - { key: "sections_joined", label: "Секции соединены", required: true }
+            - { key: "dividers_ok",     label: "Разделители установлены", required: true }
+            - { key: "pe_continuous",   label: "Непрерывность PE проверена", required: true }
+
+  - op_id: "OP-ELV-0303"
+    task_id: "NODE-ELV-03A"
+    name: "Прокладка защитных труб под автодорогами с герметизацией торцов"
+    description: >
+      Проложить стальные трубы под проездами, обеспечить уклон,
+      герметизацию торцов и закладку тягового элемента (УЗК).
+    unit_of_measure: "1 переход (труба)"
+    qty_planned: 8
+    norm_time_min: 110
+    standard_ref: "ПУЭ п. 2.3.83–2.3.97, СП 76.13330 п. 6.3.17"
+    required_docs: ["DOC-ELV-01"]
+    produced_docs: ["DOC-ELV-10"]
+    eq_id: null
+    kit_id: "KIT-ELV-PIPE"
+    materials_ref: ["MAT-PIPE-STEEL-100", "MAT-SEAL-ROPE", "MAT-UZK-ROD"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Переход под дорогой"
+          fields:
+            - { key: "crossing_no", label: "№ перехода",  type: "text", required: true }
+            - { key: "length_m",    label: "Длина, м",    type: "number" }
+            - { key: "uzk_installed", label: "УЗК заложен", type: "boolean", required: true }
+
+  # ---------------------------------------------------------------- ЭМР-03Б
+  - op_id: "OP-ELV-0311"
+    task_id: "NODE-ELV-03B"
+    name: "Установка кронштейнов и монтаж датчиков на механизм"
+    description: >
+      Смонтировать кронштейны и установить датчики (подпора, схода ленты,
+      скорости, уровня) согласно чертежам обвязки. Проверить зазоры и
+      работоспособность механических частей датчика.
+    unit_of_measure: "1 датчик"
+    qty_planned: 96
+    norm_time_min: 25
+    standard_ref: "СП 77.13330, ТР ТС 012 (IP65/IP66)"
+    required_docs: ["DOC-ELV-03"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-INST"
+    materials_ref: ["MAT-SENSOR-SET", "MAT-BRACKET-SENSOR"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-INST"
+        form:
+          kind: "fields"
+          title: "Установка датчика"
+          fields:
+            - { key: "sensor_tag", label: "Позиция датчика", type: "text", required: true }
+            - { key: "gap_mm",     label: "Зазор до цели, мм", type: "number" }
+            - { key: "mech_ok",    label: "Механика свободна", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0312"
+    task_id: "NODE-ELV-03B"
+    name: "Крепление клеммных коробок (КК IP66) и местных постов КУ"
+    description: >
+      Установить КК IP66 и посты КУ на виброизолированные кронштейны.
+      Обеспечить герметичность вводов и заземление корпусов.
+    unit_of_measure: "1 пост / коробка"
+    qty_planned: 48
+    norm_time_min: 30
+    standard_ref: "ПУЭ п. 7.3.67, СП 76.13330 п. 6.8"
+    required_docs: ["DOC-ELV-03"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-INST"
+    materials_ref: ["MAT-JB-IP66", "MAT-POST-KU", "MAT-BRACKET-VIBRO"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-INST"
+        form:
+          kind: "checklist"
+          title: "Монтаж КК / КУ"
+          items:
+            - { key: "mounted",   label: "Коробка/пост закреплены", required: true }
+            - { key: "vibro_ok",  label: "Виброизоляция установлена", required: true }
+            - { key: "pe_ok",     label: "Корпус заземлён", required: true }
+
+  - op_id: "OP-ELV-0313"
+    task_id: "NODE-ELV-03B"
+    name: "Прокладка локальных кабелей от датчиков и постов КУ до клеммной коробки"
+    description: >
+      Проложить локальные линии в металлорукаве ПВХ от датчиков и постов
+      до КК. Обеспечить защиту от механических повреждений и перетирания.
+    unit_of_measure: "1 локальная линия"
+    qty_planned: 144
+    norm_time_min: 20
+    standard_ref: "ПУЭ п. 7.3.102"
+    required_docs: ["DOC-ELV-03", "DOC-ELV-06"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-INST"
+    materials_ref: ["MAT-MLR-PVC-16", "MAT-CABLE-KVK", "MAT-STRAP-NYLON"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-INST"
+        form:
+          kind: "fields"
+          title: "Локальная линия"
+          fields:
+            - { key: "line_id", label: "ID линии", type: "text", required: true }
+            - { key: "mlr_ok",  label: "Металлорукав уложен", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0314"
+    task_id: "NODE-ELV-03B"
+    name: "Заземление корпусов двигателей, КК и постов КУ"
+    description: >
+      Подключить корпуса двигателей, КК и постов КУ к контуру механизма.
+      Обеспечить непрерывность PE. Окрасить болтовые соединения.
+    unit_of_measure: "1 единица оборудования"
+    qty_planned: 128
+    norm_time_min: 20
+    standard_ref: "ПУЭ п. 1.7.76, п. 7.3.133"
+    required_docs: ["DOC-ELV-03", "DOC-ELV-02"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-INST"
+    materials_ref: ["MAT-PE-JUMPER", "MAT-PAINT-GROUND"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-INST"
+        form:
+          kind: "checklist"
+          title: "Заземление"
+          items:
+            - { key: "pe_bolted", label: "PE присоединён", required: true }
+            - { key: "painted",   label: "Болтовое соединение окрашено", required: true }
+
+  # ---------------------------------------------------------------- ЭМР-04
+  - op_id: "OP-ELV-0401"
+    task_id: "NODE-ELV-04"
+    name: "Прокладка магистральных питающих кабелей от ЩС до ШУ"
+    description: >
+      Проложить магистральные кабели от главной щитовой до шкафов
+      управления. Обеспечить радиусы изгиба и крепление.
+    unit_of_measure: "100 м кабеля"
+    qty_planned: 18
+    norm_time_min: 140
+    standard_ref: "ПУЭ п. 2.1.61–2.1.63, СП 76.13330 п. 6.3.26–6.3.32"
+    required_docs: ["DOC-ELV-04", "DOC-ELV-01"]
+    produced_docs: []
+    eq_id: "EQ-ELV-CABLE-JACK"
+    kit_id: "KIT-ELV-CABLE"
+    materials_ref: ["MAT-CBL-VVGNG-5x10", "MAT-TAG-CABLE", "MAT-STRAP-NYLON"]
+    depends_on:
+      - { task_code: "ЭМР-03А", op_id: "OP-ELV-0302" }
+      - { task_code: "ЭМР-03Б", op_id: "OP-ELV-0313" }
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Протяжка магистральных кабелей"
+          fields:
+            - { key: "cable_tag", label: "Марка по журналу", type: "text", required: true }
+            - { key: "length_m",  label: "Длина, м", type: "number" }
+            - { key: "bend_ok",   label: "Радиус изгиба соблюдён", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0402"
+    task_id: "NODE-ELV-04"
+    name: "Прокладка силовых кабелей двигателей и контрольных кабелей от ШУ до КК"
+    description: >
+      Проложить силовые и контрольные кабели от ШУ до двигателей,
+      клеммных коробок и постов. Разделить силовые и сигнальные линии.
+    unit_of_measure: "100 м кабеля"
+    qty_planned: 24
+    norm_time_min: 120
+    standard_ref: "ПУЭ п. 7.3.105"
+    required_docs: ["DOC-ELV-04", "DOC-ELV-01"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-CABLE"
+    materials_ref: ["MAT-CBL-VVGNG-5x2.5", "MAT-CBL-KVK", "MAT-TAG-CABLE"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Протяжка кабеля к механизму"
+          fields:
+            - { key: "equip_tag", label: "Позиция механизма", type: "text", required: true }
+            - { key: "length_m",  label: "Длина, м", type: "number" }
+
+  - op_id: "OP-ELV-0403"
+    task_id: "NODE-ELV-04"
+    name: "Крепление кабелей в лотках, огнестойкие проходки, маркировка бирками"
+    description: >
+      Закрепить кабели в лотках стяжками, выполнить огнестойкие
+      проходки, установить бирки (начало/конец) по кабельному журналу.
+    unit_of_measure: "10 кабельных линий"
+    qty_planned: 42
+    norm_time_min: 45
+    standard_ref: "ПУЭ п. 2.3.23, СП 76.13330 п. 6.3.36"
+    required_docs: ["DOC-ELV-04"]
+    produced_docs: []
+    eq_id: "EQ-ELV-MARKER-PRN"
+    kit_id: "KIT-ELV-CABLE"
+    materials_ref: ["MAT-TAG-CABLE", "MAT-STRAP-NYLON", "MAT-FIRE-SEAL"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "checklist"
+          title: "Маркировка"
+          items:
+            - { key: "tags_ok",   label: "Бирки на обоих концах", required: true }
+            - { key: "fire_seal", label: "Огнестойкие проходки выполнены", required: true }
+            - { key: "straps_ok", label: "Кабели закреплены", required: true }
+
+  # ---------------------------------------------------------------- ЭМР-05
+  - op_id: "OP-ELV-0501"
+    task_id: "NODE-ELV-05"
+    name: "Измерение сопротивления изоляции кабелей мегаомметром ДО подключения жил"
+    description: >
+      Проверить сопротивление изоляции всех силовых и контрольных кабелей
+      мегаомметром 500/1000 В. Rиз ≥ 0.5 МОм. Обязательно ДО подключения
+      жил к ПЛК, ПЧ и датчикам.
+    unit_of_measure: "10 кабельных линий"
+    qty_planned: 42
+    norm_time_min: 50
+    standard_ref: "ПУЭ п. 1.8.37, п. 1.8.40"
+    required_docs: ["DOC-ELV-04"]
+    produced_docs: ["DOC-ELV-11"]
+    eq_id: "EQ-ELV-MEGGER"
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ETL"
+        form:
+          kind: "readings"
+          title: "Протокол замера изоляции"
+          fields:
+            - { key: "line_id",     label: "ID линии", type: "text", required: true }
+            - { key: "r_isolation", label: "Rиз, МОм", type: "number", min: 0.5, unit: "МОм" }
+            - { key: "verdict",     label: "Вердикт", type: "enum", values: ["годен", "брак"] }
+
+  - op_id: "OP-ELV-0502"
+    task_id: "NODE-ELV-05"
+    name: "Ввод кабелей через герметичные сальники PG/M IP66 с обжимом НШВИ"
+    description: >
+      Ввести кабели в ШУ и КК через сертифицированные пыленепроницаемые
+      сальники. Обжать жилы гильзами НШВИ.
+    unit_of_measure: "10 кабельных вводов"
+    qty_planned: 42
+    norm_time_min: 55
+    standard_ref: "ПУЭ п. 7.3.103, ГОСТ IEC 60079-14 п. 10.6"
+    required_docs: ["DOC-ELV-06"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-TERM"
+    materials_ref: ["MAT-SEAL-PG21", "MAT-NShVI-2.5", "MAT-NShVI-6"]
+    depends_on:
+      - { task_code: "ЭМР-05", op_id: "OP-ELV-0501" }
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Кабельный ввод"
+          fields:
+            - { key: "cable_tag", label: "Марка кабеля", type: "text", required: true }
+            - { key: "seal_size", label: "Типоразмер сальника", type: "text" }
+            - { key: "torque_ok", label: "Сальник затянут", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0503"
+    task_id: "NODE-ELV-05"
+    name: "Расключение жил на клеммниках ШУ с маркировкой кембриками"
+    description: >
+      Расключить силовые и контрольные жилы на клеммниках ШУ согласно
+      схемам Э4/ТЭ. Установить кембрики с маркировкой. Затянуть клеммы
+      динамометрической отвёрткой.
+    unit_of_measure: "1 шкаф ШУ"
+    qty_planned: 6
+    norm_time_min: 180
+    standard_ref: "СП 76.13330.2016 п. 6.2.1–6.2.10"
+    required_docs: ["DOC-ELV-06", "DOC-ELV-05"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-TERM"
+    materials_ref: ["MAT-TUBE-MARK", "MAT-NShVI-2.5", "MAT-NShVI-6"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Расключение шкафа"
+          fields:
+            - { key: "cabinet_no", label: "№ ШУ", type: "text", required: true }
+            - { key: "torque_ok",  label: "Клеммы протянуты динамометром", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0504"
+    task_id: "NODE-ELV-05"
+    name: "Расключение жил в КК, постах КУ и клеммниках двигателей"
+    description: >
+      Расключить жилы в клеммных коробках, постах КУ и клеммниках
+      двигателей. Заземлить экраны контрольных кабелей с одной стороны.
+    unit_of_measure: "1 единица оборудования"
+    qty_planned: 128
+    norm_time_min: 45
+    standard_ref: "СП 76.13330.2016 п. 6.2"
+    required_docs: ["DOC-ELV-06", "DOC-ELV-03"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-TERM"
+    materials_ref: ["MAT-TUBE-MARK", "MAT-NShVI-2.5"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-INST"
+        form:
+          kind: "checklist"
+          title: "Расключение КК"
+          items:
+            - { key: "wires_ok",  label: "Жилы подключены по схеме", required: true }
+            - { key: "shield_ok", label: "Экран заземлён с одной стороны", required: true }
+
+  # ---------------------------------------------------------------- ПНР-01
+  - op_id: "OP-ELV-0601"
+    task_id: "NODE-ELV-06"
+    name: "Низковольтная прозвонка всех цепей управления и проверка отсутствия КЗ"
+    description: >
+      Прозвонить все цепи управления, датчиков и блокировок на отсутствие
+      обрывов и КЗ фаз на землю. Сверить с Э3 и Э4.
+    unit_of_measure: "1 шкаф ШУ"
+    qty_planned: 6
+    norm_time_min: 90
+    standard_ref: "IEC 60364-6 п. 6.4.3.2"
+    required_docs: ["DOC-ELV-05", "DOC-ELV-06"]
+    produced_docs: []
+    eq_id: "EQ-ELV-MULTIMETER"
+    kit_id: null
+    materials_ref: []
+    depends_on:
+      - { task_code: "ЭМР-05", op_id: "OP-ELV-0503" }
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "checklist"
+          title: "Прозвонка цепей"
+          items:
+            - { key: "no_breaks", label: "Обрывов нет", required: true }
+            - { key: "no_short",  label: "КЗ фаз нет", required: true }
+            - { key: "polarity",  label: "Полярность/фазировка верна", required: true }
+
+  - op_id: "OP-ELV-0602"
+    task_id: "NODE-ELV-06"
+    name: "Измерение металлосвязи PE и петли «фаза-ноль» электролабораторией"
+    description: >
+      Измерить сопротивление металлосвязи PE и полного сопротивления
+      петли «фаза-ноль». Оформить протокол ЭТЛ.
+    unit_of_measure: "1 технологический узел"
+    qty_planned: 1
+    norm_time_min: 110
+    standard_ref: "ПУЭ п. 1.8.39 пп. 3–4"
+    required_docs: ["DOC-ELV-02", "DOC-ELV-05"]
+    produced_docs: ["DOC-ELV-12"]
+    eq_id: "EQ-ELV-LOOPTESTER"
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ETL"
+        form:
+          kind: "readings"
+          title: "Протокол ЭТЛ"
+          fields:
+            - { key: "pe_resistance", label: "R металлосвязи, Ом", type: "number", max: 0.05 }
+            - { key: "loop_resistance", label: "R петли фаза-ноль, Ом", type: "number" }
+            - { key: "verdict", label: "Вердикт", type: "enum", values: ["годен", "брак"] }
+
+  - op_id: "OP-ELV-0603"
+    task_id: "NODE-ELV-06"
+    name: "Подача оперативного питания 24 В DC (холодная ПНР)"
+    description: >
+      Подать оперативное питание 24 В. Проверить индикацию входов ПЛК
+      при нажатии кнопок КУ и срабатывании датчиков.
+    unit_of_measure: "1 шкаф ШУ"
+    qty_planned: 6
+    norm_time_min: 75
+    standard_ref: "СП 77.13330"
+    required_docs: ["DOC-ELV-05", "DOC-ELV-07"]
+    produced_docs: []
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "checklist"
+          title: "Холодная ПНР"
+          items:
+            - { key: "power24_ok",   label: "Питание 24 В подано", required: true }
+            - { key: "inputs_ok",    label: "Все входы ПЛК индицируются", required: true }
+
+  - op_id: "OP-ELV-0604"
+    task_id: "NODE-ELV-06"
+    name: "Оформление наряда-допуска и подача рабочего напряжения 380 В на ШУ"
+    description: >
+      Оформить наряд-допуск на подачу напряжения. Проверить уставки
+      автоматов. Подать 380 В от ЩС на ШУ. Оформить акт.
+    unit_of_measure: "1 шкаф ШУ"
+    qty_planned: 6
+    norm_time_min: 40
+    standard_ref: "ПБЭЭП, ПУЭ п. 1.8.1"
+    required_docs: ["DOC-ELV-11", "DOC-ELV-12"]
+    produced_docs: ["DOC-ELV-13"]
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on:
+      - { task_code: "ПНР-01", op_id: "OP-ELV-0602" }
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-LEAD"
+        form:
+          kind: "fields"
+          title: "Подача напряжения"
+          fields:
+            - { key: "permit_no", label: "№ наряда-допуска", type: "text", required: true }
+            - { key: "breakers_ok", label: "Уставки автоматов проверены", type: "boolean", required: true }
+
+  # ---------------------------------------------------------------- ПНР-02
+  - op_id: "OP-ELV-0701"
+    task_id: "NODE-ELV-07"
+    name: "Толчковый пуск двигателей и проверка фазировки"
+    description: >
+      Кратковременный толчковый пуск каждого двигателя в местном
+      наладочном режиме. Проверить направление вращения.
+    unit_of_measure: "1 электропривод"
+    qty_planned: 32
+    norm_time_min: 20
+    standard_ref: "ПУЭ п. 1.8.17"
+    required_docs: ["DOC-ELV-05", "DOC-ELV-07"]
+    produced_docs: []
+    eq_id: "EQ-ELV-CLAMP"
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "fields"
+          title: "Проверка направления вращения"
+          fields:
+            - { key: "motor_tag",   label: "Позиция двигателя", type: "text", required: true }
+            - { key: "direction_ok", label: "Направление вращения верно", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0702"
+    task_id: "NODE-ELV-07"
+    name: "Обкатка приводов на холостом ходу, замер токов и настройка ПЧ"
+    description: >
+      Обкатать приводы на холостом ходу (1 час), замерить пусковые и
+      рабочие токи клещами. Настроить частотные преобразователи.
+    unit_of_measure: "1 электропривод"
+    qty_planned: 32
+    norm_time_min: 35
+    standard_ref: "ПУЭ п. 1.8.17 пп. 5–6"
+    required_docs: ["DOC-ELV-07"]
+    produced_docs: []
+    eq_id: "EQ-ELV-CLAMP"
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "readings"
+          title: "Замер токов"
+          fields:
+            - { key: "motor_tag",   label: "Позиция двигателя", type: "text", required: true }
+            - { key: "inrush_a",    label: "Пусковой ток, А", type: "number" }
+            - { key: "running_a",   label: "Рабочий ток, А", type: "number" }
+
+  - op_id: "OP-ELV-0703"
+    task_id: "NODE-ELV-07"
+    name: "Отладка авторежима механизма с физической имитацией датчиков"
+    description: >
+      Проверить работу каждого механизма в авторежиме с физической
+      имитацией срабатывания датчиков. Убедиться в отработке блокировок
+      и аварийного останова.
+    unit_of_measure: "1 единица оборудования"
+    qty_planned: 32
+    norm_time_min: 30
+    standard_ref: "СП 77.13330"
+    required_docs: ["DOC-ELV-07"]
+    produced_docs: ["DOC-ELV-14"]
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "checklist"
+          title: "Авторежим"
+          items:
+            - { key: "sensors_ok", label: "Все датчики отрабатываются", required: true }
+            - { key: "interlocks_ok", label: "Блокировки работают", required: true }
+            - { key: "estop_ok", label: "Аварийный останов работает", required: true }
+
+  # ---------------------------------------------------------------- ПНР-03
+  - op_id: "OP-ELV-0801"
+    task_id: "NODE-ELV-08"
+    name: "Проверка автоматического каскадного пуска с предпусковой сигнализацией"
+    description: >
+      Проверить автоматический каскадный пуск технологического маршрута
+      с отработкой предпусковой звуковой и световой сигнализации.
+      Задержка пуска ≥ 10 с.
+    unit_of_measure: "1 маршрут линии"
+    qty_planned: 1
+    norm_time_min: 60
+    standard_ref: "ПБ зерноперерабатывающих предприятий"
+    required_docs: ["DOC-ELV-07", "DOC-ELV-14"]
+    produced_docs: []
+    eq_id: "EQ-ELV-LUX-SOUND"
+    kit_id: null
+    materials_ref: []
+    depends_on:
+      - { task_code: "TPL-ELEVATOR-AUDIBLE-ALARM", op_id: "OP-ALM-0302" }
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "checklist"
+          title: "Каскадный пуск"
+          items:
+            - { key: "alarm_ok", label: "Предпусковая сигнализация работает", required: true }
+            - { key: "delay_ok", label: "Задержка ≥ 10 с", required: true }
+            - { key: "cascade_ok", label: "Каскадный пуск отработан", required: true }
+
+  - op_id: "OP-ELV-0802"
+    task_id: "NODE-ELV-08"
+    name: "Испытание каскадных аварийных блокировок"
+    description: >
+      Сымитировать аварию нории. Проверить мгновенный останов питающих
+      конвейеров и задвижек. Оценить время реакции.
+    unit_of_measure: "1 маршрут линии"
+    qty_planned: 1
+    norm_time_min: 60
+    standard_ref: "ПБ зерноперерабатывающих предприятий"
+    required_docs: ["DOC-ELV-07"]
+    produced_docs: []
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "fields"
+          title: "Аварийные блокировки"
+          fields:
+            - { key: "reaction_ms", label: "Время реакции, мс", type: "number" }
+            - { key: "all_stopped", label: "Все питающие остановлены", type: "boolean", required: true }
+
+  - op_id: "OP-ELV-0803"
+    task_id: "NODE-ELV-08"
+    name: "72-часовое комплексное опробование под нагрузкой и сдача заказчику"
+    description: >
+      Провести комплексное опробование под нагрузкой (72 часа).
+      Передать исполнительную документацию. Подписать акт КО.
+    unit_of_measure: "1 объект / очередь"
+    qty_planned: 1
+    norm_time_min: 180
+    standard_ref: "СП 76.13330.2016 разд. 7"
+    required_docs: ["DOC-ELV-14", "DOC-ELV-12", "DOC-ELV-11"]
+    produced_docs: ["DOC-ELV-15"]
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-LEAD"
+        form:
+          kind: "checklist"
+          title: "Сдача объекта"
+          items:
+            - { key: "ko_72h_done", label: "72 часа отработано", required: true }
+            - { key: "docs_handed", label: "Документация передана", required: true }
+            - { key: "act_signed",  label: "Акт КО подписан", required: true }
+
+  # ---------------------------------------------------------------- Подпроцесс сигнализации (NODE-ALM)
+  - op_id: "OP-ALM-0101"
+    task_id: "NODE-ALM"
+    name: "Монтаж кронштейнов и звуковых сирен IP65/Ex"
+    description: >
+      Установить кронштейны и звуковые сирены (С-40 / ВС-24) на высоте
+      в зонах слышимости. Обеспечить IP65/Ex.
+    unit_of_measure: "1 сирена"
+    qty_planned: 8
+    norm_time_min: 45
+    standard_ref: "ПУЭ п. 7.3.67"
+    required_docs: ["DOC-ALM-01"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-INST"
+    materials_ref: ["MAT-SIREN-S40", "MAT-BRACKET-SIREN"]
+    depends_on:
+      - { task_code: "ЭМР-02", op_id: "OP-ELV-0201" }
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-INST"
+        form:
+          kind: "fields"
+          title: "Установка сирены"
+          fields:
+            - { key: "siren_tag", label: "Позиция сирены", type: "text", required: true }
+            - { key: "height_m",  label: "Высота установки, м", type: "number" }
+
+  - op_id: "OP-ALM-0102"
+    task_id: "NODE-ALM"
+    name: "Установка световых проблесковых маяков в местах повышенного шума"
+    description: >
+      Установить проблесковые маяки в норийной башне и зонах повышенного
+      шума. Обеспечить видимость со всех рабочих мест.
+    unit_of_measure: "1 маяк"
+    qty_planned: 8
+    norm_time_min: 30
+    standard_ref: "ПБ зерноперерабатывающих предприятий"
+    required_docs: ["DOC-ALM-01"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-INST"
+    materials_ref: ["MAT-BEACON-LED", "MAT-BRACKET-SIREN"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-INST"
+        form:
+          kind: "fields"
+          title: "Установка маяка"
+          fields:
+            - { key: "beacon_tag", label: "Позиция маяка", type: "text", required: true }
+
+  - op_id: "OP-ALM-0201"
+    task_id: "NODE-ALM"
+    name: "Прокладка огнестойкого кабеля ВВГнг(А)-FRLS в лотках и металлорукаве"
+    description: >
+      Проложить огнестойкий кабель ВВГнг(А)-FRLS от ШУ до оповещателей
+      в лотках и металлорукаве.
+    unit_of_measure: "100 м кабеля"
+    qty_planned: 3
+    norm_time_min: 110
+    standard_ref: "СП 6.13130"
+    required_docs: ["DOC-ELV-04"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-CABLE"
+    materials_ref: ["MAT-CBL-FRLS", "MAT-TAG-CABLE"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "fields"
+          title: "Протяжка FRLS"
+          fields:
+            - { key: "line_id",  label: "ID линии", type: "text", required: true }
+            - { key: "length_m", label: "Длина, м", type: "number" }
+
+  - op_id: "OP-ALM-0202"
+    task_id: "NODE-ALM"
+    name: "Замер сопротивления изоляции линий сигнализации ДО подключения к ШУ"
+    description: >
+      Замерить сопротивление изоляции линий сигнализации мегаомметром
+      ДО подключения к ШУ. Rиз ≥ 0.5 МОм.
+    unit_of_measure: "1 линия"
+    qty_planned: 8
+    norm_time_min: 15
+    standard_ref: "ПУЭ п. 1.8.40"
+    required_docs: ["DOC-ELV-04"]
+    produced_docs: []
+    eq_id: "EQ-ELV-MEGGER"
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ETL"
+        form:
+          kind: "readings"
+          title: "Замер Rиз"
+          fields:
+            - { key: "line_id", label: "ID линии", type: "text", required: true }
+            - { key: "r_isolation", label: "Rиз, МОм", type: "number", min: 0.5 }
+
+  - op_id: "OP-ALM-0203"
+    task_id: "NODE-ALM"
+    name: "Герметизация сальников IP66 и расключение цепей оповещателей"
+    description: >
+      Герметизировать сальники IP66, расключить цепи оповещателей на
+      выходные реле ШУ.
+    unit_of_measure: "1 шкаф ШУ"
+    qty_planned: 1
+    norm_time_min: 45
+    standard_ref: "ГОСТ IEC 60079-14"
+    required_docs: ["DOC-ELV-06"]
+    produced_docs: []
+    eq_id: null
+    kit_id: "KIT-ELV-TERM"
+    materials_ref: ["MAT-SEAL-PG16", "MAT-NShVI-2.5"]
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-ELEC"
+        form:
+          kind: "checklist"
+          title: "Расключение оповещателей"
+          items:
+            - { key: "seals_ok", label: "Сальники герметичны", required: true }
+            - { key: "wires_ok", label: "Цепи подключены по Э4", required: true }
+
+  - op_id: "OP-ALM-0301"
+    task_id: "NODE-ALM"
+    name: "Проверка слышимости сигнала и видимости проблесковых маяков"
+    description: >
+      Замерить уровень звука во всех точках узла (≥ +15 дБ к фону),
+      проверить видимость маяков.
+    unit_of_measure: "1 технологический узел"
+    qty_planned: 1
+    norm_time_min: 30
+    standard_ref: "СП 3.13130"
+    required_docs: ["DOC-ELV-07"]
+    produced_docs: ["DOC-ALM-02"]
+    eq_id: "EQ-ELV-LUX-SOUND"
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "readings"
+          title: "Замер слышимости"
+          fields:
+            - { key: "zone", label: "Зона замера", type: "text", required: true }
+            - { key: "db_above_bg", label: "Превышение над фоном, дБ", type: "number", min: 15 }
+
+  - op_id: "OP-ALM-0302"
+    task_id: "NODE-ALM"
+    name: "Тест аппаратной блокировки: запрет пуска до истечения таймера 10–15 с"
+    description: >
+      Проверить, что контакторы не включаются до истечения таймера
+      предпусковой сигнализации (10–15 с).
+    unit_of_measure: "1 маршрут"
+    qty_planned: 1
+    norm_time_min: 25
+    standard_ref: "ПБ взрывопожароопасных производств"
+    required_docs: ["DOC-ELV-07"]
+    produced_docs: ["DOC-ALM-02"]
+    eq_id: null
+    kit_id: null
+    materials_ref: []
+    depends_on: []
+    infographic: null
+    participants:
+      - role_id: "ROLE-ELV-PNR"
+        form:
+          kind: "fields"
+          title: "Блокировка пуска"
+          fields:
+            - { key: "timer_sec", label: "Фактическая задержка, с", type: "number", min: 10, max: 30 }
+            - { key: "block_ok",  label: "Пуск заблокирован до таймера", type: "boolean", required: true }

@@ -1,0 +1,87 @@
+# ============================================================================
+# 02_roles_and_instructions.yml — Штат бригады ЭМР/ПНР, допуски и инструкции
+# Объект: Монтажные и пусконаладочные работы на зерновом элеваторе
+# ============================================================================
+
+roles:
+  - role_id: "ROLE-ELV-LEAD"
+    title: "Производитель работ (прораб) / Ответственный за электрохозяйство"
+    planned_headcount: 1
+    primary_room_id: "SITE-OFFICE-01"
+    required_elec_group: "V группа (до и выше 1000 В, право выдачи нарядов-допусков)"
+    special_permits:
+      - "Удостоверение по охране труда на высоте (III группа)"
+      - "Допуск к работам во взрывопожароопасных зонах (Zone 21/22, класс В-IIа)"
+      - "Пожарно-технический минимум (ПТМ)"
+    hourly_rate: 1100.00
+    instructions: ["IOT-SITE-01", "IOT-SITE-06", "TI-ELV-01"]
+
+  - role_id: "ROLE-ELV-STORE"
+    title: "Кладовщик приобъектного склада ТМЦ и входного контроля"
+    planned_headcount: 1
+    primary_room_id: "SITE-WAREHOUSE-01"
+    required_elec_group: "I группа (неэлектротехнический)"
+    special_permits:
+      - "Инструктаж по складированию барабанов кабеля и Ex-оборудования"
+    hourly_rate: 600.00
+    instructions: ["IOT-SITE-01", "IOT-SITE-02", "TI-ELV-01"]
+
+  - role_id: "ROLE-ELV-ELEC"
+    title: "Электромонтажник по силовым сетям и электрооборудованию (4–5 разряд)"
+    planned_headcount: 4
+    primary_room_id: "SITE-GALLERY-01"
+    required_elec_group: "III группа до 1000 В (член бригады / производитель работ по наряду)"
+    special_permits:
+      - "Удостоверение на право работы на высоте с подмостей, лесов и автовышек (II группа)"
+      - "Удостоверение сварщика (для приварки полосы заземления PE и консолей, минимум 1 чел. в звене)"
+    hourly_rate: 850.00
+    instructions: ["IOT-SITE-01", "IOT-SITE-03", "IOT-SITE-04", "TI-ELV-02", "TI-ELV-03"]
+
+  - role_id: "ROLE-ELV-INST"
+    title: "Электромонтажник по контрольно-измерительным приборам и автоматике (КИПиА)"
+    planned_headcount: 2
+    primary_room_id: "SITE-TOWER-01"
+    required_elec_group: "III группа до 1000 В"
+    special_permits:
+      - "Удостоверение по работе на высоте (II группа)"
+      - "Спецобучение по монтажу Ex-оборудования и сальниковых вводов (IEC 60079-14)"
+    hourly_rate: 900.00
+    instructions: ["IOT-SITE-01", "IOT-SITE-03", "TI-ELV-04", "TI-ELV-05"]
+
+  - role_id: "ROLE-ELV-ETL"
+    title: "Инженер-испытатель электротехнической лаборатории (ЭТЛ)"
+    planned_headcount: 1
+    primary_room_id: "SITE-SWITCHGEAR-01"
+    required_elec_group: "IV группа до 1000 В с правом проведения специальных испытаний"
+    special_permits:
+      - "Удостоверение на право проведения высоковольтных испытаний (мегаомметр) и замеров ЭТЛ"
+    hourly_rate: 1200.00
+    instructions: ["IOT-SITE-01", "IOT-SITE-05", "TI-ELV-06"]
+
+  - role_id: "ROLE-ELV-PNR"
+    title: "Инженер по наладке и испытаниям АСУТП / электропривода (ПНР)"
+    planned_headcount: 2
+    primary_room_id: "SITE-SWITCHGEAR-01"
+    required_elec_group: "IV группа до 1000 В"
+    special_permits:
+      - "Допуск к работам в действующих электроустановках при поданном напряжении"
+    hourly_rate: 1250.00
+    instructions: ["IOT-SITE-01", "IOT-SITE-06", "TI-ELV-07"]
+
+instructions_catalog:
+  # --- Охрана труда и промбезопасность на стройке ---
+  - { instruction_id: "IOT-SITE-01", category: "safety", title: "Вводный и первичный инструктаж по ОТ на стройплощадке элеватора (СИЗ, каски, жилеты)" }
+  - { instruction_id: "IOT-SITE-02", category: "safety", title: "ИОТ при погрузочно-разгрузочных работах, раскатке кабельных барабанов и работе со стропами" }
+  - { instruction_id: "IOT-SITE-03", category: "safety", title: "ИОТ при выполнении электромонтажных работ на высоте (галереи, норийные башни, силосы)" }
+  - { instruction_id: "IOT-SITE-04", category: "safety", title: "ИОТ при проведении огневых и сварочных работ на строительной площадке (по наряду-допуску)" }
+  - { instruction_id: "IOT-SITE-05", category: "safety", title: "ИОТ при проведении испытаний мегаомметром повышенным напряжением (ограждение, снятие заряда)" }
+  - { instruction_id: "IOT-SITE-06", category: "safety", title: "ИОТ при подаче рабочего напряжения и пусконаладке вращающихся механизмов (нории, конвейеры)" }
+
+  # --- Технологические инструкции (ТИ) ---
+  - { instruction_id: "TI-ELV-01", category: "technology", title: "ТИ Входной контроль ПСД, шкафов ШУ, кабельной продукции и маркировки Ex / IP65" }
+  - { instruction_id: "TI-ELV-02", category: "technology", title: "ТИ Монтаж шкафов управления ШУ, контура заземления PE и системы уравнивания потенциалов (СУП)" }
+  - { instruction_id: "TI-ELV-03", category: "technology", title: "ТИ Сборка сетчатых кабельных лотков, прокладка труб под дорогами и протяжка кабеля по журналу" }
+  - { instruction_id: "TI-ELV-04", category: "technology", title: "ТИ Установка датчиков подпора, схода ленты, скорости, клеммных коробок IP66 и постов КУ" }
+  - { instruction_id: "TI-ELV-05", category: "technology", title: "ТИ Разделка кабелей, герметизация сальников PG/M и расключение в ШУ и КК по схемам Э4" }
+  - { instruction_id: "TI-ELV-06", category: "qc", title: "ТИ Методика замеров Rиз мегаомметром, металлосвязи и петли «фаза-ноль»" }
+  - { instruction_id: "TI-ELV-07", category: "qc", title: "ТИ Проведение холодной ПНР, индивидуальных (ИИ) и комплексных (КО) испытаний линии" }

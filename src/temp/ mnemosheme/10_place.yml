@@ -1,0 +1,406 @@
+# ============================================================================
+# tech_process_template.yml — Монтаж и ПНР электрооборудования и АСУТП элеватора
+# ============================================================================
+
+meta:
+  template_id: "TPL-ELEVATOR-SITE-ELEC-01"
+  name: "Электромонтажные и пусконаладочные работы (ЭМР и ПНР) на зерновом элеваторе"
+  industry: "grain_elevator_construction"
+  version: "1.0"
+  applicable_standards:
+    - code: "ПУЭ (гл. 1.7, 1.8, 3.4, 7.3)"
+      scope: "Заземление, приемо-сдаточные испытания, электроустановки в пылевых зонах В-IIа"
+    - code: "IEC 60364-6 / ГОСТ Р 50571.16"
+      scope: "Первичная проверка: визуальный осмотр, непрерывность защитных проводников, сопротивление изоляции"
+    - code: "СП 76.13330 (СНиП 3.05.06-85)"
+      scope: "Правила производства и приемки электромонтажных работ (лотки, трубы, кабели)"
+    - code: "ДСТУ EN 60079-14 / ТР ТС 012"
+      scope: "Монтаж в зонах горючей зерновой пыли (Zone 21/22), герметизация кабельных вводов IP65/IP66"
+
+# 1. ПАРАМЕТРЫ СТРОИТЕЛЬНОГО ОБЪЕКТА (для расчета трудозатрат и сроков)
+enterprise_profile_schema:
+  - { key: "cabinets_count", label: "Количество шкафов управления (ШУ/ЩС)", type: "number", default: 6 }
+  - { key: "motors_count", label: "Количество электродвигателей (нории, конвейеры, задвижки)", type: "number", default: 32 }
+  - { key: "sensors_count", label: "Количество датчиков (подпора, схода ленты, скорости, уровня)", type: "number", default: 96 }
+  - { key: "cable_trays_meters", label: "Протяженность сетчатых лотков и труб (м)", type: "number", default: 450 }
+  - { key: "cables_total_meters", label: "Общая длина силовых и контрольных кабелей (м)", type: "number", default: 4200 }
+  - { key: "has_audible_alarm", label: "Предусмотрена предпусковая звуковая/световая сигнализация", type: "boolean", default: true }
+  - { key: "has_local_lighting", label: "Включен монтаж рабочего освещения узла", type: "boolean", default: true }
+  - { key: "electricians_brigade_size", label: "Численность бригады электромонтажников (чел)", type: "number", default: 4 }
+  - { key: "commissioning_engineers_count", label: "Инженеры-наладчики АСУТП / ПНР (чел)", type: "number", default: 2 }
+
+# 2. МОДЕЛЬ ВЫЧИСЛЕНИЯ ДЛИТЕЛЬНОСТИ И УЗКИХ МЕСТ НА ПЛОЩАДКЕ (часы)
+capacity_model:
+  shift_hours_per_day: 8
+  bottlenecks:
+    - id: "TIME-TRAYS-AND-SENSORS"
+      name: "Монтаж лотков и обвязка оборудования датчиками"
+      formula: "(cable_trays_meters * 0.35 + sensors_count * 0.65) / electricians_brigade_size"
+    - id: "TIME-CABLE-PULL-TERMINATE"
+      name: "Протяжка кабелей по журналу и расключение в ШУ/КК"
+      formula: "(cables_total_meters * 0.04 + (motors_count * 12 + sensors_count * 4) * 0.08) / electricians_brigade_size"
+    - id: "TIME-COMMISSIONING"
+      name: "Испытания, холодная и горячая ПНР механизмов и линии"
+      formula: "(motors_count * 1.2 + sensors_count * 0.25) / commissioning_engineers_count"
+  total_duration_hours_formula: "TIME-TRAYS-AND-SENSORS + TIME-CABLE-PULL-TERMINATE + TIME-COMMISSIONING"
+
+# 3. СВЯЗАННЫЕ ПАРАЛЛЕЛЬНЫЕ ТЕХПРОЦЕССЫ (Sub-templates)
+parallel_subprocesses:
+  - subprocess_id: "SUB-ELEV-ALARM-01"
+    template_ref: "TPL-ELEVATOR-AUDIBLE-ALARM"
+    title: "Монтаж и подключение предпусковой звуковой и световой сигнализации"
+    condition: "order.has_audible_alarm == true"
+    sync_join_node: "NODE-ELV-07" # Должно быть завершено до комплексного пуска линии
+    scope_summary:
+      - "Установка сирен (С-40 / ВС-24) и проблесковых маяков на галереях и в норийной башне"
+      - "Прокладка огнестойкого кабеля (FRHF) от ШУ до оповещателей"
+      - "Проверка задержки звукового сигнала (10-15 сек) перед пуском транспортных механизмов"
+
+  - subprocess_id: "SUB-ELEV-LIGHT-01"
+    template_ref: "TPL-ELEVATOR-NODE-LIGHTING"
+    title: "Монтаж рабочего и аварийного освещения технологического узла"
+    condition: "order.has_local_lighting == true"
+    sync_join_node: "NODE-ELV-06" # Освещение должно работать до начала ночной/горячей ПНР
+    scope_summary:
+      - "Установка щитка освещения (ЩО / ЩАО) и магистральных лотков освещения"
+      - "Монтаж пылевлагозащищенных светильников IP65 (Zone 22) и постов выключателей"
+      - "Прокладка кабеля ВВГнг-LS / NYM, расключение групп и проверка УЗО"
+
+# 4. УЗЛЫ МНЕМОСХЕМЫ ЭМР И ПНР (Nodes для ProcessInfographicCard.tsx)
+nodes:
+  # --- ФАЗА 0: Приемка площадки, материалов и геодезическая разметка ---
+  - node_id: "NODE-ELV-01"
+    code: "ЭМР-01"
+    title: "Приемка фронта работ и комплектации"
+    subtitle: "Входной контроль ПСД, ТМЦ и готовности механомонтажа"
+    zone_type: "warehouse"
+    ui_position: { x: 48, y: 180 }
+    phase_index: 0
+    order_in_phase: 0
+    icon: "ClipboardCheck"
+    client_visible: true
+    client_label: "Приемка площадки и проверка комплектации оборудования"
+    operations_ref: ["OP-ELV-0101", "OP-ELV-0102", "OP-ELV-0103"]
+    required_docs_in: ["План трасс", "Схемы внеш. проводок", "Кабельный журнал", "Спецификация"]
+    produced_docs_out: ["Акт готовности стройчасти", "Ведомость входного контроля"]
+    gate_rule: "Блокирует монтаж до закрытия акта приемки закладных и наличия 100% лотков/шкафов"
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "elv-01-rack"
+          shapeId: "rack-pallet-3tier"
+          kind: "rack"
+          transform: { x: 25, y: 18, scale: 0.95, flipX: false }
+          colors: { primary: "oklch(0.55 0.04 165)", secondary: "oklch(0.68 0.16 165)" }
+          zIndex: 1
+          tooltip: "Приобъектный склад: ШУ, датчики, бухты кабеля, лотки"
+        - layerId: "elv-01-eng"
+          shapeId: "avatar-engineer-pc"
+          kind: "avatar_illustration"
+          transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+          colors: { primary: "oklch(0.45 0.08 260)", secondary: "oklch(0.82 0.14 210)" }
+          zIndex: 2
+
+  # --- ФАЗА 1: Монтаж шкафов и заземления (базовая точка опоры) ---
+  - node_id: "NODE-ELV-02"
+    code: "ЭМР-02"
+    title: "Монтаж шкафов ШУ и контура заземления"
+    subtitle: "Установка рам, крепление ШУ, магистраль PE / СУП"
+    zone_type: "dirty_workshop"
+    ui_position: { x: 430, y: 180 }
+    phase_index: 1
+    order_in_phase: 0
+    icon: "Server"
+    client_visible: true
+    client_label: "Установка шкафов управления и подключение к контуру заземления"
+    operations_ref: ["OP-ELV-0201", "OP-ELV-0202", "OP-ELV-0203"]
+    required_docs_in: ["План расположения ШУ", "Схема заземления и СУП"]
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "elv-02-cab"
+          shapeId: "prop-packed-cabinet"
+          kind: "prop"
+          transform: { x: 45, y: 16, scale: 1.0, flipX: false }
+          colors: { primary: "oklch(0.62 0.17 250)", secondary: "oklch(0.78 0.18 85)" }
+          zIndex: 1
+          tooltip: "Шкаф управления на раме + шина заземления PE"
+        - layerId: "elv-02-worker"
+          shapeId: "avatar-electrician-crimper"
+          kind: "avatar_illustration"
+          transform: { x: 190, y: 20, scale: 1.05, flipX: true }
+          colors: { primary: "oklch(0.55 0.12 250)", secondary: "oklch(0.82 0.16 85)" }
+          zIndex: 2
+
+  # --- ФАЗА 2 (Верхняя ветка): Кабельные трассы (сетчатые лотки и трубы под дорогами) ---
+  - node_id: "NODE-ELV-03A"
+    code: "ЭМР-03А"
+    title: "Монтаж кабельных трасс (лотки и трубы)"
+    subtitle: "Сетчатые лотки по галереям, закладные трубы под дорогами"
+    zone_type: "dirty_workshop"
+    ui_position: { x: 820, y: 50 }
+    phase_index: 2
+    order_in_phase: 0
+    icon: "Route"
+    client_visible: true
+    client_label: "Прокладка сетчатых кабельных лотков и трубных переходов"
+    operations_ref: ["OP-ELV-0301", "OP-ELV-0302", "OP-ELV-0303"]
+    required_docs_in: ["План кабельных трасс"]
+    parallel_links:
+      - subprocess_ref: "SUB-ELEV-LIGHT-01"
+        note: "Совместный монтаж магистральных лотков для рабочего освещения узла"
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "elv-03a-tray"
+          shapeId: "rack-cantilever-metal"
+          kind: "rack"
+          transform: { x: 25, y: 20, scale: 1.0, flipX: false }
+          colors: { primary: "oklch(0.68 0.14 220)", secondary: "oklch(0.80 0.04 240)" }
+          zIndex: 1
+          tooltip: "Сетчатые лотки на консолях с перемычками заземления"
+        - layerId: "elv-03a-drill"
+          shapeId: "machine-drill-press"
+          kind: "machine"
+          transform: { x: 185, y: 18, scale: 0.9, flipX: true }
+          colors: { primary: "oklch(0.65 0.16 55)", secondary: "oklch(0.75 0.04 250)" }
+          zIndex: 2
+
+  # --- ФАЗА 2 (Нижняя ветка, параллельно): Обвязка механизмов (датчики, КК, посты) ---
+  - node_id: "NODE-ELV-03B"
+    code: "ЭМР-03Б"
+    title: "Монтаж датчиков, коробок и постов на механизмы"
+    subtitle: "Обвязка норий/конвейеров + локальные кабели Датчик↔КК↔Пост"
+    zone_type: "clean_workshop"
+    ui_position: { x: 820, y: 330 }
+    phase_index: 2
+    order_in_phase: 1
+    icon: "Cpu"
+    client_visible: true
+    client_label: "Установка датчиков, клеммных коробок и постов управления на оборудование"
+    operations_ref: ["OP-ELV-0311", "OP-ELV-0312", "OP-ELV-0313", "OP-ELV-0314"]
+    required_docs_in: ["Чертежи обвязки единиц оборудования", "Схемы подключения КК"]
+    parallel_links:
+      - subprocess_ref: "SUB-ELEV-ALARM-01"
+        note: "Установка сирен и маяков звуковой сигнализации на металлоконструкции узла"
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "elv-03b-table"
+          shapeId: "workbench-tilted-panel"
+          kind: "workbench"
+          transform: { x: 25, y: 22, scale: 1.0, flipX: false }
+          colors: { primary: "oklch(0.45 0.05 250)", secondary: "oklch(0.65 0.18 250)" }
+          zIndex: 1
+          tooltip: "Клеммная коробка IP66 + датчики подпора/схода + пост КУ"
+
+- layerId: "elv-03b-tech"
+shapeId: "avatar-fitter-shield"
+kind: "avatar_illustration"
+transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+colors: { primary: "oklch(0.45 0.08 250)", secondary: "oklch(0.82 0.16 85)" }
+zIndex: 2
+
+--- ФАЗА 3: Протяжка магистральных, силовых и контрольных кабелей ---
+
+• node_id: "NODE-ELV-04"
+code: "ЭМР-04"
+title: "Прокладка кабелей по кабельному журналу"
+subtitle: "Питание ЩС → ШУ и линии ШУ → Двигатели / КК / Сигнализация"
+zone_type: "dirty_workshop"
+ui_position: { x: 1220, y: 180 }
+phase_index: 3
+order_in_phase: 0
+icon: "Cable"
+client_visible: true
+client_label: "Прокладка питающих и контрольных кабелей по трассам"
+operations_ref: ["OP-ELV-0401", "OP-ELV-0402", "OP-ELV-0403"]
+required_docs_in: ["Кабельный журнал", "План трасс"]
+parallel_links:
+	• subprocess_ref: "SUB-ELEV-ALARM-01"
+note: "Прокладка кабеля звуковой сигнализации до ШУ"
+	• subprocess_ref: "SUB-ELEV-LIGHT-01"
+note: "Прокладка кабеля освещения от ЩО до светильников"
+infographic_scene:
+canvasHeight: 130
+viewBox: "0 0 320 130"
+layers:
+		• layerId: "elv-04-printer"
+shapeId: "machine-label-printer"
+kind: "machine"
+transform: { x: 25, y: 30, scale: 1.0, flipX: false }
+colors: { primary: "oklch(0.68 0.16 55)", secondary: "oklch(0.88 0.12 85)" }
+zIndex: 1
+tooltip: "Кабельные бирки (начало/конец) по кабельному журналу"
+		• layerId: "elv-04-trolley"
+shapeId: "rack-kitting-trolley"
+kind: "rack"
+transform: { x: 175, y: 18, scale: 0.95, flipX: true }
+colors: { primary: "oklch(0.55 0.04 250)", secondary: "oklch(0.68 0.16 165)" }
+zIndex: 2
+
+--- ФАЗА 4: Мегаомметр (ДО расключения!), разделка сальников и подключение ---
+
+• node_id: "NODE-ELV-05"
+code: "ЭМР-05"
+title: "Замер изоляции и расключение ШУ и КК"
+subtitle: "Мегаомметр ДО подключения → герметизация IP66 → расключение по схемам"
+zone_type: "clean_workshop"
+ui_position: { x: 1620, y: 180 }
+phase_index: 4
+order_in_phase: 0
+icon: "PlugZap"
+client_visible: true
+client_label: "Проверка изоляции кабелей и подключение в шкафах и коробках"
+operations_ref: ["OP-ELV-0501", "OP-ELV-0502", "OP-ELV-0503", "OP-ELV-0504"]
+required_docs_in: ["Схемы подключения (Э4)", "Таблицы соединений (ТЭ)"]
+produced_docs_out: ["Протокол замера сопротивления изоляции"]
+gate_rule: "Замер мегаомметром строго ДО подсоединения жил к ПЛК, ПЧ и датчикам!"
+infographic_scene:
+canvasHeight: 130
+viewBox: "0 0 320 130"
+layers:
+- layerId: "elv-05-cab"
+shapeId: "workbench-tilted-panel"
+kind: "workbench"
+transform: { x: 25, y: 22, scale: 1.0, flipX: false }
+colors: { primary: "oklch(0.45 0.05 250)", secondary: "oklch(0.62 0.19 250)" }
+zIndex: 1
+- layerId: "elv-05-tech"
+shapeId: "avatar-electrician-crimper"
+kind: "avatar_illustration"
+transform: { x: 195, y: 20, scale: 1.05, flipX: false }
+colors: { primary: "oklch(0.62 0.19 250)", secondary: "oklch(0.75 0.15 55)" }
+zIndex: 2
+
+--- ФАЗА 5: Электролаборатория (ЭТЛ), прозвонка и подача питания 380/24В ---
+
+• node_id: "NODE-ELV-06"
+code: "ПНР-01"
+title: "Прозвонка, ЭТЛ и подача напряжения на ШУ"
+subtitle: "Металлосвязь PE, фаза-ноль, прозвонка цепей, подача питания от ЩС"
+zone_type: "qc_zone"
+ui_position: { x: 2020, y: 180 }
+phase_index: 5
+order_in_phase: 0
+icon: "Zap"
+client_visible: true
+client_label: "Испытания электролаборатории и подача питания на шкафы"
+operations_ref: ["OP-ELV-0601", "OP-ELV-0602", "OP-ELV-0603", "OP-ELV-0604"]
+required_docs_in: ["Схемы принципиальные (Э3)", "Протокол изоляции"]
+produced_docs_out: ["Протокол петли фаза-ноль и металлосвязи", "Акт допуска и подачи напряжения"]
+gate_rule: "Наряд-допуск на подачу напряжения; проверка отсутствия КЗ фаз на землю и между фазами"
+infographic_scene:
+canvasHeight: 130
+viewBox: "0 0 320 130"
+layers:
+- layerId: "elv-06-tester"
+shapeId: "machine-qc-tester"
+kind: "machine"
+transform: { x: 40, y: 24, scale: 1.05, flipX: false }
+colors: { primary: "oklch(0.66 0.18 145)", secondary: "oklch(0.85 0.14 145)" }
+zIndex: 1
+tooltip: "Приборы ЭТЛ: измеритель петли фаза-ноль и металлосвязи"
+- layerId: "elv-06-eng"
+shapeId: "avatar-engineer-pc"
+kind: "avatar_illustration"
+transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+colors: { primary: "oklch(0.45 0.08 145)", secondary: "oklch(0.82 0.16 85)" }
+zIndex: 2
+
+--- ФАЗА 6: Индивидуальные испытания (Наладка двигателей и имитация датчиков) ---
+
+• node_id: "NODE-ELV-07"
+code: "ПНР-02"
+title: "Индивидуальная наладка узлов (ИИ)"
+subtitle: "Пуск двигателей в местном режиме + авторежим с имитацией датчиков"
+zone_type: "clean_workshop"
+ui_position: { x: 2420, y: 180 }
+phase_index: 6
+order_in_phase: 0
+icon: "Sliders"
+client_visible: true
+client_label: "Наладка работы каждого двигателя и проверка срабатывания датчиков"
+operations_ref: ["OP-ELV-0701", "OP-ELV-0702", "OP-ELV-0703"]
+required_docs_in: ["Алгоритм работы АСУТП", "Карта уставок тепловых реле и ПЧ"]
+produced_docs_out: ["Акт индивидуальных испытаний оборудования (ИИ)"]
+gate_rule: "Проверка фазировки (направления вращения) и токов холостого хода каждого привода"
+infographic_scene:
+canvasHeight: 130
+viewBox: "0 0 320 130"
+layers:
+- layerId: "elv-07-pc"
+shapeId: "workbench-office-pc"
+kind: "workbench"
+transform: { x: 35, y: 24, scale: 1.0, flipX: false }
+colors: { primary: "oklch(0.62 0.19 250)", secondary: "oklch(0.75 0.18 145)" }
+zIndex: 1
+tooltip: "Ноутбук наладчика ПЛК: онлайн-мониторинг входов/выходов и имитация"
+- layerId: "elv-07-tester"
+shapeId: "machine-qc-tester"
+kind: "machine"
+transform: { x: 185, y: 24, scale: 0.95, flipX: true }
+colors: { primary: "oklch(0.66 0.18 145)", secondary: "oklch(0.85 0.14 85)" }
+zIndex: 2
+
+--- ФАЗА 7: Комплексное опробование технологической линии (КО) и сдача ---
+
+• node_id: "NODE-ELV-08"
+code: "ПНР-03"
+title: "Комплексный пуск линии и сдача в эксплуатацию"
+subtitle: "Каскадный автозапуск маршрута, звуковая сигнализация, аварийные блокировки"
+zone_type: "qc_zone"
+ui_position: { x: 2820, y: 180 }
+phase_index: 7
+order_in_phase: 0
+icon: "CheckCircle2"
+client_visible: true
+client_label: "Автоматический запуск всей линии со звуковой сигнализацией и сдача"
+operations_ref: ["OP-ELV-0801", "OP-ELV-0802", "OP-ELV-0803"]
+required_docs_in: ["Акт ИИ", "Программа комплексного опробования (72 часа)"]
+produced_docs_out: ["Акт комплексного опробования (КО)", "Исполнительная документация"]
+infographic_scene:
+canvasHeight: 130
+viewBox: "0 0 320 130"
+layers:
+- layerId: "elv-08-cab"
+shapeId: "prop-packed-cabinet"
+kind: "prop"
+transform: { x: 40, y: 16, scale: 1.0, flipX: false }
+colors: { primary: "oklch(0.66 0.18 145)", secondary: "oklch(0.85 0.16 85)" }
+zIndex: 1
+- layerId: "elv-08-eng"
+shapeId: "avatar-engineer-pc"
+kind: "avatar_illustration"
+transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+colors: { primary: "oklch(0.45 0.08 145)", secondary: "oklch(0.82 0.14 145)" }
+zIndex: 2
+
+5. ПОТОКИ И ЗАВИСИМОСТИ МЕЖДУ УЗЛАМИ (Edges)
+
+edges:
+• { from: "NODE-ELV-01", to: "NODE-ELV-02", flow_type: "material", label: "Шкафы ШУ + акт готовности" }
+• { from: "NODE-ELV-02", to: "NODE-ELV-03A", flow_type: "document", label: "План трасс (от установленных ШУ)" }
+• { from: "NODE-ELV-02", to: "NODE-ELV-03B", flow_type: "material", label: "Датчики, КК IP66, посты КУ" }
+• { from: "NODE-ELV-03A", to: "NODE-ELV-04", flow_type: "material", label: "Готовые лотки и трубные переходы" }
+• { from: "NODE-ELV-03B", to: "NODE-ELV-04", flow_type: "material", label: "Обвязанные механизмы (КК + посты)" }
+• { from: "NODE-ELV-04", to: "NODE-ELV-05", flow_type: "material", label: "Протянутые и промаркированные кабели" }
+• { from: "NODE-ELV-05", to: "NODE-ELV-06", flow_type: "document", label: "Расключенные ШУ/КК + протокол изоляции" }
+• { from: "NODE-ELV-06", to: "NODE-ELV-07", flow_type: "product", label: "Питание 380/24В подано на ШУ" }
+• { from: "NODE-ELV-07", to: "NODE-ELV-08", flow_type: "product", label: "Отлаженные агрегаты (Акт ИИ)" }
+
+Петля возврата при выявлении ошибки монтажа/фазировки на ПНР
+
+• { from: "NODE-ELV-06", to: "NODE-ELV-05", flow_type: "rework", label: "Перемаркировка / устранение КЗ или обрыва" }
+
+
+
+### Ключевые отличия от «простого» монтажа, заложенные в шаблон
+# 1. **Защита электроники при испытаниях (`NODE-ELV-05` → `NODE-ELV-06`):** замер сопротивления изоляции мегаомметром вынесен **до** подключения жил к клеммам ПЛК и датчиков, а после расключения выполняется только безопасная низковольтная прозвонка и измерение петли «фаза-ноль» электролабораторией (ЭТЛ).
+# 2. **Параллельные ветки и подпроцессы (`parallel_subprocesses`):**
+#    * В **Фазе 2** монтаж сетчатых лотков (`NODE-ELV-03А`) и обвязка оборудования датчиками, клеммными коробками и постами (`NODE-ELV-03Б`) идут параллельно, после чего сходятся в **Фазе 3** на протяжку кабелей.
+#    * Подключение предпусковой звуковой сигнализации (`SUB-ELEV-ALARM-01`) и монтаж освещения узла (`SUB-ELEV-LIGHT-01`) вынесены в отдельные подпроцессы с жёсткими точками синхронизации (`sync_join_node`): освещение должно быть сдано до «горячей» ПНР (`NODE-ELV-06`), а звуковая сигнализация — до комплексного запуска линии (`NODE-ELV-08`).

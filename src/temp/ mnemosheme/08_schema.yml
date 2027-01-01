@@ -1,0 +1,117 @@
+# ==============================================================================
+# tech_process_template.yml — Универсальный шаблон техпроцесса (DAG + Capacity)
+# ==============================================================================
+meta:
+  template_id: "TPL-CABINET-STD-01"
+  name: "Серийная сборка электрощитового оборудования (НКУ / АСУ)"
+  industry: "electrical_manufacturing"
+  version: "2.0"
+
+# 1. ПАРАМЕТРЫ ПРЕДПРИЯТИЯ (заполняются при регистрации завода на сайте)
+enterprise_profile_schema:
+  - { key: "shifts_per_day", label: "Количество смен в сутки", type: "number", default: 1, min: 1, max: 3 }
+  - { key: "shift_hours", label: "Длительность смены (часов)", type: "number", default: 8 }
+  - { key: "working_days_month", label: "Рабочих дней в месяце", type: "number", default: 21 }
+  - { key: "oee_factor", label: "Коэффициент загрузки / эффективности (0.5 - 0.95)", type: "number", default: 0.85 }
+  - { key: "fitters_count", label: "Слесари-заготовщики (чел)", type: "number", default: 2 }
+  - { key: "assemblers_count", label: "Электромонтажники (чел)", type: "number", default: 4 }
+  - { key: "qc_engineers_count", label: "Инженеры ОТК (чел)", type: "number", default: 1 }
+  - { key: "has_busbar_station", label: "Есть гидравлический шинный центр", type: "boolean", default: true }
+  - { key: "has_cnc_punching", label: "Есть ЧПУ перфорация корпусов", type: "boolean", default: false }
+
+# 2. ФОРМУЛЫ ВЫЧИСЛЕНИЯ МОЩНОСТИ ПРЕДПРИЯТИЯ (для матчинга заказов в Orchestrator)
+capacity_model:
+  monthly_fund_hours_per_worker: "shifts_per_day * shift_hours * working_days_month * oee_factor"
+  # Расчет пропускной способности по ключевым переделам (шкафов в месяц):
+  bottlenecks:
+    - id: "CAP-METAL"
+      name: "Слесарно-заготовительный передел"
+      formula: "(fitters_count * monthly_fund_hours_per_worker) / (has_cnc_punching ? 1.1 : 2.2)"
+    - id: "CAP-ASSEMBLY"
+      name: "Сборочно-монтажный передел"
+      formula: "(assemblers_count * monthly_fund_hours_per_worker) / 7.5"
+    - id: "CAP-QC"
+      name: "Участок ОТК и испытаний"
+      formula: "(qc_engineers_count * monthly_fund_hours_per_worker) / 1.3"
+  # Итоговая мощность завода = минимум по узким местам:
+  total_monthly_capacity_formula: "MIN(CAP-METAL, CAP-ASSEMBLY, CAP-QC)"
+  capabilities_rules:
+    - capability: "power_busbar_cabinets"
+      condition: "has_busbar_station == true"
+
+# 3. УЗЛЫ МНЕМОСХЕМЫ И ЭТАПЫ ТЕХПРОЦЕССА (Nodes для React Flow)
+nodes:
+  - node_id: "NODE-ENG"
+    code: "STG-01"
+    title: "Техподготовка и КД"
+    zone_type: "office"
+    ui_position: { x: 100, y: 150 } # Координаты на мнемосхеме
+    icon: "FileCheck"
+    client_visible: true
+    client_label: "Проверка схем и запуск в работу"
+    operations_ref: ["OP-0101", "OP-0102"]
+    required_docs_in: ["Э3", "ВО", "СП", "ТЭ"]
+    produced_docs_out: ["МЛ", "КК", "CSV-M", "ПС"]
+
+  - node_id: "NODE-KIT"
+    code: "STG-02"
+    title: "Комплектация и маркировка"
+    zone_type: "warehouse"
+    ui_position: { x: 380, y: 80 }
+    icon: "PackageCheck"
+    client_visible: true
+    client_label: "Сбор комплектующих и печать бирок"
+    operations_ref: ["OP-0201", "OP-0202", "OP-0203", "OP-0204"]
+    gate_rule: "kit_completeness_pct == 100" # Блокировка перехода при неполном комплекте
+
+  - node_id: "NODE-METAL"
+    code: "STG-03"
+    title: "Слесарка и шины"
+    zone_type: "dirty_workshop"
+    ui_position: { x: 380, y: 240 }
+    icon: "Wrench"
+    client_visible: true
+    client_label: "Подготовка корпуса и гибка шин"
+    operations_ref: ["OP-0301", "OP-0302", "OP-0303", "OP-0304"]
+    conditional_display: "order.has_metalwork == true"
+
+  - node_id: "NODE-ASSY"
+    code: "STG-04"
+    title: "Сборка и электромонтаж"
+    zone_type: "clean_workshop"
+    ui_position: { x: 680, y: 150 }
+    icon: "Cpu"
+    client_visible: true
+    client_label: "Монтаж аппаратуры и расключение"
+    operations_ref: ["OP-0401", "OP-0402", "OP-0403", "OP-0404", "OP-0405"]
+
+  - node_id: "NODE-QC"
+    code: "STG-05"
+    title: "Испытания ОТК и упаковка"
+    zone_type: "qc_zone"
+    ui_position: { x: 960, y: 150 }
+    icon: "ShieldCheck"
+    client_visible: true
+    client_label: "Прозвонка, затяжка и паспорт ОТК"
+    operations_ref: ["OP-0501", "OP-0502", "OP-0503", "OP-0504"]
+    gate_rule: "qc_verdict == 'approved'"
+
+  - node_id: "NODE-SHIP"
+    code: "STG-06"
+    title: "Склад ГП и отгрузка"
+    zone_type: "logistics"
+    ui_position: { x: 1220, y: 150 }
+    icon: "Truck"
+    client_visible: true
+    client_label: "Готов к отгрузке / Отгружен"
+    operations_ref: ["OP-0601"]
+
+# 4. ПОТОКИ И СВЯЗИ МЕЖДУ УЗЛАМИ (Edges для мнемосхемы)
+edges:
+  - { from: "NODE-ENG", to: "NODE-KIT", flow_type: "document", label: "Комплектовочная карта + CSV" }
+  - { from: "NODE-ENG", to: "NODE-METAL", flow_type: "document", label: "Чертежи ВО и шин" }
+  - { from: "NODE-KIT", to: "NODE-ASSY", flow_type: "material", label: "Кит аппаратуры + бирки" }
+  - { from: "NODE-METAL", to: "NODE-ASSY", flow_type: "material", label: "Корпус, плата, шины" }
+  - { from: "NODE-ASSY", to: "NODE-QC", flow_type: "product", label: "Собранный шкаф" }
+  - { from: "NODE-QC", to: "NODE-SHIP", flow_type: "product", label: "Упакованный шкаф + ПС" }
+  - { from: "NODE-QC", to: "NODE-ASSY", flow_type: "rework", label: "Возврат на доработку", style: "dashed_red" }

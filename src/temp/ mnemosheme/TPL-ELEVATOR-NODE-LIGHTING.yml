@@ -1,0 +1,152 @@
+# ============================================================================
+# TPL-ELEVATOR-NODE-LIGHTING.yml — Монтаж рабочего и аварийного освещения узла
+# Синхронизируется с основным графом перед узлом NODE-ELV-06 (горячая ПНР)
+# ============================================================================
+
+meta:
+  template_id: "TPL-ELEVATOR-NODE-LIGHTING"
+  parent_template_ref: "TPL-ELEVATOR-SITE-ELEC-01"
+  name: "Монтаж рабочего и аварийного освещения технологического узла"
+  industry: "grain_elevator_construction"
+  version: "1.0"
+  applicable_standards:
+    - code: "ПУЭ гл. 6 (Электрическое освещение) и гл. 7.3 п. 7.3.71–7.3.75"
+      scope: "Выбор пыленепроницаемых светильников IP65/IP66 для зон В-IIа, защита УЗО 30мА"
+    - code: "СП 52.13330.2016 (Естественное и искусственное освещение)"
+      scope: "Нормы освещенности галерей (50-75 лк), норийных башен и площадок обслуживания (100-150 лк)"
+    - code: "СП 76.13330.2016 п. 6.7"
+      scope: "Монтаж осветительных щитков, групповых сетей и светильников"
+
+# 1. ПАРАМЕТРЫ ПОДПРОЦЕССА НА ОБЪЕКТЕ
+enterprise_profile_schema:
+  - { key: "lighting_panels_count", label: "Количество щитков освещения (ЩО / ЩАО)", type: "number", default: 2 }
+  - { key: "luminaires_count", label: "Количество пылевлагозащищенных светильников IP65 (шт)", type: "number", default: 24 }
+  - { key: "switches_count", label: "Количество выключателей и постов управления светом (шт)", type: "number", default: 6 }
+  - { key: "lighting_trays_meters", label: "Дополнительные лотки / трубы для сети освещения (м)", type: "number", default: 140 }
+  - { key: "lighting_cable_meters", label: "Длина кабеля осветительных групп ВВГнг-LS (м)", type: "number", default: 480 }
+
+# 2. МОДЕЛЬ ДЛИТЕЛЬНОСТИ РАБОТ (часы)
+capacity_model:
+  total_duration_hours_formula: "(lighting_panels_count * 2.5 + luminaires_count * 0.6 + switches_count * 0.5 + lighting_trays_meters * 0.25 + lighting_cable_meters * 0.03) / electricians_brigade_size"
+
+# 3. ТОЧКИ СИНХРОНИЗАЦИИ С ОСНОВНЫМ ПРОЦЕССОМ (TPL-ELEVATOR-SITE-ELEC-01)
+synchronization_hooks:
+  - hook_type: "start_after"
+    parent_node_id: "NODE-ELV-01"
+    reason: "Поставка щитков ЩО и светильников IP65 по ведомости входного контроля"
+  - hook_type: "must_finish_before"
+    parent_node_id: "NODE-ELV-06"
+    reason: "Рабочее и аварийное освещение узла должно функционировать до начала горячей ПНР и сменных испытаний"
+
+# 4. УЗЛЫ МНЕМОСХЕМЫ ПОДПРОЦЕССА
+nodes:
+  - node_id: "NODE-LGT-01"
+    code: "ОСВ-01"
+    title: "Монтаж щитка ЩО и локальных лотков"
+    subtitle: "Установка щитка освещения, заземление PE, ответвления лотков"
+    zone_type: "dirty_workshop"
+    ui_position: { x: 48, y: 120 }
+    phase_index: 0
+    order_in_phase: 0
+    icon: "Grid"
+    client_visible: true
+    client_label: "Установка щитка освещения (ЩО) и трасс под светильники"
+    operations_ref: ["OP-LGT-0101", "OP-LGT-0102"]
+    required_docs_in: ["План сетей освещения (ЭО)"]
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "lgt-01-tray"
+          shapeId: "rack-cantilever-metal"
+          kind: "rack"
+          transform: { x: 25, y: 20, scale: 0.95, flipX: false }
+          colors: { primary: "oklch(0.75 0.14 85)", secondary: "oklch(0.85 0.04 240)" }
+          zIndex: 1
+          tooltip: "Лоток освещения и щиток ЩО на стене башни"
+        - layerId: "lgt-01-elec"
+          shapeId: "avatar-electrician-crimper"
+          kind: "avatar_illustration"
+          transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+          colors: { primary: "oklch(0.55 0.12 250)", secondary: "oklch(0.82 0.16 85)" }
+          zIndex: 2
+
+  - node_id: "NODE-LGT-02"
+    code: "ОСВ-02"
+    title: "Установка светильников IP65 и выключателей"
+    subtitle: "Крепление на фермы галерей, установка выключателей у входов/лестниц"
+    zone_type: "dirty_workshop"
+    ui_position: { x: 440, y: 120 }
+    phase_index: 1
+    order_in_phase: 0
+    icon: "Lightbulb"
+    client_visible: true
+    client_label: "Монтаж пылевлагозащищенных светильников и выключателей"
+    operations_ref: ["OP-LGT-0201", "OP-LGT-0202"]
+    required_docs_in: ["План сетей освещения (ЭО)", "Узлы крепления светильников"]
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "lgt-02-bench"
+          shapeId: "workbench-tilted-panel"
+          kind: "workbench"
+          transform: { x: 25, y: 22, scale: 1.0, flipX: false }
+          colors: { primary: "oklch(0.45 0.05 250)", secondary: "oklch(0.82 0.16 85)" }
+          zIndex: 1
+        - layerId: "lgt-02-fitter"
+          shapeId: "avatar-fitter-shield"
+          kind: "avatar_illustration"
+          transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+          colors: { primary: "oklch(0.45 0.08 250)", secondary: "oklch(0.82 0.16 85)" }
+          zIndex: 2
+
+  - node_id: "NODE-LGT-03"
+    code: "ОСВ-03"
+    title: "Протяжка кабеля, расключение ЩО и проверка УЗО"
+    subtitle: "Групповые линии ВВГнг-LS, замер изоляции, включение и замер люксметром"
+    zone_type: "qc_zone"
+    ui_position: { x: 840, y: 120 }
+    phase_index: 2
+    order_in_phase: 0
+    icon: "Sun"
+    client_visible: true
+    client_label: "Подключение освещения, проверка защиты и включение света на узле"
+    operations_ref: ["OP-LGT-0301", "OP-LGT-0302", "OP-LGT-0303", "OP-LGT-0304"]
+    required_docs_in: ["Однолинейная схема ЩО"]
+    produced_docs_out: ["Протокол ЭТЛ по освещению (изоляция, УЗО, петля фаза-ноль)"]
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "lgt-03-tester"
+          shapeId: "machine-qc-tester"
+          kind: "machine"
+          transform: { x: 40, y: 24, scale: 1.05, flipX: false }
+          colors: { primary: "oklch(0.66 0.18 145)", secondary: "oklch(0.85 0.16 85)" }
+          zIndex: 1
+        - layerId: "lgt-03-eng"
+          shapeId: "avatar-engineer-pc"
+          kind: "avatar_illustration"
+          transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+          colors: { primary: "oklch(0.45 0.08 145)", secondary: "oklch(0.82 0.14 145)" }
+          zIndex: 2
+
+edges:
+  - { from: "NODE-LGT-01", to: "NODE-LGT-02", flow_type: "material", label: "Щиток ЩО и лотки смонтированы" }
+  - { from: "NODE-LGT-02", to: "NODE-LGT-03", flow_type: "material", label: "Светильники и выключатели установлены" }
+
+# 5. НОРМИРОВАННЫЕ ОПЕРАЦИИ ПОДПРОЦЕССА
+operations:
+  - { op_id: "OP-LGT-0101", stage_id: "NODE-LGT-01", role_id: "ROLE-ELV-ELEC", name: "Установка щитка рабочего и аварийного освещения (ЩО/ЩАО IP65) и заземление корпуса", unit_of_measure: "1 щиток ЩО", norm_time_min: 90, standard_ref: "ПУЭ п. 1.7.76, СП 76.13330 п. 6.8" }
+  - { op_id: "OP-LGT-0102", stage_id: "NODE-LGT-01", role_id: "ROLE-ELV-ELEC", name: "Монтаж ответвлений лотков/труб от магистрали до мест установки светильников и выключателей", unit_of_measure: "10 м трассы", norm_time_min: 60, standard_ref: "СП 76.13330.2016 п. 6.3" }
+  - { op_id: "OP-LGT-0201", stage_id: "NODE-LGT-02", role_id: "ROLE-ELV-ELEC", name: "Монтаж пылевлагозащищенных светодиодных светильников IP65 (в т.ч. аварийных с БАП) на конструкции", unit_of_measure: "1 светильник", norm_time_min: 30, standard_ref: "ПУЭ п. 7.3.71 (температура поверхности корпуса в пылевой зоне)" }
+  - { op_id: "OP-LGT-0202", stage_id: "NODE-LGT-02", role_id: "ROLE-ELV-ELEC", name: "Установка герметичных выключателей IP65 на высоте 1.5 м у входов в галереи и лестничных маршей", unit_of_measure: "1 выключатель", norm_time_min: 25, standard_ref: "ПУЭ п. 6.6.30, СП 76.13330 п. 6.7" }
+  - { op_id: "OP-LGT-0301", stage_id: "NODE-LGT-03", role_id: "ROLE-ELV-ELEC", name: "Прокладка кабелей ВВГнг(А)-LS групповых линий, герметизация вводов и расключение в ЩО и светильниках", unit_of_measure: "100 м кабеля", norm_time_min: 110, standard_ref: "ПУЭ п. 2.1.61, герметизация сальников IP65" }
+  - { op_id: "OP-LGT-0302", stage_id: "NODE-LGT-03", role_id: "ROLE-ELV-ETL", name: "Замер сопротивления изоляции групповых линий мегаомметром ДО включения электронных драйверов", unit_of_measure: "1 группа освещения", norm_time_min: 20, standard_ref: "ПУЭ п. 1.8.40 (отключить LED-драйверы перед замером!)" }
+  - { op_id: "OP-LGT-0303", stage_id: "NODE-LGT-03", role_id: "ROLE-ELV-ETL", name: "Проверка времени и тока срабатывания УЗО / дифавтоматов освещения и петли «фаза-ноль»", unit_of_measure: "1 щиток ЩО", norm_time_min: 35, standard_ref: "ПУЭ п. 1.8.39, п. 7.1.79" }
+  - { op_id: "OP-LGT-0304", stage_id: "NODE-LGT-03", role_id: "ROLE-ELV-PNR", name: "Подача питания, проверка работы аварийного освещения от АКБ (1 час) и контрольный замер люксметром", unit_of_measure: "1 технологический узел", norm_time_min: 30, standard_ref: "СП 52.13330.2016 (контроль нормируемой освещенности в лк)" }
+
+
+# • В основном процессе (TPL-ELEVATOR-SITE-ELEC-01) внутри карточек ЭМР-03А, ЭМР-03Б и ЭМР-04 отображаются интерактивные бейджи-ссылки на эти подпроцессы (СИГ-01..03 и ОСВ-01..03) с их текущим процентом выполнения.
+# • Клик по бейджу открывает соответствующую дочернюю мнемосхему на 3 карточки, а система не позволит перевести этап ПНР-01 или ПНР-03 в статус «Готово», пока связанные подпроцессы освещения и сигнализации не закроют свои финальные акты.

@@ -1,0 +1,227 @@
+# ============================================================================
+# 01_process_template.yml — ЭМР и ПНР электрооборудования и АСУТП элеватора
+# ============================================================================
+meta:
+  template_id: "TPL-ELEVATOR-SITE-ELEC-01"
+  name: "Электромонтажные и пусконаладочные работы (ЭМР и ПНР) на зерновом элеваторе"
+  industry: "grain_elevator_construction"
+  version: "1.0"
+  applicable_standards:
+    - { code: "ПУЭ (гл. 1.7, 1.8, 3.4, 7.3)", scope: "Заземление, ПСИ, электроустановки в пылевых зонах В-IIа" }
+    - { code: "IEC 60364-6 / ГОСТ Р 50571.16", scope: "Первичная проверка: осмотр, непрерывность PE, Rиз" }
+    - { code: "СП 76.13330 (СНиП 3.05.06-85)", scope: "Правила производства и приёмки ЭМР" }
+    - { code: "ДСТУ EN 60079-14 / ТР ТС 012", scope: "Монтаж в Zone 21/22, герметизация IP65/IP66" }
+
+enterprise_profile_schema:
+  - { key: "cabinets_count",         label: "Шкафов управления ШУ/ЩС",       type: "number",  default: 6 }
+  - { key: "motors_count",           label: "Электродвигателей (нории, конвейеры, задвижки)", type: "number", default: 32 }
+  - { key: "sensors_count",          label: "Датчиков (подпор, сход, скорость, уровень)",  type: "number", default: 96 }
+  - { key: "cable_trays_meters",     label: "Лотков и труб (м)",             type: "number",  default: 450 }
+  - { key: "cables_total_meters",    label: "Общая длина кабеля (м)",        type: "number",  default: 4200 }
+  - { key: "has_audible_alarm",      label: "Предпусковая звуковая сигнализация", type: "boolean", default: true }
+  - { key: "has_local_lighting",     label: "Монтаж рабочего освещения узла",    type: "boolean", default: true }
+  - { key: "electricians_brigade_size",     label: "Электромонтажников (чел)",   type: "number",  default: 4 }
+  - { key: "commissioning_engineers_count", label: "Инженеров ПНР (чел)",        type: "number",  default: 2 }
+  - { key: "sirens_count",           label: "Звуковых сирен (шт)",            type: "number",  default: 8 }
+  - { key: "beacons_count",          label: "Проблесковых маяков (шт)",       type: "number",  default: 8 }
+  - { key: "alarm_cable_meters",     label: "Огнестойкого кабеля сигнализации (м)", type: "number", default: 320 }
+  - { key: "prestart_delay_sec",     label: "Уставка предпускового сигнала (с)", type: "number", default: 12 }
+
+capacity_model:
+  shift_hours_per_day: 8
+  bottlenecks:
+    - { id: "TIME-TRAYS-AND-SENSORS", name: "Монтаж лотков и обвязка датчиками",
+        formula: "(cable_trays_meters * 0.35 + sensors_count * 0.65) / electricians_brigade_size" }
+    - { id: "TIME-CABLE-PULL-TERMINATE", name: "Протяжка кабеля и расключение",
+        formula: "(cables_total_meters * 0.04 + (motors_count * 12 + sensors_count * 4) * 0.08) / electricians_brigade_size" }
+    - { id: "TIME-COMMISSIONING", name: "Испытания и ПНР",
+        formula: "(motors_count * 1.2 + sensors_count * 0.25) / commissioning_engineers_count" }
+  total_duration_hours_formula: "TIME-TRAYS-AND-SENSORS + TIME-CABLE-PULL-TERMINATE + TIME-COMMISSIONING"
+
+tasks:
+  # --- Задача 1: приемка ---
+  - task_id: "NODE-ELV-01"
+    code: "ЭМР-01"
+    template_id: null
+    title: "Приёмка фронта работ и комплектации"
+    subtitle: "Входной контроль ПСД, ТМЦ и готовности механомонтажа"
+    zone_type: "warehouse"
+    phase_index: 0
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Приёмка площадки и проверка комплектации"
+    params_ref: ["cabinets_count", "motors_count", "sensors_count"]
+    gate_rule: "Блокирует монтаж до закрытия акта приёмки закладных и наличия 100% лотков/шкафов"
+    operations_ref: ["OP-ELV-0101", "OP-ELV-0102", "OP-ELV-0103"]
+    required_docs_in: ["DOC-ELV-01", "DOC-ELV-04", "DOC-ELV-06"]
+    produced_docs_out: ["DOC-ELV-08", "DOC-ELV-09"]
+    infographic: "/mimic/elv-01.png"
+
+  # --- Задача 2: монтаж ШУ ---
+  - task_id: "NODE-ELV-02"
+    code: "ЭМР-02"
+    template_id: null
+    title: "Монтаж шкафов ШУ и контура заземления"
+    subtitle: "Установка рам, крепление ШУ, магистраль PE / СУП"
+    zone_type: "dirty_workshop"
+    phase_index: 1
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Установка шкафов и подключение к контуру заземления"
+    params_ref: ["cabinets_count"]
+    gate_rule: null
+    operations_ref: ["OP-ELV-0201", "OP-ELV-0202", "OP-ELV-0203"]
+    required_docs_in: ["DOC-ELV-02"]
+    produced_docs_out: ["DOC-ELV-10"]
+    infographic: "/mimic/elv-02.png"
+
+  # --- Задача 3А: кабельные трассы ---
+  - task_id: "NODE-ELV-03A"
+    code: "ЭМР-03А"
+    template_id: null
+    title: "Монтаж кабельных трасс (лотки и трубы)"
+    subtitle: "Сетчатые лотки по галереям, трубы под дорогами"
+    zone_type: "dirty_workshop"
+    phase_index: 2
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Прокладка сетчатых лотков и трубных переходов"
+    params_ref: ["cable_trays_meters"]
+    gate_rule: null
+    operations_ref: ["OP-ELV-0301", "OP-ELV-0302", "OP-ELV-0303"]
+    required_docs_in: ["DOC-ELV-01"]
+    produced_docs_out: ["DOC-ELV-10"]
+    infographic: "/mimic/elv-03a.png"
+
+  # --- Задача 3Б: обвязка механизмов ---
+  - task_id: "NODE-ELV-03B"
+    code: "ЭМР-03Б"
+    template_id: null
+    title: "Монтаж датчиков, коробок и постов на механизмы"
+    subtitle: "Обвязка норий/конвейеров + локальные кабели"
+    zone_type: "clean_workshop"
+    phase_index: 2
+    order_in_phase: 1
+    client_visible: true
+    client_label: "Установка датчиков, клеммных коробок и постов"
+    params_ref: ["sensors_count", "motors_count"]
+    gate_rule: null
+    operations_ref: ["OP-ELV-0311", "OP-ELV-0312", "OP-ELV-0313", "OP-ELV-0314"]
+    required_docs_in: ["DOC-ELV-03", "DOC-ELV-06"]
+    produced_docs_out: []
+    infographic: "/mimic/elv-03b.png"
+
+  # --- Задача 3В: предпусковая сигнализация (бывший subprocess) ---
+  - task_id: "NODE-ALM"
+    code: "TPL-ELEVATOR-AUDIBLE-ALARM"
+    template_id: "TPL-ELEVATOR-AUDIBLE-ALARM"
+    title: "Монтаж и наладка предпусковой сигнализации"
+    subtitle: "Сирины, маяки, огнестойкий кабель, таймер задержки пуска"
+    zone_type: "clean_workshop"
+    phase_index: 2
+    order_in_phase: 2
+    client_visible: true
+    client_label: "Монтаж предпусковой звуковой и световой сигнализации"
+    params_ref: ["sirens_count", "beacons_count", "alarm_cable_meters"]
+    gate_rule: "Комплексный пуск линии запрещён без исправной предпусковой сигнализации"
+    operations_ref:
+      - "OP-ALM-0101"
+      - "OP-ALM-0102"
+      - "OP-ALM-0201"
+      - "OP-ALM-0202"
+      - "OP-ALM-0203"
+      - "OP-ALM-0301"
+      - "OP-ALM-0302"
+    required_docs_in: ["DOC-ALM-01", "DOC-ELV-06"]
+    produced_docs_out: ["DOC-ALM-02"]
+    infographic: "/mimic/alm-01.png"
+
+  # --- Задача 4: протяжка кабеля ---
+  - task_id: "NODE-ELV-04"
+    code: "ЭМР-04"
+    template_id: null
+    title: "Прокладка кабелей по кабельному журналу"
+    subtitle: "Питание ЩС → ШУ и линии ШУ → двигатели / КК / сигнализация"
+    zone_type: "dirty_workshop"
+    phase_index: 3
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Прокладка питающих и контрольных кабелей по трассам"
+    params_ref: ["cables_total_meters"]
+    gate_rule: null
+    operations_ref: ["OP-ELV-0401", "OP-ELV-0402", "OP-ELV-0403"]
+    required_docs_in: ["DOC-ELV-04", "DOC-ELV-01"]
+    produced_docs_out: []
+    infographic: "/mimic/elv-04.png"
+
+  # --- Задача 5: замер изоляции и расключение ---
+  - task_id: "NODE-ELV-05"
+    code: "ЭМР-05"
+    template_id: null
+    title: "Замер изоляции и расключение ШУ и КК"
+    subtitle: "Мегаомметр ДО подключения → герметизация IP66 → расключение"
+    zone_type: "clean_workshop"
+    phase_index: 4
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Проверка изоляции и подключение в шкафах и коробках"
+    params_ref: []
+    gate_rule: "Замер мегаомметром строго ДО подсоединения жил к ПЛК, ПЧ и датчикам"
+    operations_ref: ["OP-ELV-0501", "OP-ELV-0502", "OP-ELV-0503", "OP-ELV-0504"]
+    required_docs_in: ["DOC-ELV-06", "DOC-ELV-05"]
+    produced_docs_out: ["DOC-ELV-11"]
+    infographic: "/mimic/elv-05.png"
+
+  # --- Задача 6: прозвонка и подача питания ---
+  - task_id: "NODE-ELV-06"
+    code: "ПНР-01"
+    template_id: null
+    title: "Прозвонка, ЭТЛ и подача напряжения на ШУ"
+    subtitle: "Металлосвязь PE, фаза-ноль, прозвонка, подача от ЩС"
+    zone_type: "qc_zone"
+    phase_index: 5
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Испытания ЭТЛ и подача питания на шкафы"
+    params_ref: []
+    gate_rule: "Наряд-допуск на подачу напряжения; проверка отсутствия КЗ фаз на землю и между фазами"
+    operations_ref: ["OP-ELV-0601", "OP-ELV-0602", "OP-ELV-0603", "OP-ELV-0604"]
+    required_docs_in: ["DOC-ELV-05", "DOC-ELV-11"]
+    produced_docs_out: ["DOC-ELV-12", "DOC-ELV-13"]
+    infographic: "/mimic/elv-06.png"
+
+  # --- Задача 7: индивидуальные испытания ---
+  - task_id: "NODE-ELV-07"
+    code: "ПНР-02"
+    template_id: null
+    title: "Индивидуальная наладка узлов (ИИ)"
+    subtitle: "Пуск двигателей в местном режиме + авторежим с имитацией датчиков"
+    zone_type: "clean_workshop"
+    phase_index: 6
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Наладка работы каждого двигателя и проверка датчиков"
+    params_ref: ["motors_count", "sensors_count"]
+    gate_rule: "Проверка фазировки и токов холостого хода каждого привода"
+    operations_ref: ["OP-ELV-0701", "OP-ELV-0702", "OP-ELV-0703"]
+    required_docs_in: ["DOC-ELV-07"]
+    produced_docs_out: ["DOC-ELV-14"]
+    infographic: "/mimic/elv-07.png"
+
+  # --- Задача 8: комплексный пуск ---
+  - task_id: "NODE-ELV-08"
+    code: "ПНР-03"
+    template_id: null
+    title: "Комплексный пуск линии и сдача в эксплуатацию"
+    subtitle: "Каскадный автозапуск маршрута, звуковая сигнализация, аварийные блокировки"
+    zone_type: "qc_zone"
+    phase_index: 7
+    order_in_phase: 0
+    client_visible: true
+    client_label: "Автоматический запуск всей линии и сдача"
+    params_ref: ["motors_count", "sensors_count", "prestart_delay_sec"]
+    gate_rule: "Пуск линии запрещён без акта ИИ (NODE-ELV-07) и исправной сигнализации (NODE-ALM)"
+    operations_ref: ["OP-ELV-0801", "OP-ELV-0802", "OP-ELV-0803"]
+    required_docs_in: ["DOC-ELV-14"]
+    produced_docs_out: ["DOC-ELV-15"]
+    infographic: "/mimic/elv-08.png"

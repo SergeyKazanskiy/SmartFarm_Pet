@@ -1,0 +1,79 @@
+# ============================================================================
+# 05_equipment_and_tools.yml — Приборы, станки, комплекты инструмента
+# ============================================================================
+equipment:
+  - { eq_id: "EQ-ELV-MEGGER",     name: "Мегаомметр цифровой (500/1000/2500 В)",         category: "measuring", assigned_role_id: "ROLE-ELV-ETL",  qty: 2, accuracy_class: "±3%", next_calibration_date: "2027-05-15" }
+  - { eq_id: "EQ-ELV-LOOPTESTER", name: "Измеритель параметров электробезопасности (петля фаза-ноль, металлосвязь, УЗО)", category: "measuring", assigned_role_id: "ROLE-ELV-ETL", qty: 1, accuracy_class: "±2%", next_calibration_date: "2027-04-20" }
+  - { eq_id: "EQ-ELV-MULTIMETER", name: "Мультиметр True-RMS с прозвонкой и генератором 4–20 мА", category: "measuring", assigned_role_id: "ROLE-ELV-PNR", qty: 3, accuracy_class: "0.5%", next_calibration_date: "2027-08-10" }
+  - { eq_id: "EQ-ELV-CLAMP",      name: "Токоизмерительные клещи (Inrush, чередование фаз)",     category: "measuring", assigned_role_id: "ROLE-ELV-PNR", qty: 2, accuracy_class: "1.5%", next_calibration_date: "2027-06-30" }
+  - { eq_id: "EQ-ELV-LUX-SOUND",  name: "Люксметр-шумомер (освещённость и слышимость сирен)",   category: "measuring", assigned_role_id: "ROLE-ELV-PNR", qty: 1, accuracy_class: "Класс 2", next_calibration_date: "2027-07-01" }
+  - { eq_id: "EQ-ELV-WELD-INV",   name: "Инвертор сварочный MMA (контур 40×4 и консоли)",       category: "mobile_machine", assigned_role_id: "ROLE-ELV-ELEC", qty: 2 }
+  - { eq_id: "EQ-ELV-CABLE-JACK", name: "Домкраты кабельные винтовые (барабаны до 3 т)",         category: "rigging",       assigned_role_id: "ROLE-ELV-ELEC", qty: 2 }
+  - { eq_id: "EQ-ELV-MARKER-PRN", name: "Портативный принтер кабельных бирок и кембриков",       category: "mobile_machine", assigned_role_id: "ROLE-ELV-ELEC", qty: 2 }
+
+tool_kits:
+  - kit_id: "KIT-ELV-MOUNT"
+    name: "Комплект монтажника трасс и шкафов"
+    assigned_role_id: "ROLE-ELV-ELEC"
+    qty_kits: 2
+    items_spec:
+      - "Перфоратор SDS-Plus"
+      - "УШМ 125 мм"
+      - "Болторез торцевой для проволоки сетчатых лотков"
+      - "Шуруповёрт ударный + набор головок"
+      - "Уровень лазерный + рулетка 10 м"
+      - "Страховочная привязь с двухплечевым стропом"
+
+  - kit_id: "KIT-ELV-WELD"
+    name: "Комплект сварщика контура PE"
+    assigned_role_id: "ROLE-ELV-ELEC"
+    qty_kits: 1
+    items_spec:
+      - "Маска сварщика хамелеон"
+      - "Краги спилковые, фартук"
+      - "Молоток шлакоотбойный + кордщётка"
+      - "Огнетушитель ОП-5 + кошма"
+
+  - kit_id: "KIT-ELV-PIPE"
+    name: "Комплект для трубных переходов под дорогами"
+    assigned_role_id: "ROLE-ELV-ELEC"
+    qty_kits: 1
+    items_spec:
+      - "УЗК стеклопруток 80 м"
+      - "Трубогиб гидравлический ручной"
+      - "Шарошки и развёртки"
+      - "Монтажная смазка для протяжки"
+
+  - kit_id: "KIT-ELV-INST"
+    name: "Комплект монтажника КИПиА"
+    assigned_role_id: "ROLE-ELV-INST"
+    qty_kits: 2
+    items_spec:
+      - "Дрель-шуруповёрт + ступенчатые свёрла по металлу"
+      - "Набор метчиков и плашек М4–М12"
+      - "Ножницы для металлорукава"
+      - "Набор гаечных ключей с трещоткой"
+      - "Страховочная привязь для норийных вышек"
+
+  - kit_id: "KIT-ELV-CABLE"
+    name: "Комплект бригады кабельной протяжки"
+    assigned_role_id: "ROLE-ELV-ELEC"
+    qty_kits: 2
+    items_spec:
+      - "Ролики кабельные линейные и угловые (15 шт)"
+      - "Кабельные чулки натяжные (4 компл.)"
+      - "Кабелерез секторный до 240 мм²"
+      - "Пистолет для затяжки стяжек"
+      - "Рации PMR/LPD (4 шт)"
+
+  - kit_id: "KIT-ELV-TERM"
+    name: "Комплект расключника VDE 1000V"
+    assigned_role_id: "ROLE-ELV-ELEC"
+    qty_kits: 3
+    items_spec:
+      - "Набор диэлектрических отвёрток и плоскогубцев VDE 1000V"
+      - "Стриппер для внешней оболочки (Jokari)"
+      - "Стриппер автоматический для жил 0.2–6 мм²"
+      - "Пресс-клещи НШВИ (0.5–16 мм²)"
+      - "Пресс-клещи гидравлические ТМЛ (16–240 мм²)"
+      - "Отвёртка динамометрическая для клеммных реек ШУ"

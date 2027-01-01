@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ProcessTemplate {
+  id                  String   @id // напр. "TPL-ELEVATOR-SITE-ELEC-01"
+  parentTemplateId    String?
+  name                String
+  industry            String
+  version             String   @default("1.0")
+  applicableStandards Json     @default("[]")
+  enterpriseSchema    Json     @default("[]")
+  capacityModel       Json     @default("{}")
+  parallelLinks       Json     @default("[]")
+  rawYamlBundle       Json     @default("{}") // Резервная копия исходных YAML-текстов
+
+  nodes               TemplateNode[]
+  edges               TemplateEdge[]
+  roles               TemplateRole[]
+  equipment           TemplateEquipment[]
+  toolKits            TemplateToolKit[]
+  documentTypes       TemplateDocumentType[]
+  operations          TemplateOperation[]
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model TemplateNode {
+  id              String          @id @default(cuid())
+  templateId      String
+  template        ProcessTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  nodeCode        String          // напр. "NODE-ELV-01"
+  stageCode       String          // напр. "ЭМР-01"
+  title           String
+  subtitle        String?
+  zoneType        String          @default("clean_workshop")
+  uiPositionX     Int             @default(0)
+  uiPositionY     Int             @default(0)
+  phaseIndex      Int             @default(0)
+  orderInPhase    Int             @default(0)
+  icon            String          @default("Settings")
+  clientVisible   Boolean         @default(true)
+  clientLabel     String?
+  operationsRef   String[]
+  requiredDocsIn  String[]
+  producedDocsOut String[]
+  gateRule        String?
+  parallelLinks   Json            @default("[]")
+  infographicScene Json           @default("{}")
+
+  @@unique([templateId, nodeCode])
+}
+
+model TemplateEdge {
+  id           String          @id @default(cuid())
+  templateId   String
+  template     ProcessTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  sourceNodeId String
+  targetNodeId String
+  flowType     String          @default("material")
+  label        String?
+}
+
+model TemplateRole {
+  id                String          @id @default(cuid())
+  templateId        String
+  template          ProcessTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  roleCode          String          // напр. "ROLE-ELV-ELEC"
+  title             String
+  plannedHeadcount  Int             @default(1)
+  primaryRoomId     String?
+  requiredElecGroup String?
+  specialPermits    String[]
+  hourlyRate        Decimal         @default(0) @db.Decimal(10, 2)
+  instructions      String[]
+
+  @@unique([templateId, roleCode])
+}
+
+model TemplateEquipment {
+  id                  String          @id @default(cuid())
+  templateId          String
+  template            ProcessTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  eqCode              String          // напр. "EQ-ELV-MEGGER"
+  name                String
+  category            String
+  assignedRoleId      String?
+  qty                 Int             @default(1)
+  accuracyClass       String?
+  nextCalibrationDate DateTime?
+  notes               String?
+
+  @@unique([templateId, eqCode])
+}
+
+model TemplateToolKit {
+  id             String          @id @default(cuid())
+  templateId     String
+  template       ProcessTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  kitCode        String          // напр. "KIT-ELV-TERM"
+  name           String
+  assignedRoleId String?
+  qtyKits        Int             @default(1)
+  itemsSpec      String[]
+
+  @@unique([templateId, kitCode])
+}
+
+model TemplateDocumentType {
+  id         String          @id @default(cuid())
+  templateId String
+  template   ProcessTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  docTypeId  String
+  code       String
+  name       String
+  category   String
+
+  @@unique([templateId, docTypeId])
+}
+
+model TemplateOperation {
+  id            String          @id @default(cuid())
+  templateId    String
+  template      ProcessTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  opCode        String          // напр. "OP-ELV-0101"
+  stageId       String
+  roleId        String?
+  eqId          String?
+  kitId         String?
+  name          String
+  unitOfMeasure String
+  normTimeMin   Int             @default(0)
+  requiredDocs  String[]
+  producedDocs  String[]
+  standardRef   String?
+
+  @@unique([templateId, opCode])
+}

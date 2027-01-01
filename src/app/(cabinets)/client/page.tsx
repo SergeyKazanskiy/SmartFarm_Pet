@@ -12,7 +12,7 @@ const VIEW_COMPONENTS = {
   design:       {
     schema:  dynamic(() => import("@/features/DesignWorkspace/tests/TestDesignWorkspace")),
     model3d: dynamic(() => import("@/features/InstallWorkspace/tests/TestInstallWorkspace")),
-    bpmn:    dynamic(() => import("@/features/flow-tabs/DesignBpmnView")),
+    bpmn:    dynamic(() => import("@/features/ProcessStage/tests/TestProcessStage")),
   },
   production:   {
     kanban: dynamic(() => import("@/features/Macros/tests/TestMacros")),

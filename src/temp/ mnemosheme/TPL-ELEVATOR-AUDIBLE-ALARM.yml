@@ -1,0 +1,147 @@
+# ============================================================================
+# TPL-ELEVATOR-AUDIBLE-ALARM.yml — Монтаж и наладка предпусковой сигнализации
+# Синхронизируется с основным графом перед узлом NODE-ELV-07 / NODE-ELV-08
+# ============================================================================
+
+meta:
+  template_id: "TPL-ELEVATOR-AUDIBLE-ALARM"
+  parent_template_ref: "TPL-ELEVATOR-SITE-ELEC-01"
+  name: "Монтаж и подключение предпусковой звуковой и световой сигнализации"
+  industry: "grain_elevator_construction"
+  version: "1.0"
+  applicable_standards:
+    - code: "Правила безопасности взрывопожароопасных производств хранения и переработки зерна"
+      scope: "Обязательная звуковая/световая сигнализация длительностью 10-15 сек перед пуском транспортных механизмов"
+    - code: "ПУЭ гл. 7.3 / ГОСТ IEC 60079-14"
+      scope: "Пыленепроницаемое исполнение оповещателей (Ex tD / IP65) в зонах Zone 21/22"
+    - code: "СП 6.13130 / ДБН В.2.5-56"
+      scope: "Применение огнестойких кабелей (нг-FRLS / FRHF) для систем оповещения"
+
+# 1. ПАРАМЕТРЫ ПОДПРОЦЕССА НА ОБЪЕКТЕ
+enterprise_profile_schema:
+  - { key: "sirens_count", label: "Количество звуковых сирен / ревунов (шт)", type: "number", default: 8 }
+  - { key: "beacons_count", label: "Количество проблесковых маяков (шт)", type: "number", default: 8 }
+  - { key: "alarm_cable_meters", label: "Протяженность огнестойкого кабеля сигнализации (м)", type: "number", default: 320 }
+  - { key: "prestart_delay_sec", label: "Уставка времени предпускового сигнала (сек)", type: "number", default: 12, min: 10, max: 30 }
+
+# 2. МОДЕЛЬ ДЛИТЕЛЬНОСТИ РАБОТ (часы)
+capacity_model:
+  total_duration_hours_formula: "(sirens_count * 0.75 + beacons_count * 0.5 + alarm_cable_meters * 0.035) / electricians_brigade_size"
+
+# 3. ТОЧКИ СИНХРОНИЗАЦИИ С ОСНОВНЫМ ПРОЦЕССОМ (TPL-ELEVATOR-SITE-ELEC-01)
+synchronization_hooks:
+  - hook_type: "start_after"
+    parent_node_id: "NODE-ELV-02"
+    reason: "Шкаф управления ШУ должен быть закреплен на раме"
+  - hook_type: "must_finish_before"
+    parent_node_id: "NODE-ELV-08"
+    reason: "Комплексный пуск линии запрещен без исправной предпусковой сигнализации"
+
+# 4. УЗЛЫ МНЕМОСХЕМЫ ПОДПРОЦЕССА
+nodes:
+  - node_id: "NODE-ALM-01"
+    code: "СИГ-01"
+    title: "Монтаж сирен и проблесковых маяков"
+    subtitle: "Установка оповещателей IP65/Ex в галереях, приямках и башне"
+    zone_type: "dirty_workshop"
+    ui_position: { x: 48, y: 120 }
+    phase_index: 0
+    order_in_phase: 0
+    icon: "Volume2"
+    client_visible: true
+    client_label: "Установка звуковых сирен и световых маяков на участке"
+    operations_ref: ["OP-ALM-0101", "OP-ALM-0102"]
+    required_docs_in: ["План расположения оповещателей", "Чертежи узлов крепления"]
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "alm-01-frame"
+          shapeId: "rack-cantilever-metal"
+          kind: "rack"
+          transform: { x: 25, y: 20, scale: 0.95, flipX: false }
+          colors: { primary: "oklch(0.68 0.19 42)", secondary: "oklch(0.85 0.16 85)" }
+          zIndex: 1
+          tooltip: "Кронштейны сирен С-40 / ВС-24 и маяков в зонах слышимости"
+        - layerId: "alm-01-tech"
+          shapeId: "avatar-fitter-shield"
+          kind: "avatar_illustration"
+          transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+          colors: { primary: "oklch(0.45 0.08 42)", secondary: "oklch(0.82 0.16 85)" }
+          zIndex: 2
+
+  - node_id: "NODE-ALM-02"
+    code: "СИГ-02"
+    title: "Прокладка огнестойкого кабеля и расключение в ШУ"
+    subtitle: "Кабель FRLS/FRHF до клемм реле времени ПЛК + сальники IP66"
+    zone_type: "clean_workshop"
+    ui_position: { x: 440, y: 120 }
+    phase_index: 1
+    order_in_phase: 0
+    icon: "Cable"
+    client_visible: true
+    client_label: "Прокладка кабеля сигнализации и подключение к шкафу управления"
+    operations_ref: ["OP-ALM-0201", "OP-ALM-0202", "OP-ALM-0203"]
+    required_docs_in: ["Кабельный журнал", "Схема подключения ШУ (Э4)"]
+    produced_docs_out: ["Протокол замера изоляции линий сигнализации"]
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "alm-02-panel"
+          shapeId: "workbench-tilted-panel"
+          kind: "workbench"
+          transform: { x: 25, y: 22, scale: 1.0, flipX: false }
+          colors: { primary: "oklch(0.45 0.05 250)", secondary: "oklch(0.68 0.19 42)" }
+          zIndex: 1
+        - layerId: "alm-02-elec"
+          shapeId: "avatar-electrician-crimper"
+          kind: "avatar_illustration"
+          transform: { x: 195, y: 20, scale: 1.05, flipX: false }
+          colors: { primary: "oklch(0.68 0.19 42)", secondary: "oklch(0.85 0.16 85)" }
+          zIndex: 2
+
+  - node_id: "NODE-ALM-03"
+    code: "СИГ-03"
+    title: "Проверка звука, таймера задержки и блокировки пуска"
+    subtitle: "Замер слышимости (не менее +15 дБ к фону) и таймера 10-15 сек"
+    zone_type: "qc_zone"
+    ui_position: { x: 840, y: 120 }
+    phase_index: 2
+    order_in_phase: 0
+    icon: "ShieldAlert"
+    client_visible: true
+    client_label: "Испытание предпусковой сигнализации и блокировки пуска"
+    operations_ref: ["OP-ALM-0301", "OP-ALM-0302"]
+    required_docs_in: ["Алгоритм АСУТП"]
+    produced_docs_out: ["Акт проверки предпусковой сигнализации"]
+    infographic_scene:
+      canvasHeight: 130
+      viewBox: "0 0 320 130"
+      layers:
+        - layerId: "alm-03-tester"
+          shapeId: "machine-qc-tester"
+          kind: "machine"
+          transform: { x: 40, y: 24, scale: 1.05, flipX: false }
+          colors: { primary: "oklch(0.66 0.18 145)", secondary: "oklch(0.72 0.19 42)" }
+          zIndex: 1
+        - layerId: "alm-03-eng"
+          shapeId: "avatar-engineer-pc"
+          kind: "avatar_illustration"
+          transform: { x: 195, y: 20, scale: 1.05, flipX: true }
+          colors: { primary: "oklch(0.45 0.08 145)", secondary: "oklch(0.82 0.14 145)" }
+          zIndex: 2
+
+edges:
+  - { from: "NODE-ALM-01", to: "NODE-ALM-02", flow_type: "material", label: "Смонтированные сирены и маяки" }
+  - { from: "NODE-ALM-02", to: "NODE-ALM-03", flow_type: "document", label: "Подключенные цепи + протокол Rиз" }
+
+# 5. НОРМИРОВАННЫЕ ОПЕРАЦИИ ПОДПРОЦЕССА
+operations:
+  - { op_id: "OP-ALM-0101", stage_id: "NODE-ALM-01", role_id: "ROLE-ELV-INST", name: "Монтаж кронштейнов и звуковых сирен IP65/Ex на высоте в зонах слышимости", unit_of_measure: "1 сирена", norm_time_min: 45, standard_ref: "ПУЭ п. 7.3.67" }
+  - { op_id: "OP-ALM-0102", stage_id: "NODE-ALM-01", role_id: "ROLE-ELV-INST", name: "Установка световых проблесковых маяков в местах повышенного шума (норийная башня)", unit_of_measure: "1 маяк", norm_time_min: 30, standard_ref: "ПБ зерноперерабатывающих предприятий" }
+  - { op_id: "OP-ALM-0201", stage_id: "NODE-ALM-02", role_id: "ROLE-ELV-ELEC", name: "Прокладка огнестойкого кабеля ВВГнг(А)-FRLS в лотках и металлорукаве до ШУ", unit_of_measure: "100 м кабеля", norm_time_min: 110, standard_ref: "СП 6.13130" }
+  - { op_id: "OP-ALM-0202", stage_id: "NODE-ALM-02", role_id: "ROLE-ELV-ETL", name: "Замер сопротивления изоляции линий сигнализации мегаомметром ДО подключения к ШУ", unit_of_measure: "1 линия", norm_time_min: 15, standard_ref: "ПУЭ п. 1.8.40" }
+  - { op_id: "OP-ALM-0203", stage_id: "NODE-ALM-02", role_id: "ROLE-ELV-ELEC", name: "Герметизация сальников IP66 и расключение цепей оповещателей на выходные реле ШУ", unit_of_measure: "1 шкаф ШУ", norm_time_min: 45, standard_ref: "ГОСТ IEC 60079-14" }
+  - { op_id: "OP-ALM-0301", stage_id: "NODE-ALM-03", role_id: "ROLE-ELV-PNR", name: "Проверка слышимости сигнала во всех точках узла и видимости проблесковых маяков", unit_of_measure: "1 технологический узел", norm_time_min: 30, standard_ref: "СП 3.13130" }
+  - { op_id: "OP-ALM-0302", stage_id: "NODE-ALM-03", role_id: "ROLE-ELV-PNR", name: "Тест аппаратной блокировки: запрет включения контакторов до истечения таймера 10-15 сек", unit_of_measure: "1 маршрут", norm_time_min: 25, standard_ref: "ПБ взрывопожароопасных производств" }

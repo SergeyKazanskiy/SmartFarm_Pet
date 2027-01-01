@@ -1,0 +1,26 @@
+# ============================================================================
+# 02_document_types.yml — Справочник документов процесса
+# ============================================================================
+document_types:
+  # --- Проектная и рабочая документация ---
+  - { doc_type_id: "DOC-ELV-01", code: "План трасс",       name: "План расположения электрооборудования и прокладки кабельных трасс", category: "incoming_engineering" }
+  - { doc_type_id: "DOC-ELV-02", code: "План ШУ",          name: "План установки шкафов управления и схема контура заземления / СУП", category: "incoming_engineering" }
+  - { doc_type_id: "DOC-ELV-03", code: "Чертежи обвязки",  name: "Чертежи установки датчиков, клеммных коробок и постов на механизмы", category: "incoming_engineering" }
+  - { doc_type_id: "DOC-ELV-04", code: "Кабельный журнал", name: "Кабельный журнал силовых, контрольных и сигнальных линий", category: "incoming_engineering" }
+  - { doc_type_id: "DOC-ELV-05", code: "Э3",               name: "Схема электрическая принципиальная шкафов и цепей управления", category: "incoming_engineering" }
+  - { doc_type_id: "DOC-ELV-06", code: "Э4 / ТЭ",          name: "Схемы и таблицы внешних подключений (ШУ, КК, двигатели, датчики)", category: "incoming_engineering" }
+  - { doc_type_id: "DOC-ELV-07", code: "Алгоритм АСУТП",   name: "Описание алгоритма работы линии, блокировок, задержек и карта уставок", category: "incoming_engineering" }
+
+  # --- Документы подпроцесса сигнализации ---
+  - { doc_type_id: "DOC-ALM-01", code: "План оповещателей", name: "План расположения сирен, маяков и трасс огнестойкого кабеля", category: "incoming_engineering" }
+  - { doc_type_id: "DOC-ALM-02", code: "Акт проверки сигнализации", name: "Акт проверки предпусковой звуковой/световой сигнализации", category: "quality_protocol" }
+
+  # --- Исполнительная документация и протоколы ---
+  - { doc_type_id: "DOC-ELV-08", code: "Акт готовности",         name: "Акт приёмки строительной и механической готовности под электромонтаж", category: "quality_protocol" }
+  - { doc_type_id: "DOC-ELV-09", code: "Ведомость ВК",           name: "Ведомость входного контроля ШУ, кабелей, датчиков и взрывозащиты Ex", category: "quality_protocol" }
+  - { doc_type_id: "DOC-ELV-10", code: "Акт скрытых работ",      name: "Акт освидетельствования скрытых работ (контур заземления, трубы в грунте)", category: "quality_protocol" }
+  - { doc_type_id: "DOC-ELV-11", code: "Протокол изоляции",      name: "Протокол измерения сопротивления изоляции кабелей мегаомметром", category: "quality_protocol" }
+  - { doc_type_id: "DOC-ELV-12", code: "Протокол ЭТЛ",           name: "Протоколы ЭТЛ: металлосвязь PE и петля «фаза-ноль»", category: "quality_protocol" }
+  - { doc_type_id: "DOC-ELV-13", code: "Акт подачи напряжения",  name: "Акт допуска и подачи рабочего напряжения от щитовой на ШУ", category: "quality_protocol" }
+  - { doc_type_id: "DOC-ELV-14", code: "Акт ИИ",                 name: "Акт индивидуальных испытаний оборудования на холостом ходу", category: "outgoing_delivery" }
+  - { doc_type_id: "DOC-ELV-15", code: "Акт КО",                 name: "Акт комплексного опробования технологической линии (72 часа)", category: "outgoing_delivery" }

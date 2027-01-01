@@ -1,0 +1,68 @@
+# ============================================================================
+# 07_runtime_montazh.yml — Runtime-состояние заказа (тест для стадии «Монтаж»)
+# ============================================================================
+process:
+  instance_id: "WO-2026-0147"
+  template_id: "TPL-ELEVATOR-SITE-ELEC-01"
+  planned_start: "2026-12-30"
+  planned_end: "2027-02-15"
+  responsible_employee:
+    employee_id: "emp-0001"
+    full_name: "Иванов И.И."
+    role_id: "ROLE-ELV-LEAD"
+  progress_pct: 34
+
+tasks:
+  "NODE-ELV-01":
+    status: "completed"
+    progress_pct: 100
+    started_at: "2026-12-30T08:00:00Z"
+    completed_at: "2026-12-30T12:15:00Z"
+  "NODE-ELV-02":
+    status: "completed"
+    progress_pct: 100
+    started_at: "2026-12-30T13:00:00Z"
+    completed_at: "2026-12-31T17:30:00Z"
+  "NODE-ELV-03A":
+    status: "in_progress"
+    progress_pct: 60
+    started_at: "2027-01-02T08:00:00Z"
+  "NODE-ELV-03B":
+    status: "in_progress"
+    progress_pct: 45
+    started_at: "2027-01-02T08:00:00Z"
+  "NODE-ALM":
+    status: "pending"
+    progress_pct: 0
+  "NODE-ELV-04":
+    status: "pending"
+    progress_pct: 0
+  "NODE-ELV-05":
+    status: "pending"
+    progress_pct: 0
+  "NODE-ELV-06":
+    status: "pending"
+    progress_pct: 0
+  "NODE-ELV-07":
+    status: "pending"
+    progress_pct: 0
+  "NODE-ELV-08":
+    status: "pending"
+    progress_pct: 0
+
+operations:
+  "OP-ELV-0101": { status: "completed", actual_min: 55, qty_actual: 1, assigned_employee: { employee_id: "emp-0001", full_name: "Иванов И.И." }, form_state: { plan_trass: true, cable_jour: true, e4_te: true, stamp_ok: true } }
+  "OP-ELV-0102": { status: "completed", actual_min: 85, qty_actual: 1, assigned_employee: { employee_id: "emp-0001", full_name: "Иванов И.И." }, form_state: { node_id: "узел 1", has_defects: false } }
+  "OP-ELV-0103": { status: "completed", actual_min: 70, qty_actual: 1, assigned_employee: { employee_id: "emp-0002", full_name: "Петров П.П." }, form_state: { marking_ok: true, certs_ok: true, qty_ok: true } }
+  "OP-ELV-0201": { status: "completed", actual_min: 540, qty_actual: 6, assigned_employee: { employee_id: "emp-0003", full_name: "Сидоров С.С." } }
+  "OP-ELV-0202": { status: "completed", actual_min: 270, qty_actual: 6, assigned_employee: { employee_id: "emp-0003", full_name: "Сидоров С.С." } }
+  "OP-ELV-0203": { status: "completed", actual_min: 60,  qty_actual: 1, assigned_employee: { employee_id: "emp-0003", full_name: "Сидоров С.С." } }
+  "OP-ELV-0301": { status: "completed", actual_min: 2800, qty_actual: 45, assigned_employee: { employee_id: "emp-0004", full_name: "Кузнецов К.К." } }
+  "OP-ELV-0302": { status: "in_progress", actual_min: 1800, qty_actual: 22, assigned_employee: { employee_id: "emp-0004", full_name: "Кузнецов К.К." }, form_state: { sections_joined: true, dividers_ok: false, pe_continuous: false } }
+  "OP-ELV-0303": { status: "pending" }
+  "OP-ELV-0311": { status: "completed", actual_min: 800, qty_actual: 32, assigned_employee: { employee_id: "emp-0005", full_name: "Морозов М.М." } }
+  "OP-ELV-0312": { status: "completed", actual_min: 320, qty_actual: 12, assigned_employee: { employee_id: "emp-0005", full_name: "Морозов М.М." } }
+  "OP-ELV-0313": { status: "in_progress", actual_min: 900, qty_actual: 45, assigned_employee: { employee_id: "emp-0006", full_name: "Волков В.В." }, form_state: { line_id: "Л-0042", mlr_ok: true } }
+  "OP-ELV-0314": { status: "pending" }
+  "OP-ELV-0401": { status: "pending" }
+  # остальные операции — pending (status: "pending"), при необходимости можно не перечислять
